@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
 import { PrismaClient } from '@prisma/client';
 
 const prisma = new PrismaClient();
@@ -151,6 +153,43 @@ async function main() {
       });
     }
     console.log(`Seeded role ${role.roleCode} with ${roleDef.permissions.length} permissions`);
+  }
+
+  // 4. Seed baseline legal documents if none are published yet
+  const existingDocs = await prisma.legalDocument.findMany({
+    where: { applicationId: app.id },
+    select: { version: true },
+  });
+  const hasPublishedDocs = existingDocs.some((d) => !d.version.startsWith('dev-sample-'));
+  if (!hasPublishedDocs) {
+    const publicApiBase = (process.env.PUBLIC_API_URL || 'https://187.127.178.97:8443/api/v1').replace(/\/+$/, '');
+    const version = '1.0';
+    for (const { documentType, file } of [
+      { documentType: 'PRIVACY_NOTICE', file: 'privacy.html' },
+      { documentType: 'TERMS_AND_CONDITIONS', file: 'terms.html' },
+    ]) {
+      const content = await readFile(new URL(`../src/legal/${file}`, import.meta.url));
+      const contentHash = createHash('sha256').update(content).digest('hex');
+      await prisma.legalDocument.upsert({
+        where: {
+          applicationId_documentType_version: {
+            applicationId: app.id,
+            documentType,
+            version,
+          },
+        },
+        update: {},
+        create: {
+          applicationId: app.id,
+          documentType,
+          version,
+          documentUrl: `${publicApiBase}/legal/pages/${file}`,
+          contentHash,
+          effectiveAt: new Date(),
+        },
+      });
+    }
+    console.log('Seeded baseline legal documents (PRIVACY_NOTICE, TERMS_AND_CONDITIONS v1.0)');
   }
 
   console.log('Seed completed successfully.');

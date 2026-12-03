@@ -56,6 +56,10 @@ app.use(express.urlencoded({ extended: false, limit: '1mb' }));
 if (env.NODE_ENV !== 'production') {
   app.use('/api/v1/docs', swaggerUi.serve, swaggerUi.setup(openApiSpec));
 }
+app.use('/api/v1/legal/pages', express.static(
+  fileURLToPath(new URL('./legal/', import.meta.url)),
+  { index: false, dotfiles: 'deny', maxAge: '1h' },
+));
 if (env.NODE_ENV === 'development') {
   app.use('/api/v1/legal/development', express.static(
     fileURLToPath(new URL('./development/legal/', import.meta.url)),
