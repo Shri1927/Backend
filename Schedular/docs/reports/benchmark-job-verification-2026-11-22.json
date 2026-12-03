@@ -1,0 +1,32 @@
+{
+  "status": "succeeded",
+  "existing_unchanged_rows_verified": 910,
+  "new_rows": 2,
+  "errors": [],
+  "series": {
+    "nifty50": {
+      "importedCloses": 11,
+      "changedCloses": 1,
+      "unchangedCloses": 10,
+      "latestDate": "2026-11-20",
+      "historyCount": 304,
+      "variant": "PRICE"
+    },
+    "niftymidsml": {
+      "importedCloses": 11,
+      "changedCloses": 1,
+      "unchangedCloses": 10,
+      "latestDate": "2026-11-20",
+      "historyCount": 304,
+      "variant": "PRICE"
+    },
+    "bse500": {
+      "importedCloses": 11,
+      "changedCloses": 0,
+      "unchangedCloses": 11,
+      "latestDate": "2026-11-20",
+      "historyCount": 304,
+      "variant": "PRICE"
+    }
+  }
+}

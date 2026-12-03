@@ -1,0 +1,17 @@
+FROM node:24-alpine AS build
+
+WORKDIR /app
+
+COPY user-profile-mgmt/frontend/package*.json ./
+RUN npm ci
+
+COPY user-profile-mgmt/frontend ./
+
+ARG VITE_API_BASE_URL=/api/v1
+ENV VITE_API_BASE_URL=$VITE_API_BASE_URL
+
+RUN npm run build
+
+FROM caddy:2
+
+COPY --from=build /app/dist /srv

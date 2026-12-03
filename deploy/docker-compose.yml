@@ -1,0 +1,208 @@
+name: sifguru
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  init-perms:
+    image: alpine:3.20
+    command: ["sh", "-c", "mkdir -p /reports && chown -R 1001:1001 /reports"]
+    volumes:
+      - reports:/reports
+    restart: "no"
+    logging: *default-logging
+
+  research-db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${RESEARCH_DB_USER}
+      POSTGRES_PASSWORD: ${RESEARCH_DB_PASSWORD}
+      POSTGRES_DB: ${RESEARCH_DB_NAME}
+    command:
+      [
+        "postgres",
+        "-c",
+        "ssl=on",
+        "-c",
+        "ssl_cert_file=/certs/server.crt",
+        "-c",
+        "ssl_key_file=/certs/server.key",
+        "-c",
+        "max_connections=60",
+        "-c",
+        "shared_buffers=512MB",
+      ]
+    volumes:
+      - research_pg:/var/lib/postgresql/data
+      - ./certs/pg:/certs:ro
+    networks:
+      - internal
+    mem_limit: 2g
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${RESEARCH_DB_USER} -d ${RESEARCH_DB_NAME}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    logging: *default-logging
+
+  identity-db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${IDENTITY_DB_USER}
+      POSTGRES_PASSWORD: ${IDENTITY_DB_PASSWORD}
+      POSTGRES_DB: ${IDENTITY_DB_NAME}
+    volumes:
+      - identity_pg:/var/lib/postgresql/data
+    networks:
+      - internal
+    mem_limit: 1g
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${IDENTITY_DB_USER} -d ${IDENTITY_DB_NAME}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    logging: *default-logging
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command:
+      [
+        "redis-server",
+        "--appendonly",
+        "yes",
+        "--maxmemory",
+        "256mb",
+        "--maxmemory-policy",
+        "noeviction",
+      ]
+    volumes:
+      - redis_data:/data
+    networks:
+      - internal
+    mem_limit: 384m
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    logging: *default-logging
+
+  research:
+    build:
+      context: ..
+      dockerfile: Backend/Dockerfile
+    restart: unless-stopped
+    env_file:
+      - research.env
+    depends_on:
+      research-db:
+        condition: service_healthy
+    volumes:
+      - research_data:/app/Schedular/data
+      - research_logs:/app/Schedular/logs
+      - ./certs/pg/ca.crt:/certs/ca.crt:ro
+    mem_limit: 5g
+    shm_size: 1g
+    networks:
+      - internal
+    logging: *default-logging
+
+  identity-api:
+    build:
+      context: ../user-profile-mgmt/backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file:
+      - identity.env
+    depends_on:
+      identity-db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      init-perms:
+        condition: service_completed_successfully
+    volumes:
+      - reports:/app/storage/reports
+      - caddy_data:/caddy-data:ro
+    mem_limit: 1g
+    networks:
+      - internal
+    logging: *default-logging
+
+  identity-worker:
+    build:
+      context: ../user-profile-mgmt/backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    command: ["node", "src/workers/index.js"]
+    env_file:
+      - identity.env
+    environment:
+      TZ: Asia/Kolkata
+    depends_on:
+      identity-db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      init-perms:
+        condition: service_completed_successfully
+    volumes:
+      - reports:/app/storage/reports
+    mem_limit: 512m
+    networks:
+      - internal
+    logging: *default-logging
+
+  identity-migrate:
+    profiles: ["tools"]
+    build:
+      context: ../user-profile-mgmt/backend
+      dockerfile: Dockerfile.migrate
+    env_file:
+      - identity.env
+    depends_on:
+      identity-db:
+        condition: service_healthy
+    networks:
+      - internal
+    restart: "no"
+    logging: *default-logging
+
+  caddy:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.web
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    mem_limit: 256m
+    networks:
+      - internal
+    logging: *default-logging
+
+networks:
+  internal:
+    driver: bridge
+
+volumes:
+  research_pg:
+  identity_pg:
+  redis_data:
+  research_data:
+  research_logs:
+  reports:
+  caddy_data:
+  caddy_config:

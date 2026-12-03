@@ -1,0 +1,15 @@
+process.env.NODE_ENV = 'test';
+process.env.DATABASE_URL = 'postgresql://user:pass@localhost:5432/test';
+process.env.REDIS_URL = 'redis://localhost:6379';
+process.env.JWT_SIGNING_KEY = 'test-signing-key-at-least-32-chars-long';
+process.env.JWT_ISSUER = 'sifguru';
+process.env.JWT_ADMIN_AUDIENCE = 'sifguru-admin';
+process.env.JWT_CLIENT_AUDIENCE = 'sifguru-mobile';
+process.env.FIELD_ENCRYPTION_KEY = '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef';
+process.env.IDENTIFIER_HMAC_KEY = 'fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210';
+process.env.OTP_HMAC_SECRET = '1111111111111111111111111111111111111111111111111111111111111111';
+process.env.OTP_PROVIDER = 'mock';
+process.env.EMAIL_OTP_ENABLED = 'true';
+process.env.SMS_OTP_ENABLED = 'false';
+process.env.ADMIN_ORIGIN = 'http://localhost:5173';
+process.env.PUBLIC_API_URL = 'http://localhost:4000';

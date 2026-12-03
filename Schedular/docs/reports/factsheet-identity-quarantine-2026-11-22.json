@@ -1,0 +1,49 @@
+{
+  "checked_at": "2026-11-22T06:45:42.944526+00:00",
+  "report_id": 690,
+  "document_id": 14,
+  "sha256": "915a907d54a36a291a35e3ba8f60f1bee2b0dbee511e945967b8e9162b4d6339",
+  "pdf_identities": [
+    "summit equity long short fund"
+  ],
+  "reason": "Document identity mismatch: the source PDF is Summit Equity Long-Short Fund, not Altiva Equity Long-Short Fund. Historical row retained for audit; excluded from primary factsheet reads.",
+  "original_report": {
+    "report_id": 690,
+    "is_primary": true,
+    "document_id": 14,
+    "section_key": "altiva_equity",
+    "strategy_id": 34,
+    "extracted_at": "2026-11-04T15:11:16.419598+05:30",
+    "plan_edition": "COMBINED",
+    "report_month": "2026-09-01",
+    "source_pages": null,
+    "annexure_pages": null,
+    "portfolio_as_of": "2026-09-30",
+    "portfolio_scope": "complete",
+    "validation_checks": {
+      "status": "PASSED"
+    },
+    "validation_errors": [],
+    "validation_status": "PASSED",
+    "extraction_adapter": "edelweiss_adapter_v1",
+    "raw_extraction_json": {
+      "Fund Managers": [
+        {
+          "Name": "Bhavesh Jain",
+          "Role": "Fund Manager"
+        },
+        {
+          "Name": "Bharat Lahoti",
+          "Role": "Fund Manager"
+        }
+      ]
+    },
+    "validation_warnings": [],
+    "published_scheme_name": "Altiva Equity Long-Short Fund"
+  },
+  "repair_run_id": 82,
+  "committed_state": [
+    false,
+    "FAILED"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "3a063088eeefc449b8154085ef32d63642edb53d5328771454edce3cd4bcb7b6": {
+    "Level": 2,
+    "Method": "Visually verified selected circle and arrow at Level 2",
+    "Source": "HSBC RedHex October 2026, page 4; identical chart for strategy and benchmark",
+    "Image SHA256": "3a063088eeefc449b8154085ef32d63642edb53d5328771454edce3cd4bcb7b6"
+  },
+  "057918ccf85d938450c7646a66aef6aff5d0dafbf1d03b8565ff4ac96207da6f": {
+    "Level": 1,
+    "Method": "Visually verified selected circle and explicit Risk Band Level 1 caption",
+    "Source": "Titanium October 2026, allocator page 8, strategy chart",
+    "Image SHA256": "057918ccf85d938450c7646a66aef6aff5d0dafbf1d03b8565ff4ac96207da6f"
+  },
+  "fdaaaac82fff36b501c4081e828f5c2ae0fbb2ac4534931f599d70c79ae430f1": {
+    "Level": 2,
+    "Method": "Visually verified selected circle and explicit Risk Band Level 2 caption",
+    "Source": "Titanium October 2026, allocator page 8, benchmark chart",
+    "Image SHA256": "fdaaaac82fff36b501c4081e828f5c2ae0fbb2ac4534931f599d70c79ae430f1"
+  },
+  "7e6b46536ba1cd38af1f77b91a3d68e40cb8451026d38fba14f8179857fccd7e": {
+    "Level": 2,
+    "Method": "Visually verified selected circle and arrow at Level 2 in the embedded chart",
+    "Source": "HSBC RedHex September 2026, page 4; identical image used for fund and benchmark",
+    "Image SHA256": "7e6b46536ba1cd38af1f77b91a3d68e40cb8451026d38fba14f8179857fccd7e"
+  },
+  "a7240896878d93932a9ba4d1ce9749c11532eff5f401eb6ce05a02961daf5384": {
+    "Level": 5,
+    "Method": "Visually verified selected circle and arrow at Level 5 with explicit RISK LEVEL 5 caption",
+    "Source": "Titanium September 2026, equity page 6 and hybrid page 3; identical chart bytes for fund and benchmark",
+    "Image SHA256": "a7240896878d93932a9ba4d1ce9749c11532eff5f401eb6ce05a02961daf5384"
+  }
+}

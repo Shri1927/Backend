@@ -1,0 +1,2 @@
+# Preserve the exact bytes recorded in the migration ledger on every OS.
+database/migrations/0011_preferred_factsheet_edition.sql text eol=lf

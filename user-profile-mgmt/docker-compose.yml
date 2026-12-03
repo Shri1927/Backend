@@ -1,0 +1,84 @@
+# SIFGuru User Profile Management — Development Docker Compose
+# Usage: docker compose up -d
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: sifguru-postgres
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_USER: sifguru_dev
+      POSTGRES_PASSWORD: sifguru_dev
+      POSTGRES_DB: sifguru_dev
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sifguru_dev -d sifguru_dev"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - sifguru-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: sifguru-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - sifguru-network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: sifguru-backend
+    ports:
+      - "4000:4000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    env_file:
+      - .env
+    volumes:
+      - ./backend/src:/app/src
+    command: node --watch src/server.js
+    networks:
+      - sifguru-network
+
+  worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: sifguru-worker
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    env_file:
+      - .env
+    command: node src/workers/index.js
+    networks:
+      - sifguru-network
+
+networks:
+  sifguru-network:
+    driver: bridge
+
+volumes:
+  pgdata:
+  redisdata:
+

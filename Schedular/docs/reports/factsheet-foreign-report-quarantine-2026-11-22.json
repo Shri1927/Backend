@@ -1,0 +1,178 @@
+{
+  "checked_at": "2026-11-22T06:58:21.208445+00:00",
+  "report_ids": [
+    687,
+    688,
+    689,
+    691
+  ],
+  "sha256": "915a907d54a36a291a35e3ba8f60f1bee2b0dbee511e945967b8e9162b4d6339",
+  "pdf_identities": [
+    "summit equity long short fund"
+  ],
+  "original_reports": [
+    {
+      "report_id": 691,
+      "is_primary": true,
+      "document_id": 14,
+      "section_key": "titanium_active_asset_allocator",
+      "strategy_id": 37,
+      "extracted_at": "2026-11-04T16:25:01.455032+05:30",
+      "plan_edition": "COMBINED",
+      "report_month": "2026-09-01",
+      "source_pages": null,
+      "annexure_pages": null,
+      "portfolio_as_of": "2026-09-30",
+      "portfolio_scope": "complete",
+      "validation_checks": {
+        "status": "PASSED"
+      },
+      "validation_errors": [],
+      "validation_status": "PASSED",
+      "extraction_adapter": "tata_adapter_v1",
+      "raw_extraction_json": {
+        "Fund Managers": [
+          {
+            "Name": "Suraj Nanda",
+            "Role": "Fund Manager"
+          },
+          {
+            "Name": "Akhil Mittal",
+            "Role": "Fund Manager"
+          },
+          {
+            "Name": "Hasmukh",
+            "Role": "Fund Manager"
+          }
+        ]
+      },
+      "validation_warnings": [],
+      "published_scheme_name": "Titanium Active Asset Allocator Long-Short Fund"
+    },
+    {
+      "report_id": 687,
+      "is_primary": true,
+      "document_id": 14,
+      "section_key": "apex_hybrid",
+      "strategy_id": 14,
+      "extracted_at": "2026-11-04T15:11:16.419598+05:30",
+      "plan_edition": "COMBINED",
+      "report_month": "2026-09-01",
+      "source_pages": null,
+      "annexure_pages": null,
+      "portfolio_as_of": "2026-09-30",
+      "portfolio_scope": "complete",
+      "validation_checks": {
+        "status": "PASSED"
+      },
+      "validation_errors": [],
+      "validation_status": "PASSED",
+      "extraction_adapter": "absl_adapter_v1",
+      "raw_extraction_json": {
+        "Fund Managers": [
+          {
+            "Name": "Dhaval Joshi",
+            "Role": "Fund Manager"
+          },
+          {
+            "Name": "Harshil Suvarnkar",
+            "Role": "Fund Manager"
+          }
+        ]
+      },
+      "validation_warnings": [],
+      "published_scheme_name": "Apex Hybrid Long-Short Fund"
+    },
+    {
+      "report_id": 688,
+      "is_primary": true,
+      "document_id": 14,
+      "section_key": "apex_equity",
+      "strategy_id": 32,
+      "extracted_at": "2026-11-04T15:11:16.419598+05:30",
+      "plan_edition": "COMBINED",
+      "report_month": "2026-09-01",
+      "source_pages": null,
+      "annexure_pages": null,
+      "portfolio_as_of": "2026-09-30",
+      "portfolio_scope": "complete",
+      "validation_checks": {
+        "status": "PASSED"
+      },
+      "validation_errors": [],
+      "validation_status": "PASSED",
+      "extraction_adapter": "absl_adapter_v1",
+      "raw_extraction_json": {
+        "Fund Managers": [
+          {
+            "Name": "Dhaval Joshi",
+            "Role": "Fund Manager"
+          },
+          {
+            "Name": "Harshil Suvarnkar",
+            "Role": "Fund Manager"
+          }
+        ]
+      },
+      "validation_warnings": [],
+      "published_scheme_name": "Apex Equity Long-Short Fund"
+    },
+    {
+      "report_id": 689,
+      "is_primary": true,
+      "document_id": 14,
+      "section_key": "apex_equity_ex_top_100",
+      "strategy_id": 33,
+      "extracted_at": "2026-11-04T15:11:16.419598+05:30",
+      "plan_edition": "COMBINED",
+      "report_month": "2026-09-01",
+      "source_pages": null,
+      "annexure_pages": null,
+      "portfolio_as_of": "2026-09-30",
+      "portfolio_scope": "complete",
+      "validation_checks": {
+        "status": "PASSED"
+      },
+      "validation_errors": [],
+      "validation_status": "PASSED",
+      "extraction_adapter": "absl_adapter_v1",
+      "raw_extraction_json": {
+        "Fund Managers": [
+          {
+            "Name": "Dhaval Joshi",
+            "Role": "Fund Manager"
+          },
+          {
+            "Name": "Harshil Suvarnkar",
+            "Role": "Fund Manager"
+          }
+        ]
+      },
+      "validation_warnings": [],
+      "published_scheme_name": "Apex Equity Ex-Top 100 Long-Short Fund"
+    }
+  ],
+  "repair_run_id": 83,
+  "committed_states": [
+    [
+      687,
+      false,
+      "FAILED"
+    ],
+    [
+      688,
+      false,
+      "FAILED"
+    ],
+    [
+      689,
+      false,
+      "FAILED"
+    ],
+    [
+      691,
+      false,
+      "FAILED"
+    ]
+  ]
+}

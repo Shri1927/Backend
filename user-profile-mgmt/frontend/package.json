@@ -1,0 +1,48 @@
+{
+  "name": "sifguru-admin",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "react": "*",
+    "react-dom": "*",
+    "react-router-dom": "*",
+    "@tanstack/react-query": "*",
+    "@tanstack/react-table": "*",
+    "react-hook-form": "*",
+    "@hookform/resolvers": "*",
+    "zod": "*",
+    "axios": "*",
+    "recharts": "*",
+    "lucide-react": "*",
+    "sonner": "*",
+    "zustand": "*",
+    "clsx": "*",
+    "tailwind-merge": "*",
+    "class-variance-authority": "*"
+  },
+  "devDependencies": {
+    "@types/react": "*",
+    "@types/react-dom": "*",
+    "typescript": "*",
+    "vite": "*",
+    "@vitejs/plugin-react": "*",
+    "tailwindcss": "*",
+    "@tailwindcss/vite": "*",
+    "postcss": "*",
+    "autoprefixer": "*",
+    "eslint": "*",
+    "vitest": "*",
+    "@testing-library/react": "*",
+    "@testing-library/jest-dom": "*",
+    "jsdom": "*"
+  }
+}

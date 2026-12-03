@@ -1,0 +1,1781 @@
+%PDF-1.4
+%ìåãû ReportLab Generated PDF document (opensource)
+1 0 obj
+<<
+/F1 2 0 R /F2 3 0 R /F3 4 0 R /F4 5 0 R
+>>
+endobj
+2 0 obj
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
+endobj
+3 0 obj
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
+endobj
+4 0 obj
+<<
+/BaseFont /Helvetica-BoldOblique /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
+>>
+endobj
+5 0 obj
+<<
+/BaseFont /Courier /Encoding /WinAnsiEncoding /Name /F4 /Subtype /Type1 /Type /Font
+>>
+endobj
+6 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/asset-allocation?scheme_name=Altiva%20Equity%20Ex-Top%20100%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 614.3354 517.9911 624.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+7 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/market-cap-allocation?scheme_name=Altiva%20Equity%20Ex-Top%20100%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 164.0001 602.3354 536.9971 612.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+8 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/market-cap-allocation?scheme_name=Altiva%20Equity%20Ex-Top%20100%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 591.3354 167.1876 601.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+9 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/sector-allocation?scheme_name=Altiva%20Equity%20Ex-Top%20100%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 568.3354 520.8216 578.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+10 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/rating-wise-allocation?scheme_name=Altiva%20Equity%20Ex-Top%20100%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 167.2981 556.3354 534.1496 566.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+11 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/rating-wise-allocation?scheme_name=Altiva%20Equity%20Ex-Top%20100%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 545.3354 171.9136 555.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+12 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/band?scheme_name=Altiva%20Equity%20Ex-Top%20100%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 118.1766 533.3354 528.9986 543.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+13 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/asset-allocation?scheme_name=Altiva%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 142.7416 494.3354 518.1186 504.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+14 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/market-cap-allocation?scheme_name=Altiva%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 471.3354 464.5941 481.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+15 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/sector-allocation?scheme_name=Altiva%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 146.0481 459.3354 524.2556 469.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+16 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/rating-wise-allocation?scheme_name=Altiva%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 436.3354 463.1746 446.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+17 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/band?scheme_name=Altiva%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 118.1766 424.3354 453.4081 434.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+18 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/asset-allocation?scheme_name=Altiva%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 142.7416 385.3354 519.0536 395.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+19 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/market-cap-allocation?scheme_name=Altiva%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 362.3354 465.5291 372.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+20 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/sector-allocation?scheme_name=Altiva%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 146.0481 350.3354 525.1906 360.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+21 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/rating-wise-allocation?scheme_name=Altiva%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 327.3354 464.1096 337.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+22 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/band?scheme_name=Altiva%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 118.1766 315.3354 454.3431 325.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+23 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/asset-allocation?scheme_name=Apex%20Equity%20Ex-Top%20100%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 265.3354 516.5801 275.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+24 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/market-cap-allocation?scheme_name=Apex%20Equity%20Ex-Top%20100%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 164.0001 253.3354 535.5861 263.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+25 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/market-cap-allocation?scheme_name=Apex%20Equity%20Ex-Top%20100%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 242.3354 167.1876 252.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+26 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/sector-allocation?scheme_name=Apex%20Equity%20Ex-Top%20100%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 219.3354 519.4106 229.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+27 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/rating-wise-allocation?scheme_name=Apex%20Equity%20Ex-Top%20100%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 196.3354 537.3541 206.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+28 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/band?scheme_name=Apex%20Equity%20Ex-Top%20100%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 118.1766 184.3354 527.5876 194.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+29 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/asset-allocation?scheme_name=Apex%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 142.7416 145.3354 516.7076 155.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+30 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/market-cap-allocation?scheme_name=Apex%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 122.3354 463.1831 132.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+31 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/sector-allocation?scheme_name=Apex%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 146.0481 110.3354 522.8446 120.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+32 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/rating-wise-allocation?scheme_name=Apex%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 87.33543 461.7636 97.53543 ] /Subtype /Link /Type /Annot
+>>
+endobj
+33 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/band?scheme_name=Apex%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 118.1766 75.33543 451.9971 85.53543 ] /Subtype /Link /Type /Annot
+>>
+endobj
+34 0 obj
+<<
+/Annots [ 6 0 R 7 0 R 8 0 R 9 0 R 10 0 R 11 0 R 12 0 R 13 0 R 14 0 R 15 0 R 
+  16 0 R 17 0 R 18 0 R 19 0 R 20 0 R 21 0 R 22 0 R 23 0 R 24 0 R 25 0 R 
+  26 0 R 27 0 R 28 0 R 29 0 R 30 0 R 31 0 R 32 0 R 33 0 R ] /Contents 202 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 201 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+35 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/asset-allocation?scheme_name=Apex%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 142.7416 764.3354 517.6426 774.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+36 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/market-cap-allocation?scheme_name=Apex%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 741.3354 464.1181 751.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+37 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/sector-allocation?scheme_name=Apex%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 146.0481 729.3354 523.7796 739.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+38 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/rating-wise-allocation?scheme_name=Apex%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 706.3354 462.6986 716.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+39 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/band?scheme_name=Apex%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 118.1766 694.3354 452.9321 704.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+40 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/asset-allocation?scheme_name=Arthaya%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 142.7416 655.3354 526.6271 665.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+41 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/market-cap-allocation?scheme_name=Arthaya%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 632.3354 473.1026 642.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+42 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/sector-allocation?scheme_name=Arthaya%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 146.0481 620.3354 532.7641 630.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+43 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/rating-wise-allocation?scheme_name=Arthaya%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 597.3354 471.6831 607.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+44 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/band?scheme_name=Arthaya%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 118.1766 585.3354 461.9166 595.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+45 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/asset-allocation?scheme_name=Arudha%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 142.7416 546.3354 524.7401 556.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+46 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/market-cap-allocation?scheme_name=Arudha%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 523.3354 471.2156 533.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+47 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/sector-allocation?scheme_name=Arudha%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 146.0481 511.3354 530.8771 521.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+48 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/rating-wise-allocation?scheme_name=Arudha%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 488.3354 469.7961 498.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+49 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/band?scheme_name=Arudha%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 118.1766 476.3354 460.0296 486.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+50 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/asset-allocation?scheme_name=Arudha%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 142.7416 437.3354 525.6751 447.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+51 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/market-cap-allocation?scheme_name=Arudha%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 414.3354 472.1506 424.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+52 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/sector-allocation?scheme_name=Arudha%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 146.0481 402.3354 531.8121 412.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+53 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/rating-wise-allocation?scheme_name=Arudha%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 379.3354 470.7311 389.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+54 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/band?scheme_name=Arudha%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 118.1766 367.3354 460.9646 377.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+55 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/asset-allocation?scheme_name=Diviniti%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 142.7416 328.3354 522.3601 338.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+56 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/market-cap-allocation?scheme_name=Diviniti%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 305.3354 468.8356 315.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+57 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/sector-allocation?scheme_name=Diviniti%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 146.0481 293.3354 528.4971 303.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+58 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/rating-wise-allocation?scheme_name=Diviniti%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 270.3354 467.4161 280.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+59 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/band?scheme_name=Diviniti%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 118.1766 258.3354 457.6496 268.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+60 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/asset-allocation?scheme_name=DynaSIF%20Active%20Asset%20Allocator%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 142.7416 219.3354 535.1101 229.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+61 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/asset-allocation?scheme_name=DynaSIF%20Active%20Asset%20Allocator%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 208.3354 150.1791 218.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+62 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/market-cap-allocation?scheme_name=DynaSIF%20Active%20Asset%20Allocator%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 164.0001 196.3354 533.2146 206.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+63 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/market-cap-allocation?scheme_name=DynaSIF%20Active%20Asset%20Allocator%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 185.3354 195.5266 195.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+64 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/sector-allocation?scheme_name=DynaSIF%20Active%20Asset%20Allocator%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 146.0481 173.3354 536.5211 183.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+65 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/sector-allocation?scheme_name=DynaSIF%20Active%20Asset%20Allocator%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 162.3354 154.9051 172.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+66 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/rating-wise-allocation?scheme_name=DynaSIF%20Active%20Asset%20Allocator%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 167.2981 150.3354 535.0931 160.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+67 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/rating-wise-allocation?scheme_name=DynaSIF%20Active%20Asset%20Allocator%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 139.3354 195.5266 149.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+68 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/band?scheme_name=DynaSIF%20Active%20Asset%20Allocator%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 116.3354 502.4021 126.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+69 0 obj
+<<
+/Annots [ 35 0 R 36 0 R 37 0 R 38 0 R 39 0 R 40 0 R 41 0 R 42 0 R 43 0 R 44 0 R 
+  45 0 R 46 0 R 47 0 R 48 0 R 49 0 R 50 0 R 51 0 R 52 0 R 53 0 R 54 0 R 
+  55 0 R 56 0 R 57 0 R 58 0 R 59 0 R 60 0 R 61 0 R 62 0 R 63 0 R 64 0 R 
+  65 0 R 66 0 R 67 0 R 68 0 R ] /Contents 203 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 201 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+70 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/asset-allocation?scheme_name=DynaSIF%20Equity%20Ex-Top%20100%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 753.3354 530.2736 763.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+71 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/market-cap-allocation?scheme_name=DynaSIF%20Equity%20Ex-Top%20100%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 164.0001 741.3354 535.1016 751.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+72 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/market-cap-allocation?scheme_name=DynaSIF%20Equity%20Ex-Top%20100%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 730.3354 181.3656 740.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+73 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/sector-allocation?scheme_name=DynaSIF%20Equity%20Ex-Top%20100%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 707.3354 533.1041 717.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+74 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/rating-wise-allocation?scheme_name=DynaSIF%20Equity%20Ex-Top%20100%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 167.2981 695.3354 536.9801 705.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+75 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/rating-wise-allocation?scheme_name=DynaSIF%20Equity%20Ex-Top%20100%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 684.3354 181.3656 694.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+76 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/band?scheme_name=DynaSIF%20Equity%20Ex-Top%20100%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 661.3354 490.1281 671.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+77 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/asset-allocation?scheme_name=DynaSIF%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 142.7416 622.3354 530.4011 632.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+78 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/market-cap-allocation?scheme_name=DynaSIF%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 599.3354 476.8766 609.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+79 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/sector-allocation?scheme_name=DynaSIF%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 146.0481 587.3354 536.5381 597.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+80 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/rating-wise-allocation?scheme_name=DynaSIF%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 564.3354 475.4571 574.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+81 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/band?scheme_name=DynaSIF%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 118.1766 552.3354 465.6906 562.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+82 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/asset-allocation?scheme_name=Infinity%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 142.7416 513.3354 522.8361 523.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+83 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/market-cap-allocation?scheme_name=Infinity%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 490.3354 469.3116 500.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+84 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/sector-allocation?scheme_name=Infinity%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 146.0481 478.3354 528.9731 488.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+85 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/rating-wise-allocation?scheme_name=Infinity%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 455.3354 467.8921 465.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+86 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/band?scheme_name=Infinity%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 118.1766 443.3354 458.1256 453.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+87 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/asset-allocation?scheme_name=iSIF%20Active%20Asset%20Allocator%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 393.3354 524.5956 403.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+88 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/market-cap-allocation?scheme_name=iSIF%20Active%20Asset%20Allocator%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 164.0001 381.3354 533.6821 391.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+89 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/market-cap-allocation?scheme_name=iSIF%20Active%20Asset%20Allocator%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 370.3354 177.1071 380.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+90 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/sector-allocation?scheme_name=iSIF%20Active%20Asset%20Allocator%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 347.3354 527.4261 357.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+91 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/rating-wise-allocation?scheme_name=iSIF%20Active%20Asset%20Allocator%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 167.2981 335.3354 535.5606 345.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+92 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/rating-wise-allocation?scheme_name=iSIF%20Active%20Asset%20Allocator%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 324.3354 177.1071 334.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+93 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/band?scheme_name=iSIF%20Active%20Asset%20Allocator%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 118.1766 312.3354 535.6031 322.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+94 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/asset-allocation?scheme_name=iSIF%20Equity%20Ex-Top%20100%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 262.3354 512.3216 272.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+95 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/market-cap-allocation?scheme_name=iSIF%20Equity%20Ex-Top%20100%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 239.3354 534.5151 249.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+96 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/sector-allocation?scheme_name=iSIF%20Equity%20Ex-Top%20100%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 216.3354 515.1521 226.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+97 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/rating-wise-allocation?scheme_name=iSIF%20Equity%20Ex-Top%20100%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 193.3354 533.0956 203.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+98 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/band?scheme_name=iSIF%20Equity%20Ex-Top%20100%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 118.1766 181.3354 523.3291 191.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+99 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/asset-allocation?scheme_name=iSIF%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 142.7416 142.3354 512.4491 152.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+100 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/market-cap-allocation?scheme_name=iSIF%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 119.3354 458.9246 129.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+101 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/sector-allocation?scheme_name=iSIF%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 146.0481 107.3354 518.5861 117.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+102 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/rating-wise-allocation?scheme_name=iSIF%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 84.33543 457.5051 94.53543 ] /Subtype /Link /Type /Annot
+>>
+endobj
+103 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/band?scheme_name=iSIF%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 118.1766 72.33543 447.7386 82.53543 ] /Subtype /Link /Type /Annot
+>>
+endobj
+104 0 obj
+<<
+/Annots [ 70 0 R 71 0 R 72 0 R 73 0 R 74 0 R 75 0 R 76 0 R 77 0 R 78 0 R 79 0 R 
+  80 0 R 81 0 R 82 0 R 83 0 R 84 0 R 85 0 R 86 0 R 87 0 R 88 0 R 89 0 R 
+  90 0 R 91 0 R 92 0 R 93 0 R 94 0 R 95 0 R 96 0 R 97 0 R 98 0 R 99 0 R 
+  100 0 R 101 0 R 102 0 R 103 0 R ] /Contents 204 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 201 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+105 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/asset-allocation?scheme_name=iSIF%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 142.7416 764.3354 513.3841 774.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+106 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/market-cap-allocation?scheme_name=iSIF%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 741.3354 459.8596 751.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+107 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/sector-allocation?scheme_name=iSIF%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 146.0481 729.3354 519.5211 739.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+108 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/rating-wise-allocation?scheme_name=iSIF%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 706.3354 458.4401 716.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+109 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/band?scheme_name=iSIF%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 118.1766 694.3354 448.6736 704.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+110 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/asset-allocation?scheme_name=Magnum%20Equity%20Ex-Top%20100%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 644.3354 530.2736 654.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+111 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/market-cap-allocation?scheme_name=Magnum%20Equity%20Ex-Top%20100%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 164.0001 632.3354 535.1016 642.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+112 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/market-cap-allocation?scheme_name=Magnum%20Equity%20Ex-Top%20100%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 621.3354 181.3656 631.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+113 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/sector-allocation?scheme_name=Magnum%20Equity%20Ex-Top%20100%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 598.3354 533.1041 608.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+114 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/rating-wise-allocation?scheme_name=Magnum%20Equity%20Ex-Top%20100%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 167.2981 586.3354 536.9801 596.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+115 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/rating-wise-allocation?scheme_name=Magnum%20Equity%20Ex-Top%20100%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 575.3354 181.3656 585.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+116 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/band?scheme_name=Magnum%20Equity%20Ex-Top%20100%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 552.3354 490.1281 562.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+117 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/asset-allocation?scheme_name=Magnum%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 142.7416 513.3354 531.3361 523.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+118 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/market-cap-allocation?scheme_name=Magnum%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 490.3354 477.8116 500.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+119 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/sector-allocation?scheme_name=Magnum%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 146.0481 478.3354 537.4731 488.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+120 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/rating-wise-allocation?scheme_name=Magnum%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 455.3354 476.3921 465.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+121 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/band?scheme_name=Magnum%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 118.1766 443.3354 466.6256 453.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+122 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/asset-allocation?scheme_name=Platinum%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 142.7416 404.3354 531.3361 414.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+123 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/market-cap-allocation?scheme_name=Platinum%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 381.3354 477.8116 391.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+124 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/sector-allocation?scheme_name=Platinum%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 146.0481 369.3354 537.4731 379.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+125 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/rating-wise-allocation?scheme_name=Platinum%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 346.3354 476.3921 356.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+126 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/band?scheme_name=Platinum%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 118.1766 334.3354 466.6256 344.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+127 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/asset-allocation?scheme_name=Prism%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 142.7416 295.3354 519.9886 305.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+128 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/market-cap-allocation?scheme_name=Prism%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 272.3354 466.4641 282.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+129 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/sector-allocation?scheme_name=Prism%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 146.0481 260.3354 526.1256 270.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+130 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/rating-wise-allocation?scheme_name=Prism%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 237.3354 465.0446 247.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+131 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/band?scheme_name=Prism%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 118.1766 225.3354 455.2781 235.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+132 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/asset-allocation?scheme_name=qsif%20Active%20Asset%20Allocator%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 175.3354 522.7086 185.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+133 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/market-cap-allocation?scheme_name=qsif%20Active%20Asset%20Allocator%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 164.0001 163.3354 536.5211 173.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+134 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/market-cap-allocation?scheme_name=qsif%20Active%20Asset%20Allocator%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 152.3354 172.3811 162.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+135 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/sector-allocation?scheme_name=qsif%20Active%20Asset%20Allocator%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 129.3354 525.5391 139.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+136 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/rating-wise-allocation?scheme_name=qsif%20Active%20Asset%20Allocator%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 167.2981 117.3354 533.6736 127.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+137 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/rating-wise-allocation?scheme_name=qsif%20Active%20Asset%20Allocator%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 106.3354 177.1071 116.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+138 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/band?scheme_name=qsif%20Active%20Asset%20Allocator%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 118.1766 94.33543 533.7161 104.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+139 0 obj
+<<
+/Annots [ 105 0 R 106 0 R 107 0 R 108 0 R 109 0 R 110 0 R 111 0 R 112 0 R 113 0 R 114 0 R 
+  115 0 R 116 0 R 117 0 R 118 0 R 119 0 R 120 0 R 121 0 R 122 0 R 123 0 R 124 0 R 
+  125 0 R 126 0 R 127 0 R 128 0 R 129 0 R 130 0 R 131 0 R 132 0 R 133 0 R 134 0 R 
+  135 0 R 136 0 R 137 0 R 138 0 R ] /Contents 205 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 201 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+140 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/asset-allocation?scheme_name=qsif%20Equity%20Ex-Top%20100%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 753.3354 510.4346 763.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+141 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/market-cap-allocation?scheme_name=qsif%20Equity%20Ex-Top%20100%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 730.3354 532.6281 740.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+142 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/sector-allocation?scheme_name=qsif%20Equity%20Ex-Top%20100%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 707.3354 513.2651 717.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+143 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/rating-wise-allocation?scheme_name=qsif%20Equity%20Ex-Top%20100%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 684.3354 531.2086 694.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+144 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/band?scheme_name=qsif%20Equity%20Ex-Top%20100%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 118.1766 672.3354 521.4421 682.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+145 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/asset-allocation?scheme_name=qsif%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 142.7416 633.3354 510.5621 643.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+146 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/market-cap-allocation?scheme_name=qsif%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 610.3354 457.0376 620.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+147 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/sector-allocation?scheme_name=qsif%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 146.0481 598.3354 516.6991 608.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+148 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/rating-wise-allocation?scheme_name=qsif%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 575.3354 455.6181 585.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+149 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/band?scheme_name=qsif%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 118.1766 563.3354 445.8516 573.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+150 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/asset-allocation?scheme_name=qsif%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 142.7416 524.3354 511.4971 534.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+151 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/market-cap-allocation?scheme_name=qsif%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 501.3354 457.9726 511.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+152 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/sector-allocation?scheme_name=qsif%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 146.0481 489.3354 517.6341 499.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+153 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/rating-wise-allocation?scheme_name=qsif%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 466.3354 456.5531 476.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+154 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/band?scheme_name=qsif%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 118.1766 454.3354 446.7866 464.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+155 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/asset-allocation?scheme_name=qsif%20Sector%20Rotation%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 404.3354 484.4501 414.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+156 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/market-cap-allocation?scheme_name=qsif%20Sector%20Rotation%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 381.3354 506.6436 391.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+157 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/sector-allocation?scheme_name=qsif%20Sector%20Rotation%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 358.3354 487.2806 368.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+158 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/rating-wise-allocation?scheme_name=qsif%20Sector%20Rotation%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 335.3354 505.2241 345.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+159 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/band?scheme_name=qsif%20Sector%20Rotation%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 118.1766 323.3354 495.4576 333.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+160 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/asset-allocation?scheme_name=RedHex%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 142.7416 284.3354 528.9731 294.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+161 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/market-cap-allocation?scheme_name=RedHex%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 261.3354 475.4486 271.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+162 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/sector-allocation?scheme_name=RedHex%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 146.0481 249.3354 535.1101 259.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+163 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/rating-wise-allocation?scheme_name=RedHex%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 226.3354 474.0291 236.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+164 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/band?scheme_name=RedHex%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 118.1766 214.3354 464.2626 224.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+165 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/asset-allocation?scheme_name=Sapphire%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 142.7416 175.3354 531.3531 185.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+166 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/market-cap-allocation?scheme_name=Sapphire%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 152.3354 477.8286 162.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+167 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/sector-allocation?scheme_name=Sapphire%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 146.0481 140.3354 537.4901 150.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+168 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/rating-wise-allocation?scheme_name=Sapphire%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 117.3354 476.4091 127.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+169 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/band?scheme_name=Sapphire%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 118.1766 105.3354 466.6426 115.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+170 0 obj
+<<
+/Annots [ 140 0 R 141 0 R 142 0 R 143 0 R 144 0 R 145 0 R 146 0 R 147 0 R 148 0 R 149 0 R 
+  150 0 R 151 0 R 152 0 R 153 0 R 154 0 R 155 0 R 156 0 R 157 0 R 158 0 R 159 0 R 
+  160 0 R 161 0 R 162 0 R 163 0 R 164 0 R 165 0 R 166 0 R 167 0 R 168 0 R 169 0 R ] /Contents 206 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 201 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+171 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/asset-allocation?scheme_name=Summit%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 142.7416 764.3354 526.1426 774.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+172 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/market-cap-allocation?scheme_name=Summit%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 741.3354 472.6181 751.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+173 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/sector-allocation?scheme_name=Summit%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 146.0481 729.3354 532.2796 739.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+174 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/rating-wise-allocation?scheme_name=Summit%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 706.3354 471.1986 716.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+175 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/band?scheme_name=Summit%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 118.1766 694.3354 461.4321 704.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+176 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/asset-allocation?scheme_name=Titanium%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 142.7416 655.3354 529.9251 665.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+177 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/market-cap-allocation?scheme_name=Titanium%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 632.3354 476.4006 642.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+178 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/sector-allocation?scheme_name=Titanium%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 146.0481 620.3354 536.0621 630.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+179 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/rating-wise-allocation?scheme_name=Titanium%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 597.3354 474.9811 607.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+180 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/band?scheme_name=Titanium%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 118.1766 585.3354 465.2146 595.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+181 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/asset-allocation?scheme_name=Titanium%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 142.7416 546.3354 530.8601 556.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+182 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/market-cap-allocation?scheme_name=Titanium%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 523.3354 477.3356 533.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+183 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/sector-allocation?scheme_name=Titanium%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 146.0481 511.3354 536.9971 521.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+184 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/rating-wise-allocation?scheme_name=Titanium%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 488.3354 475.9161 498.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+185 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/band?scheme_name=Titanium%20Hybrid%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 118.1766 476.3354 466.1496 486.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+186 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/asset-allocation?scheme_name=WSIF%20Equity%20Ex-Top%20100%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 426.3354 518.4586 436.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+187 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/market-cap-allocation?scheme_name=WSIF%20Equity%20Ex-Top%20100%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 164.0001 414.3354 537.4646 424.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+188 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/market-cap-allocation?scheme_name=WSIF%20Equity%20Ex-Top%20100%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 403.3354 167.1876 413.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+189 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/sector-allocation?scheme_name=WSIF%20Equity%20Ex-Top%20100%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 380.3354 521.2891 390.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+190 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/rating-wise-allocation?scheme_name=WSIF%20Equity%20Ex-Top%20100%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 167.2981 368.3354 534.6171 378.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+191 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/rating-wise-allocation?scheme_name=WSIF%20Equity%20Ex-Top%20100%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 357.3354 171.9136 367.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+192 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/band?scheme_name=WSIF%20Equity%20Ex-Top%20100%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 118.1766 345.3354 529.4661 355.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+193 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/asset-allocation?scheme_name=WSIF%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 142.7416 306.3354 518.5861 316.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+194 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/market-cap-allocation?scheme_name=WSIF%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 283.3354 465.0616 293.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+195 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/sector-allocation?scheme_name=WSIF%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 146.0481 271.3354 524.7231 281.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+196 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/rating-wise-allocation?scheme_name=WSIF%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 67.02362 248.3354 463.6421 258.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+197 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (http://127.0.0.1:3000/api/band?scheme_name=WSIF%20Equity%20Long-Short%20Fund)
+>> /Border [ 0 0 0 ] /Rect [ 118.1766 236.3354 453.8756 246.5354 ] /Subtype /Link /Type /Annot
+>>
+endobj
+198 0 obj
+<<
+/Annots [ 171 0 R 172 0 R 173 0 R 174 0 R 175 0 R 176 0 R 177 0 R 178 0 R 179 0 R 180 0 R 
+  181 0 R 182 0 R 183 0 R 184 0 R 185 0 R 186 0 R 187 0 R 188 0 R 189 0 R 190 0 R 
+  191 0 R 192 0 R 193 0 R 194 0 R 195 0 R 196 0 R 197 0 R ] /Contents 207 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 201 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+199 0 obj
+<<
+/PageMode /UseNone /Pages 201 0 R /Type /Catalog
+>>
+endobj
+200 0 obj
+<<
+/Author (\(anonymous\)) /CreationDate (D:20261021072516+00'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261021072516+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (\(unspecified\)) /Title (SIF Allocation API URLs by Scheme Name) /Trapped /False
+>>
+endobj
+201 0 obj
+<<
+/Count 6 /Kids [ 34 0 R 69 0 R 104 0 R 139 0 R 170 0 R 198 0 R ] /Type /Pages
+>>
+endobj
+202 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 1467
+>>
+stream
+Gb!TWgMZ"A&;KY!MRlrI=Xd&eI>B]uATkt'Uhh@kS@_=S!@N*sCrSB$jR'G1k%'&GBg\Tp&dDiI=++*)^T/5KI'`aW2Zid>6*&7\EU`CH8Ktu4LJtDHX$I`f>1<T4#fU)+8*)^8_UUl1#S\MJ$]BXVM<--8@0B1p_U[)6+`nW$qi3RqkGQmfSD':WVTK(:.%Xh.h!5p3eAqA->S4rB_n[3WZh(:.-c9BJo<U-2i8jGJ>[O&"T>:=7]K`gsOpQoRjng_0qZ,9sjZbHOq=XH'8DA0@&kX>nc%<M>%00fhB?CE&\<?9;]+h%^T[i2?np!1HiEDIB9/.Ccp\N6Aj#V:S5Y'Ah%>%FW(]GhM\T_#e483p3^TuoRTDC)/(EP;R6<-%i^s1=][(hPSK#,_0'bZ\f5"r:*$2SU"M>E<GM4`b;+GCbPfq?,f";O?'E?%GN$KE7[1_4:A:"f4Jd;ZW1:!$s4P]iMWCc,uuT==uTM6S$.O#R.$(c&ELBk,62r9C22-@MCGP1O2`;\K@<2El#d(rr??c&Mt(ZrA#\*OOU5gbf%X'eV/tMYZ>]*]L9SF<!g7:H'-c%q1uE0j(Cj94KYU`kf+"EPlT3g6ftr7XjnAdlQSGLY7Vqb]94dh!\h=+:,:9m#iK\,S?PlhBb^_n%ZbV0Jb$<QaKWgniCE]Vr$g[GON!=rVGOBB;S4K7T1_*]8jmpmP)S!q[c6qn0.-or8D[aV*Rm!dukB7d_Z;4lgSmV%!uCerdu:&rGFS'ZR61(cR(*oK"5pbbh$2E$l0+TA1M"2BG#SGl'dhK>h-.L_2$KH'CG)Lj,k.=nN%$?EHH][)8o+4Velh1R93fN$pS>[LolocXGWo9GZGJ*Bc:MT3I!HOZqgro0BK^L1FtKh`6ti`maf[kQ9Pj`^,CDH0`@hM2f9jF$9o>/rnt-`UVGl'n-d+LcNPBfYoOtKdbP$%=&5\%HN*[c9$Q?b1Jmmpc&Q`K,?g">B$/B(GL*CDF#d"h;d!gPqb9^V<bPPT6s&S6HLa-ciRh4K-&XKOGV.I3.653pa`16u@JUYKIam7,.rB;+Q,K5[2+Z,PfsordArfM>]r=s\bSsp>TG?FR'#R4_I%6__8SHKnj>g?:i,J:%F/[Nh(+dqaDq(gk(%=i;1.XX<7dm0Nk3K.+5aeiR'p$9jl=I:1eLHs<.Zk#PU#&LibY,rHG>.5ih6/R%-SHeHfS5tePe,TF4cPipak9TO$2^oEA;!n[0_LQNU#9@F7U`QSeqI:DUjJcG:l>[i%U9fbd:'XoA):H,l2dP2lN28[AsHes+]0&q_;j[KY5L3tgtG,^rbaf.#]mJW-^X;!1&KfLX(G@YGDrlnY2ghqNpXK\R!Yb@b3i+e+1PP.4Ula*lb]Y[":QSKPpP_?FG[]8Hi+HpSs;o%8Nf;^G%V%jkb0jqopId.V]u[X@1:f@ZC9$.P8'5Mkp$$I%;>YM)R`W[~>endstream
+endobj
+203 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 1149
+>>
+stream
+Gb!TY>Ar4L'S,*:($DD+SQ+Y09+k<p-Dm'1;C?V&hC;5KUa9d_/P3SEmq4!sd#B063)kH">_7%Vo@`ns*>#1+0RY!:!Bq!edmHA)_](j,":QsACtO&M&J(-o4Wkf49F:YI4c]p5Ir7[tO\j%<#$_b\P>o=3U_&4$[9`M\B]\bI'41.RUD&d1(;cnG!Kg@M5a^Gt"#-q=ng$mAM<H)kVpHKTpRlk_59'Di3/aGVGn/a/(\'3gJ&:]GM>euX8(?kb0E'W*fNRf`3n\(i2a=/)\jUQf1aN%m>!r^V8.u9>8Z'sHJCNqr!CE'uVZDC,Tlbj)-ABl>6(9n<\duVqpp.E$LL[i]7COXsa_[P6mjT/B=rj>?BZ)RE&Xn80a'Z6L)8sX5*fT't+!pG&#a27K='9@b_r7*V^f;SG-)+TmbCcZrH<PFHXDTB2r9JMbNe7K4AK.0%-'eScGs52qB%=#BkW0?4@ifM+H'0E`Vk";Q>uA;o.ArDRr.hN:S*26#kTAg3,a\d#,(CND2[k`abp_j9.usIY+h7[e5mrMl08\bj5JPZ@7fL:`/uE+>TM3i0-TZ^IA=.#CY7-#Fm^9HFQ8f=\-PIuspQiOrWijII0FmC40([U"C1Q?QqdW8`N:5]YO2cA?M2>n/I8;HDhd!s"s#h+N@A@,Z]one\9jR.JGr"n+5+Fc"Kur=mNU0JS.1SrT)%PJ5)3C!jamgL5?j@1A"-\<O/5eJ5l307o4T"0_hUGqi!8VMt.@!mpGfC4hj%4MV85Xc:dmuJ9)HE8hZ,:[9%5q<NPA7$7/5Qpb_9,(8c!Z0aCO_;rT,=X0_!PG>P$7O1>'aWKg=$O3k/Gq5:%go=ae-B.\aL\dTb8;J4J-As(TL<jDXm#G@<eIY*QS-rZZe'%"2M?lJIAjL"oT#sL!O0A-=Q-V")#U)3Xmp`$]g1&kHoL)gL)sBU;Kt#N2i"`Yf4R1?>+,]+)LJ0p;`VM)8[9n^>0B[1TQO$m>+3lVmkGO8ba8j2EL$qht9e5^QlWK%Fa@HF@O8?[p_bI]J8NmlO0Pam-b,_9Y4!1j-J6FRY=WGg^[(.VRJn#`j$4@VhWqfDekkKqV6s83GSKZVCRqYm:)l>oK')6Nrt*M.W=g+A[U!C<fY;ug)%-q!"=e+8H~>endstream
+endobj
+204 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 1090
+>>
+stream
+Gb!laD,8n?&BE]&;r!j6h5%VG59p`e1bju-85')R]pgj4&kW@&9,feap9Tt0#=])D*P,iN8jhn!?%."B^HNHbl4*?5DZK8]KQ[S$)2&fVJd;XCi#ljk1l0#aUC)h:Op+1e8u7o*e'F!f,SJ80a++E5;j%J)J/!Sh3Hsa,\rG.P1?S9*dQ.u:D'=9V"!Ecl'+!X4\H'eiVbWU)&lBg*"))ig40X3_4mYU?1/)-Vp^k01*_kKXp_1Mg`qk8n7=rMEO/%.4HuA_9^=haq^NA`;5*9(W%EYiIJ^=UO@),V85WFrOGSDb67\k%OmP$n@N\s^PDRkU_^o.&d1;P'fga:];*8Is=iCFKTE&:8cXmY:iS3c<r4^X$4l0'C^Mf(-Oe2pu)JS71/n;C+V^5`$:r/SK%\JGooq0$h/15RfCVJ,_H&Q8cY-;D@Q8nSX]pEU<rr;!nVb:FV"[G/cER!QY5:+:$MUSJnJe#f&&&!Pj]4G\K_d3*mFEd>Q96,jo*D"N:UU\?Q.qO\Q:@Y&km?_d.V7b!>cX"ZDh$ggIoEYg=p_?*g,f5PGA!02Bn_0+dE2B5ds>Edk9Wtq&"\9g]C3d;[empm&4<aFaRO"HW`kKsX`-'Ki=Mpc[%AS'*!67'b,VsW^L>WUCYrg++s/Nt5nV(#qTC!T7[^TRK:,Z4h]>C'ddj&TW!"%Orp'\eLj?;`[2RC-&6#)frR)6kh53t8I2,MbRsQ7KpDeaa?XYTY.ee`n9Fk>WH)J]%+(8W>?M\N_#\kNg<D`8u'(*L)<a*]e!=&\D!L[C,g$Q29ErcGFD0"p3b@M\Ph`#ZlD,qe+/h8VASs>clQ_JSmPPP!G3)i-JPs.u*'2>W1[8kA>(Li'E?K=\0e5"WMMj#+O3L5'BN[?<t0G.tPq`%ND&S[H_C)<FDoB*NeU"%!Qoi;H5m-B4`bi\Xg9UV(+K->[cL[FRH.O3G_j(\M"p[R`SM/$=s[3`uuS,ig\i?0Y=:aQ!1n<Z6L"BP(s"\WX2;,X![h?\u[J4-u-/#ni3C&.E)6Q7;U&H=Ff;N?C1gAja'"l]i*M\?iub%femKJ=[Ddp[suhV`ZI=JdJN~>endstream
+endobj
+205 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 1176
+>>
+stream
+Gb!TX>Ar4L'Z],,'^'$?SV6MjQV,`FUp="cU^j]>8lH'GA;*9?\ujk=a%<eJCI/i-;J;k8Joc>;o<J<U2?SgQ9E,O"!1uAeG8W(Eh@2/1,^:,Eju)QF`*of;*?^A=gm.Z6*/@2NI;VHG(nk2:*/$s97o9Rk:f7q/2Ju6^hoP1Hg-"6<XV7,WQI;YQ"emF%@'CL4#?^ESWY)Ci@a&9=9qg6)mm:YBR19'>S41f84GWC=MtdFfTA[E7efU<!M#6uC97IY+go12]41hM2k=s[=9pAHe+___AQ"U.'F#d/W&AaWRT=@OF';_13G<%@WbD9-]/iV/e#dri&*j-=<&2%SBW7<!9((#*OUZ!G9T(g8<)uaZ\b#ZbBVOL1lB5Q,i>)],"`G?LA7^R+0cco3)#7:/UQD]"fQ%<Q@%/+!<%uqE8[\\LVqThngO-=+'g28^,NoJ#Q"f8Tncbm2pXgcm45K8=q0F`J!r\XDC=hNcOUOe+V&,bub,*E]S@A4s/YQ!MsR10"=)&M[B2(6r'ILGPp8VT=HA#17UP1cS<@#7hRFY]Z5I'iOm<V5?r(^K_eb@99mNGL/tr7]R,j'0%eUS6@#d2%^chf2`RJ%gM70V?p@7##?fmM@>WC4T%9X$;L0Vf6g'+!qM;p8@#sk4gKU.L\<fN*b#jV%H$M78E)+UD_!0GCh!npk'h5#=3BQnq(2ki^'b1+grjmor1b;-Q,Z!nI2?KUe%b@:b.8(hj_@H1e"iG9JNZV=cK7\SXXY:oA$dt:\DdYf:G#i9A+?(@^K'M]g.Wn%PGs3b`aR,Wp2nCO&4@>8('"k0#]E+=U_Hh9BE1Ba!erg.?@Vkl7O_4EoR>aLb]i(D!YUg3QPIF$l-07!N@rG0geI"?XmCmT.pF539@^oRF0hBc3RZMo]Y_9%$D[^%bHlaN^G7cUYOrd7AhOi5?)bZ`C1j4DO2e9ic'+S9Hi=uG.e$$N+rJcNECjRFb/IgnOq1O$A=/=iuiBSL332"W.PC5W]6t=9PH0]79E'[$RXeNoBXT#M1UlhdrIlbY%puK"G+0E]Re?N$%E,?Xi:+`5#/Ha('ms][d(Se1c-'i\r;V$kfWaCaf!i8ZT:!@ho)K`3O&2=F*2RNa6EnSYYeJPmI?j_m^%mNAEsN%%PL&&(PaD)28rM.2_HjcK#V/G"48"~>endstream
+endobj
+206 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 1031
+>>
+stream
+Gb!l`mr+X[(kBBu=1hn+\0[a@*d;Q[=dC\>CQgC8P^QcA:o2<<`<+;qs*f/WrNT@nE8!T(6,`B.QfjHcpHYBd_/)9)!dsX5gI"41h@1ST*5"p(o31l?,13ft"<oG6>cuq;P`/!0;elR=$"]FI^iG8`"m%EA_)Yq5A_.q2>"*h<_lN`)FM`sgS3'][5Qk(K&E9to!>[[J3amUG7#BhrTfopL_<Kc]2"]6NR_e7="ao]E-?$`t!T#mYI4^*tmeZCUr,D^GV>1pMY`&3MdA>k_6s,$k8=B^)\I&<>?&$2s@PP^T5LQCDLsTFLHOQ#$D2$KfLYQL3^jQjP^tJZRR/V]Da,Ut\<@\ECd;7SU9VOM#hSX0:QItf.$+?#N8ckql<h9AemPZ;^k<ZF#*^ffD3Y#]6kWFd,gS[UUUu3o9SeNal!H_'DK,uBtCl"*'JCs_[A76j"3^;kPOf:1fJgV>1[-Q&UY-13:QD$Mg_auNk^<c^kn6SJ-_e>'!De*8*L-hZd9/u4S5N6+SGs%_tpf?o&qX_TYRV)(O.fL#G;;4435ql!-pb7em/GAT6g!VVdW37sXRJ[JWi%UDTAHt^njkrU-X=U>)\V4gK2YmeV4)\AaO,eHu)YR&McSsdj;7hX,]BlX6gY/`nZGX0#.$[8A0<(0R6M`/_;M'jH*TQ>*DJN34=nWM!)(#iC*Mt7&`\r<`GptV83IE!Z]0KJ1.h0+0_>1;#3#q>S!l6ePp!hRs3K91h883]^:k]=EZB6c<`5EFNG!RE4_Ygh'a=aE5ptX]n!m[T=(H@*VMZ6X?9(PW\]qrO/!D;;eSo`&JW/W/UjTa7u9t#['87HYf:uAf1;fJgM<tD/^Z.^!,VF]X*RY&(^CC3Y++,nKta3mrkgG5+!_l=oY;=Sg[fo7hD))f-9Q%^)*XJ*%U)*1mWlG<r0\td!T[<fNt(L."DIm0KXEDZMb")aMgXe?W(GZ:1k7'ZQ=>)h?GMN5+?ktE\r@#>=5i0"$=i!32.W;15RYmb%L!F9[J[!i+$DPN$~>endstream
+endobj
+207 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 967
+>>
+stream
+Gb!TWDf=>`&B<W!.IPG+2@8F8T>[]c9q>7l8tFHtVS/BSV)4rMRm9?feo+nWA2I73[#),H&.([BSict"o"tW^l3$YPBajLYLZ&L>)>LrH"VK[b_27']m1G&D6PU0O-1cfhPY*Y2j%m>k,SJ80_gm*P;3D9B5mfoF/7#i<8[$KB7UBFTe;5T\KlF$`J4Q[n+J^f7!u<n7JhTbAU-e?ZkYFrDE-u^_T*AFT:Z2$G'Y]RQQ>aV>%K8Ga^*TJ/[se:%0FP]G%KEFU],C&Q+^N\GP"VJl)&C^8=o\hS%&F>b1F]t,ku(nWRLm@K"/P'a,NWO[I81)B<cK*jE,rRJZ9(%8-aUYMC7]#k=s]M>q)k41_b1l4io2:=U'[.W?:UphOj9X""'l`6+==_[kPk!l).jFrBH@m52?NjM4aR*>Jb473\rHpQR$X9m?Y.pMBK/DW'@d=/ED#IL=@C'BW"0s!5:i^6@3#8?JiJ.mVX]Dg2%P-+5X^*I-5/[h1-o4[b*O6ael8N_U5Fn$X<*Zef,n])G1eQ\]j<&E1n1DF(!JG"DjLfrp+'aVPLZ*!M3_R3-'LLqBU+V<g#$;ZdIJ2.K&k?tXVf"m!%;afi9:9&ZK_fg^lPcDM,nV5B5j[1Ou*$rd<$fpgCAO^/NW*<b8i-ROe1#rJ$?m^g#$TEQU=kB5c[%79$aM-Y`_M(^:Qq2bEmR/'YFD>*4AA=M:>d&`]EN"NTf<gmcr.^U'VX0gs177,<i:/^#g%lU)=$6p';h@<KH&@^7-K[71XD/GMpd`H5(e<<=%/BMnIXll5+W?;&C]m^L)W@-Q5_(V5:BX)3%7:^MQrSb2XBmrL26G]=Zt!9l7Y5e?>le-a@#Z>eXP)dAX4>i@DNSQ0PA%2fZ>:8IJNDp@K[OmIhl9gNQt?2SA$pliHf+O&r^.&i/"ZT#:gN[q#Am%47gE]nd+Ur,DNE/(60G+OI_*aO_$B~>endstream
+endobj
+xref
+0 208
+0000000000 65535 f 
+0000000061 00000 n 
+0000000122 00000 n 
+0000000229 00000 n 
+0000000341 00000 n 
+0000000460 00000 n 
+0000000565 00000 n 
+0000000822 00000 n 
+0000001084 00000 n 
+0000001346 00000 n 
+0000001604 00000 n 
+0000001868 00000 n 
+0000002132 00000 n 
+0000002378 00000 n 
+0000002621 00000 n 
+0000002869 00000 n 
+0000003113 00000 n 
+0000003362 00000 n 
+0000003593 00000 n 
+0000003836 00000 n 
+0000004084 00000 n 
+0000004328 00000 n 
+0000004577 00000 n 
+0000004808 00000 n 
+0000005064 00000 n 
+0000005325 00000 n 
+0000005586 00000 n 
+0000005843 00000 n 
+0000006105 00000 n 
+0000006349 00000 n 
+0000006590 00000 n 
+0000006836 00000 n 
+0000007078 00000 n 
+0000007325 00000 n 
+0000007554 00000 n 
+0000007972 00000 n 
+0000008213 00000 n 
+0000008459 00000 n 
+0000008701 00000 n 
+0000008948 00000 n 
+0000009177 00000 n 
+0000009421 00000 n 
+0000009670 00000 n 
+0000009915 00000 n 
+0000010165 00000 n 
+0000010397 00000 n 
+0000010640 00000 n 
+0000010888 00000 n 
+0000011132 00000 n 
+0000011381 00000 n 
+0000011612 00000 n 
+0000011855 00000 n 
+0000012103 00000 n 
+0000012347 00000 n 
+0000012596 00000 n 
+0000012827 00000 n 
+0000013072 00000 n 
+0000013322 00000 n 
+0000013568 00000 n 
+0000013819 00000 n 
+0000014052 00000 n 
+0000014316 00000 n 
+0000014580 00000 n 
+0000014849 00000 n 
+0000015118 00000 n 
+0000015383 00000 n 
+0000015648 00000 n 
+0000015918 00000 n 
+0000016188 00000 n 
+0000016440 00000 n 
+0000016907 00000 n 
+0000017166 00000 n 
+0000017430 00000 n 
+0000017694 00000 n 
+0000017954 00000 n 
+0000018219 00000 n 
+0000018484 00000 n 
+0000018731 00000 n 
+0000018975 00000 n 
+0000019224 00000 n 
+0000019469 00000 n 
+0000019719 00000 n 
+0000019951 00000 n 
+0000020196 00000 n 
+0000020446 00000 n 
+0000020692 00000 n 
+0000020943 00000 n 
+0000021176 00000 n 
+0000021437 00000 n 
+0000021703 00000 n 
+0000021969 00000 n 
+0000022231 00000 n 
+0000022498 00000 n 
+0000022765 00000 n 
+0000023014 00000 n 
+0000023270 00000 n 
+0000023531 00000 n 
+0000023788 00000 n 
+0000024050 00000 n 
+0000024294 00000 n 
+0000024535 00000 n 
+0000024782 00000 n 
+0000025025 00000 n 
+0000025273 00000 n 
+0000025503 00000 n 
+0000025975 00000 n 
+0000026217 00000 n 
+0000026464 00000 n 
+0000026707 00000 n 
+0000026955 00000 n 
+0000027185 00000 n 
+0000027444 00000 n 
+0000027708 00000 n 
+0000027972 00000 n 
+0000028232 00000 n 
+0000028497 00000 n 
+0000028762 00000 n 
+0000029009 00000 n 
+0000029253 00000 n 
+0000029502 00000 n 
+0000029747 00000 n 
+0000029997 00000 n 
+0000030229 00000 n 
+0000030475 00000 n 
+0000030726 00000 n 
+0000030973 00000 n 
+0000031225 00000 n 
+0000031459 00000 n 
+0000031702 00000 n 
+0000031950 00000 n 
+0000032194 00000 n 
+0000032443 00000 n 
+0000032674 00000 n 
+0000032936 00000 n 
+0000033203 00000 n 
+0000033470 00000 n 
+0000033733 00000 n 
+0000034001 00000 n 
+0000034269 00000 n 
+0000034519 00000 n 
+0000035021 00000 n 
+0000035278 00000 n 
+0000035540 00000 n 
+0000035798 00000 n 
+0000036061 00000 n 
+0000036306 00000 n 
+0000036548 00000 n 
+0000036795 00000 n 
+0000037038 00000 n 
+0000037286 00000 n 
+0000037516 00000 n 
+0000037758 00000 n 
+0000038005 00000 n 
+0000038248 00000 n 
+0000038496 00000 n 
+0000038726 00000 n 
+0000038979 00000 n 
+0000039237 00000 n 
+0000039491 00000 n 
+0000039750 00000 n 
+0000039991 00000 n 
+0000040235 00000 n 
+0000040484 00000 n 
+0000040729 00000 n 
+0000040979 00000 n 
+0000041211 00000 n 
+0000041457 00000 n 
+0000041708 00000 n 
+0000041955 00000 n 
+0000042207 00000 n 
+0000042441 00000 n 
+0000042908 00000 n 
+0000043152 00000 n 
+0000043401 00000 n 
+0000043646 00000 n 
+0000043896 00000 n 
+0000044128 00000 n 
+0000044374 00000 n 
+0000044625 00000 n 
+0000044872 00000 n 
+0000045124 00000 n 
+0000045358 00000 n 
+0000045604 00000 n 
+0000045855 00000 n 
+0000046102 00000 n 
+0000046354 00000 n 
+0000046588 00000 n 
+0000046845 00000 n 
+0000047107 00000 n 
+0000047369 00000 n 
+0000047627 00000 n 
+0000047890 00000 n 
+0000048153 00000 n 
+0000048398 00000 n 
+0000048640 00000 n 
+0000048887 00000 n 
+0000049130 00000 n 
+0000049378 00000 n 
+0000049608 00000 n 
+0000050051 00000 n 
+0000050123 00000 n 
+0000050430 00000 n 
+0000050531 00000 n 
+0000052091 00000 n 
+0000053333 00000 n 
+0000054516 00000 n 
+0000055785 00000 n 
+0000056909 00000 n 
+trailer
+<<
+/ID 
+[<9d50a97acd37417c177796c94df0638e><9d50a97acd37417c177796c94df0638e>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 200 0 R
+/Root 199 0 R
+/Size 208
+>>
+startxref
+57968
+%%EOF
+199 1 obj
+<<
+/PageMode /UseNone /Pages 201 0 R /Type /Catalog
+ /AF [209 0 R] /Names << /EmbeddedFiles << /Names [(Content Credentials) 209 0 R] >> >> >>
+endobj
+208 0 obj
+<< /Length 24276 /Type /EmbeddedFile /Subtype /application#2Fc2pa >>
+stream
+  ^‘jumb   jumdc2pa  Ä  ™ 8õqc2pa   ^Æjumb   Gjumdc2ma  Ä  ™ 8õqurn:c2pa:e0a1f3c2-82fb-4f75-8e92-989ea27419f9   ûjumb   )jumdc2as  Ä  ™ 8õqc2pa.assertions   	πjumb   #jumd@À2ªäHùß*÷ÙCic2pa.icon    bfdb image/svg+xml   	wbidb<svg width="716" height="716" viewBox="0 0 716 716" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M508.749 317.399C516.777 287.314 508.991 253.884 485.389 230.282C461.788 206.681 428.36 198.895 398.273 206.923C376.231 184.928 343.39 174.956 311.148 183.596C278.906 192.234 255.45 217.292 247.36 247.361C217.291 255.451 192.233 278.91 183.595 311.149C174.957 343.391 184.927 376.232 206.924 398.274C198.896 428.359 206.683 461.789 230.284 485.391C253.885 508.992 287.313 516.779 317.401 508.75C339.442 530.745 372.286 540.717 404.525 532.079C436.767 523.441 460.223 498.384 468.313 468.315C498.383 460.224 523.44 436.766 532.078 404.526C540.716 372.285 530.747 339.443 508.749 317.402V317.399ZM470.899 244.776C486.892 260.77 493.488 282.601 490.687 303.412L415.577 260.046C412.411 258.218 408.509 258.218 405.345 260.046L317.401 310.82V277.526C317.401 275.191 318.652 273.005 320.676 271.837L387.644 233.174C414.178 218.353 448.346 222.223 470.901 244.776H470.899ZM357.837 311.144L398.275 334.491V381.185L357.837 404.532L317.398 381.185V334.491L357.837 311.144ZM264.776 269.693C265.207 239.305 285.644 211.649 316.453 203.393C338.3 197.54 360.505 202.744 377.127 215.573L302.014 258.937C298.848 260.764 296.898 264.144 296.898 267.798V369.346L268.065 352.699C266.043 351.531 264.776 349.353 264.776 347.017V269.691V269.693ZM203.391 316.454C209.244 294.608 224.854 277.978 244.276 269.999V356.73C244.276 360.384 246.226 363.763 249.392 365.591L337.337 416.365L308.503 433.013C306.481 434.181 303.961 434.188 301.939 433.02L234.971 394.357C208.868 378.789 195.138 347.261 203.391 316.454ZM244.775 470.9C228.781 454.906 222.186 433.075 224.986 412.264L300.096 455.63C303.263 457.457 307.164 457.457 310.328 455.63L398.273 404.856V438.149C398.273 440.485 397.022 442.671 394.997 443.839L328.029 482.502C301.495 497.322 267.327 493.452 244.772 470.9H244.775ZM450.897 445.982C450.466 476.371 430.029 504.027 399.22 512.283C377.373 518.136 355.168 512.932 338.547 500.102L413.659 456.738C416.826 454.911 418.775 451.532 418.775 447.877V346.329L447.609 362.977C449.631 364.145 450.897 366.323 450.897 368.659V445.985V445.982ZM512.282 399.221C506.429 421.068 490.819 437.697 471.397 445.676V358.946C471.397 355.292 469.448 351.912 466.281 350.085L378.336 299.311L407.17 282.663C409.192 281.495 411.712 281.487 413.734 282.655L480.702 321.318C506.805 336.887 520.536 368.415 512.282 399.221Z" fill="black"/>
+</svg>
+  jumb   )jumdcbor  Ä  ™ 8õqc2pa.actions.v2    ﬂcbor¢gactionsÅ§factionlc2pa.createdqdigitalSourceTypexFhttp://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMediamsoftwareAgent¢dnameegpt-6gversionegpt-6dwhenx2026-10-21T07:25:15.875419ZrallActionsIncludedÙ   §jumb   (jumdcbor  Ä  ™ 8õqc2pa.hash.data    tcbor•jexclusionsÅ¢estartÙÇflength^‘dnamenjumbf manifestcalgfsha256dhashX T!DΩ—‹∏UõÜ*f®!k‰™søÌL!3uµÛjcpad@  âjumb   'jumdc2cl  Ä  ™ 8õqc2pa.claim.v2   Zcbor¶jinstanceIDx,xmp:iid:c7a31d78-dd2a-466d-9258-65ff682bae75tclaim_generator_info£dnamegChatGPTdicon¢curlx$self#jumbf=c2pa.assertions/c2pa.icondhashX u>=W1í≥®NÎL˚¡åt∑'w÷–6«e6„ÒkspecVersione2.2.0isignaturexMself#jumbf=/c2pa/urn:c2pa:e0a1f3c2-82fb-4f75-8e92-989ea27419f9/c2pa.signaturercreated_assertionsÉ¢curlx$self#jumbf=c2pa.assertions/c2pa.icondhashX u>=W1í≥®NÎL˚¡åt∑'w÷–6«e6„Ò¢curlx*self#jumbf=c2pa.assertions/c2pa.actions.v2dhashX öŸ∏ﬁâ· k—IE-ÁAÄùd™;ãj˘:W7∞∏Â¢curlx)self#jumbf=c2pa.assertions/c2pa.hash.datadhashX ÆM∫t≈vKC ¬áq¶É°˛∞Ä±êf5∏Çu]Q∑Ûhdc:titleiimage.pdfcalgfsha256  P8jumb   (jumdc2cs  Ä  ™ 8õqc2pa.signature   Pcbor“ÑYË¢8$!ÇYà0ÇÑ0Çl†•¸ÈpåÚÄ1ÓDds0	*ÜHÜ˜ 0J1!0USSL.com C2PA ICA R1 202510U
+SSL Corporation10	UUS0260422155105Z270423155104Z0G10	UUS10U
+OpenAI OpCo, LLC10UOpenAI Media Service0Ç"0	*ÜHÜ˜ Ç 0Ç
+Ç ù∫jLMóÍÅâ∂—æ^XNr°ôﬂiq|Â!#”Å¢5úL£J<Ôn+øÊdÆ◊ÑKi$ZcœÍv
+ê≤e€|<ç·˛¡3wØ'ﬁ; :¥cáòÕMúø¥3D™T07F∏˝öyDsWU£c|›¨X/ÊzÆﬁ•ò√ìNHZ¯‡|§íK’l∫ ¬*»íæu‘îgµW™jöm00,◊Uaåj“S∂ x^ECûNí£ÄÒØ[—≤Î˛ãÔ∫◊7	ï´d-ô…áö¯ø.–ÁcÄñöy†7ì6£5…H…,òcÈDõ5¨πßSlúhs»
+9ÃIÛ £Çg0Çc0Uˇ0 0U#0Ä9=G‹óèØà{MsÕÂÓ§•*0o+c0a09+0Ü-http://crt-c2pa.ssl.com/SSL.com-C2PA-I-R1.cer0$+0Ühttp://ocsp-c2pa.ssl.com0U 00
++ÉË^0)U%"0 ++$
++ÉË^0UÛùM‘Àùr¯F
+vG•hOt0Uˇ¿0	+ÉË^
++ÉË^
+03	+ÉË^&$019bc403-5cd7-7669-afe6-fdb17177d4280	*ÜHÜ˜ Ç Ç8óle°7 Ò˘Ìt∫’¶[5ıglœ+fi@Õı¸“rVﬂ ï(Í¯fﬁBC=¯x†h(â≠µÓ¸ı2“å∏_ÁlÄnÎ[|ó[0Á.B∏∆pö˛˛ 	¨5F’†åIEÄ√∫íU«Zùo“Îÿyõñ:ºDê44}ÙA•3ó/.lQR
+m=I∞À«ÜXÃ‹Óû.È∆9∏3\ ⁄Ó W3T.p(J%)Oí|.“˙›g.zËPx9Q∫É:⁄à~ê#êíıbXöÂ¬®sÜû≈ÿqÈÔ\d{ëÓ7/vòxVdÁoB—}íºÖjomdÖÿˇ"ñÌπÔ≤–\Ñ}h]5[K±≈iHyÊhé†ƒaò:L¯¿$yÂ¶h‡Ô˝÷ê÷.-AduV_ìî∂°úä<∂¿ËmÛ≈CÁv,h§ÚÊÀãàïË{*r$Å=!∆cm/%Ä£ô[™)•˝GÍ·˜kÂ˚[P&m+°Ç]1ı›b®|2‹L«•,r0PÄWìÇ‚ËÆ≥ßØY4ÆrÔ*ùÆx¨‚3ÏSµ…ô“(®*7°N´¸Ã~Xõ'mE·¥*úΩ0W°1. .…‚»T€°íOæ$5ò˛/i‹∏M„ﬁ/Ëlı¡ä‚”˛rw”®+‘WóÆáÿ æì∂âYS0ÇO0Ç7†'+c»ÃM-õÑQrlÙú^2QÆﬁ0	*ÜHÜ˜ 0O1&0$USSL.com C2PA RSA Root CA 202510U
+SSL Corporation10	UUS0251222181730Z301221181730Z0J1!0USSL.com C2PA ICA R1 202510U
+SSL Corporation10	UUS0Ç"0	*ÜHÜ˜ Ç 0Ç
+Ç À:¥Õ∏úÀ)V∏yß¯kˆ˘ÿèr√¶ò≠*A⁄a.GRΩtQæ]ÏzÇ∂¿˚˙Ë'•ãË˛bÛ`Ò_H ssï‰NnÃNz5ﬁX·◊Ç‹“GCwõﬂHàyü£9§YN^‡NGóÚuB◊v=∂§"‹Ì∆o‘rFå÷Q«µ∑zÚì˘#'’ÄPuäp†hÈÁºÑ(|ú*Í)©¿/˛…vFU∞/cÍ}ûÙ∞D§@ﬁ@6\DäTkWHˇªo§’Íé¬◊|ÿºŒiø† MìE;ô.y“œûü)ªFŸxc0ñ3Qú^ìm˙Â4JXx≥)l]|∏uï<ôw!{ÿ¥JÎ⁄Õ«
+÷…¢ﬁÆó≥∂Qñ⁄íõ√≤ªPƒ˛∂§Lï]-íjObÂ‡*˜i†ú’πì ⁄—ª^O∆Ø˘)L–…ÏÎÛ≤qP{v'hë˘Pà∏w5ÿÕ°·◊”)ÁJ∆áTY$¬g≤m	5€∫Œ∏F•‡ã⁄·ßüjŒ`“ƒ˜¡ﬁsyU‡p¥ÔÍÃ«˛vâNf
+ià-Ì√F¢*‰å‘úWF-Xb’ ®˙~¯¬ŸajÀ5]†ì£≤e®/ÌÔòÁ¸~∫HÙ™°q¸ìØÍßNsài’B¿˘ÑíÖOÀT≥=:¯›)ey Cûñ∏áXñ!Ô—ë{ £Ç&0Ç"0Uˇ0ˇ 0Uˇ0)U%"0 ++$
++ÉË^0U9=G‹óèØà{MsÕÂÓ§•*0U 00
++ÉË^0U#0Ä¸*Ju:Ä˙ôcìsWÏæì∞}√{0x+l0j0$+0Ühttp://ocsp-c2pa.ssl.com0B+0Ü6http://crt-c2pa.ssl.com/SSL.com-C2PA-Root-2025-RSA.cer0	*ÜHÜ˜ Ç Œ6˙>Ôñ6-éØUfˇ{+ kVıÀ≠Ω*Å≠•¶–M£>ì‰ìi’‰å®nÊ7T‚%úÏef(<3=¢ö¢ªÕgdJÁæt!°n√´&ƒ;,⁄Uπ˝GN‡çxõ7Éƒt;≈GaÔmAr§€]CS…ñNÂ‡:ﬂ®›.—ØXó÷ÁÙ_r#<kœΩ9´åì®èßvY>·íı˜Ÿ˚Fb´nn‘àF†≥/*j_•N⁄¯‘¸ÃŸ£<©wE
+¡˘òπ9ÀÃ°q¿*Çq”‰ˆ%‚Q!m÷ﬂ‰SçoJ}é^¿∫’wy!ÅzŒÌ˜õé∂≤äBVùèkA*˛kúãÓ£(œ_ÛÈ–d÷Ó¬âKÎíœıØ¬'M∏ë°7%ôÊ˝Ä‹Ùº«7{æ¥-gX/Á√≥ãqÂDz0∂•≤u>[#~;”T¶:π«Ã3’j5zÅv/˛W⁄i¯>?ÔTèã{F√cû˙Ìƒ/pÑ+ˆVÇÙßÀ$◊l^${:Ω©X;i≥úè“ptˇãn&ª√´E«SñúGµ∆F´^ı¸àãh£5Â|jïeµ´Îπˇ∫∏‡õJG≤ŒÏ/â}ÓØúMƒ…Œı2=è˜&4˛"ãzÌ˘^^g_Q[€$V˚—Y°∑ﬁöf	∂—Ü.˙}~ïyõDf|6Öˆı£gsigTst2°itstTokensÅ°cvalYå0Çà	*ÜHÜ˜†Çy0Çu10	`ÜHe 0Åà*ÜHÜ˜	†yw0u
++Éø0010	`ÜHe  ˆS¸OT«‡ŒòØyFﬁ'±∆2Ç¯˛X_ü*",	 ◊yç>L∆ı
+20261021072520.313639Z0Ä	 ±°˚ı¬ª	†Çf0Çˆ0Ç^†a€F(2äåçJ∑ø˛`„l?q∑0	*ÜHÜ˜ 0{10	UUS10	UCA10USan Francisco10U
+OpenAI OpCo, LLC10
+UTSA10UOpenAI TSA Issuing CA0260408174626Z370709174626Z0u10	UUS10	UCA10USan Francisco10U
+OpenAI OpCo, LLC10
+UTSA10UOpenAI TSA Leaf0Ç¢0	*ÜHÜ˜ Çè 0ÇäÇÅ Í ≈≠î˝˝'ü«xßa ˇ)a*˚°àÕ_®¢óùâ/ãë»º∞ñê=UÇ¡ñé6j≠âiËê€,D2É®
+ÕwÂ5ËÓ®d[˛∏‡éùÁ °(√5›ß7È"˜	Móö¥Ñs¿.|©PG(†¥i∞á)zY˛5B˘ŸiRJ 7ÚhÃÒ-∑Çñ KF\=§Ü∏KEf8¢NM' ï∫uÃNájüt√ $_ƒ~\Æ˛ÛïÌ ëﬂ<ıÜõ*^÷–›…˙»M√…ÑZI,‰8s`R∏LÓ∆Û∑∂ÿ›j©Œ ∫]÷ƒ\5dÚ#S?bée]p+‘…k	ÅERËWÌZF]⁄]vú%yhÉQ§òÑuëròUˇÿ„Cb±Ìig'Aº≈èÚj+ÉIË·-4ª9ØgΩ¥ï»≤ΩEgÕràî_UK,≠ØÌ•Ù$Øw>ÉädQèëå9ñK∞=Æ˙ô°>å=æ6°.ıcµ £x0v0Uˇ0 0Uˇ¿0U%ˇ0
++0U§'TÇ¢äÄ{=≈ÜÕ?pŸ¬ÉôQx0U#0ÄÚ∞«T=#CÖ‹ s–rÄ=∏®0	*ÜHÜ˜ ÇÅ  ˚$OA¿¿ºò≤2 ç ôH5OƒFV~ß>?∂•#˘*H>‡QùE@x¡ªÉNìP…õ'ñhﬂMŒÚˆ“y´ÔÍ¡⁄?ıòYÊpÕâÙÓGã™ÀÏˇå~·FÿëÊú∏‰4Fˇa“x¯}89„RÌ_fËs¿ r;‰®´éÜ*£7!˘;ﬂ{\TÿL«j*KœCt`Äs£…—wØá©˝µ±Ñjnøà*Œö°ö´¢ûÇH7≈cQó€R|og…iB’œı˚≠^ãê‚‡y<.Éjû•Ë%AèÖÌ‰¡†:ç˛ùRPÔáﬁ·dÕU˘! ﬂ∂)Ôü'n—∫4F´J"OÁbw›E#›a-¬1)èƒπ~y´¥W‘¡Ïœ·\{eI∞ÎM´§«'@N¶¥µèœ|√¥Cßv”^0cÓ®Æ5(td´Z5„[/:>N
+a÷0MCõˇN.∆!π>:, W0ujédK¢–	—◊†g&Amg¯pv∏%&V˘ë&'√KI0Ç~0Çf†ç ∆≈≈⁄∞ºÒNï•Íº0	*ÜHÜ˜ 0x10	UUS10	UCA10USan Francisco10U
+OpenAI OpCo, LLC10
+UTSA10UOpenAI TSA Root CA0 260408174626Z21260409174626Z0{10	UUS10	UCA10USan Francisco10U
+OpenAI OpCo, LLC10
+UTSA10UOpenAI TSA Issuing CA0Ç¢0	*ÜHÜ˜ Çè 0ÇäÇÅ âº‘π‚»°æaªﬁ<df~ßæúm”©0&<Ù‡k 9ﬂï4Ì©¢eH€7Ü2ÉéÃ
+J†¿Û4l†¿òÕ+ü•ÙÀ|Ÿ&ﬁ~…M¢Ôc[ëÊˆY®“˙N˘Ÿ8+ZÕ`ZòÅò®◊S∆„÷.H¨CW	ÈîÚG˘lEä`∑˜Æ/^¢5NÖ8Öiü4ù–MÿC=Õ4m¸cì¸”pªJËvËjNfI†Ì¸¯æÔö∑®w¨Ô∑8Ãπ‘*3ƒv÷@wÀ˛«]-@”ﬁã<¿÷@AôÀî?,} kR¸û P∑	GE·#U˙±OoTòïÙ}∫¯h·"z‹äëCã∂.C±b†æ $é.Ôø§—MË∏?1œ&=≈ PÍÚŸ$ dÌ’sû.px™ﬁV<˘‘Ä¢Ë≠Øˆ˚®£\Àh´D€0wÚƒ4tkUm∆á˚Ú2<ûqE˜ÏP˚˛÷1&ª–ƒMa‚B€Ø√+n_+Ê‚∞Ôç\DÕ¿s}è¢ÈΩmÇº%eÑ0iÌ £{0y0Uˇ0ˇ 0Uˇ0U%0
++0UÚ∞«T=#CÖ‹ s–rÄ=∏®0U#0ÄX¬@†<Gv+®Ên®ëñéñ»∑Ÿ‰0	*ÜHÜ˜ Ç íÏ7\ﬁlÎd⁄Æ°	0rÆ‹rı;ºz=÷∆·/ˆÉ3}ËW@NLô™k‘ôŸã€k÷L¯ –Y3”°†8\#àD$˚á·ˆì'º°ÌL_g]ˇ5´1“Ï{‘@C7O¬Ñú∫d»∞¢~ö6¯·–Ç≥PC≤‡UΩÄî»YRNJtﬁ]«EXõ∑˙0™;‹Gº’.,π8c,yZ∑›U≠=BﬂàœÒh˛s ‘Z∑ﬁ$óë¿Ág˛‹¶
+Û•F≥QœçØ_„»∏@∆Ω„˘÷Kq–d]Âd¬K¿^w—=«[ûœ{˝îîÁKQ⁄˚dÙ´5îÒˆæ~+›≤ö=P›P√ñdém´sü(;w–óÌoEO±3._FÎÉ∂©aº◊ÇÆ¯Äo¬„i0Êm|:Dí+ò-Ø‹4¡æ•*HÁá»ﬁ8µ3 „ÑPpÒ≤KﬁçOˆë‹_Ö˙ÒÊ—◊ ßÓ¥üˆ!x)Å„pXwÜ§:KóÉFË⁄¬jv…©À!Eæe±†Ü.ÄºYKMõCm¥◊Ñ‡¸’»aêCéjù√Ò!<Ñ]˛;÷ÿ#9E_q˙2˝†ÄïDµO Â√t˝‚NárÜÙQáΩ‘µ+5lí§;kjù∫˝¿;úv¬’9I⁄„î>Pj◊L‚âaùÔÎœ≈√@npz80ÇÊ0ÇŒ†P;lâå$3,è˜Oé˚}ÇÏ0	*ÜHÜ˜ 0x10	UUS10	UCA10USan Francisco10U
+OpenAI OpCo, LLC10
+UTSA10UOpenAI TSA Root CA0 260408174625Z21260409174625Z0x10	UUS10	UCA10USan Francisco10U
+OpenAI OpCo, LLC10
+UTSA10UOpenAI TSA Root CA0Ç"0	*ÜHÜ˜ Ç 0Ç
+Ç ˆíÈ“∫≠û·¨u®Vÿ™±≥jí_ñyıí∑-$¯ø¿Ø`æ¡öÕyö‹lö˛6ö¡ò§?‰,ù∫••Ps≥
+¬˘ÛƒI/xΩ“ÏºÁ?Ùõ—Ú†a¢,â% Q˘%ú“∆/ÙâƒA˛&”m5ÕÏª5`@®ÖQæˆÓêòÒ*ÿùzkjŸ.ŸcÛÂ\)≈Ü"¡ähÕÎ8û©Pñ[#C˚8ˇB|;:°Q/%…H‹1ˇPrÓ|°wÕoÅaÛ?ønË“±¶6‰k2˚˛w®^õ\››1êLéeˇÅÀAŒ(1S CŒHn}÷d≥)‰¥.:∑TZrVWÛ®j}ÔÊa›e»H	Iô2t
+¢Ã›ì S¨#ΩÇÖ ±ÔæÌ°w Ó:F3¢ûÏØÈ1f¥fo≤âì†~ï!ŒA¯^éÈÕπ¿’3]x––'1œP0rs⁄j¬¿ìœ≠‹dáˆ˚Nàvı>Ôˇí,ôw.ˆ‹ò∂ù	:˝Ù	«è_ZÈ~H	+µäÉÚ[<,Øë¢ùA∑Rh—ø∞¿⁄O`ΩÓ)™Ìáçq\(åçà£%cEÿ¸{aèlFT;\…∞ÇØÉ»±#?ü[Ó¢◊Tµ*SÆªÖ€¶˙óûÏÑârÛz@…∂ÖXG[Ò$a9¢Lﬁÿ∆®"Úûø[L,À £f0d0Uˇ0ˇ0Uˇ0UX¬@†<Gv+®Ên®ëñéñ»∑Ÿ‰0U#0ÄX¬@†<Gv+®Ên®ëñéñ»∑Ÿ‰0	*ÜHÜ˜ Ç X¯ÅëòÚla˛»Ü÷[Ñ¶÷æ∏¶]]IÀ∏°)Õ-ù∏X˘Ñâ=<¯o’j¥*¢UígÅô^µT˚öFÄ„Q S¿¡àWﬁÔÇU~„Ù}Î&¸Éˇ!®¡¨ﬁ€ì´Õ–0v:ìùŒ™g9.Ätﬂm~v/ÈÍPAã8=lÂ‡>Ó/€dT6^æbE∂—!¥Ä<åÎ⁄ú÷J©’Te[k—X~¿IáÎÎK_í;î◊öÜˆ°YŒG8¨√∞td—¿R;°±{(k·ió¯(;'ˇÆ§û˜eÀ†ÙÍπΩîŒD‚ò±
+HhÓU©!•`è˛ ÷}—{Ü úÛ®x–∆⁄@.»Å\b®*¡˚VÁyéØÏÂ€”p˛FÃc®dÒ<ÈØ•dº^øÖ-∞Œ„π”§◊RªpãÜù˚.ø
+ˆ“U+#B+C\Ï°Ça?œqÌ∞˜óÈ‰À¬<¸¨w∑∂‹ ¡LÈâ≤≤/√~ídúµÑﬁÃñ˝â∞KµC}“È≠Ü˝Ÿ-üΩ Ó¿¥GV#|HëNgâ {b¡…^UÒˆ∆Q#WoÔáæ Fyæî±» (ùïäà&UfRÔŸK∫®ZÈ¬,≠ü√\BÛ°ı'dyqå
+Zû˝π˘Eyp·jµ7ñéX˝EøT%åÉ=Ÿ&3#–Xw¶∏1Çh0Çd0Åì0{10	UUS10	UCA10USan Francisco10U
+OpenAI OpCo, LLC10
+UTSA10UOpenAI TSA Issuing CAa€F(2äåçJ∑ø˛`„l?q∑0	`ÜHe †Ç%0	*ÜHÜ˜	1*ÜHÜ˜	0/	*ÜHÜ˜	1" ÑΩ¡Œ<Vÿ,˙jxıYèº_JÁÑrCpRRLﬁ∆0Å’*ÜHÜ˜	/1Å≈0Å¬0Åø0Åº ΩOπ≤êLÅ6gànÔA·m˛Ÿ"ùø[íJ–¢ƒ`F"z0Åó0§}0{10	UUS10	UCA10USan Francisco10U
+OpenAI OpCo, LLC10
+UTSA10UOpenAI TSA Issuing CAa€F(2äåçJ∑ø˛`„l?q∑0	*ÜHÜ˜ ÇÄk∞∂^πu|⁄gs<≤í(+2…AƒΩ3ìMnÿH–Y«ˆÍÌK"ı˝◊π‹7åB⁄?2©ixY·#ê˜ÓÿË±¬Ùóu˛ÄüS≥ß™!‚uƒá‹›oñ ÙM`‡]Øˇ`Ëﬁ¬UÙ≤ (ŒCCWIË∆V^Ñ>Eb
+Ú•û‚ÍÜ∆O°W‰N¶⁄äÍ"ÁUév_¬6ﬁhe¥2/›F≥¬Zêëa4´˙ìVa∞âî&P(˜Ú=`k±©îPÎ–”ORÓu∂6~‡µ8¡,§∆ Q±É„lA˝]π0ÿ¥i–Ça¿£P`º≈ûΩÁí€ﬁä€ç’pÔÚ•73æ≥∫Wò[r–ï&}ûvƒ3±ˇΩ2ÌüâüﬁX›fE ò˛À.tm@à‹™™ºÄË„Œ@û=í€î}æ1$É1°â¥émQıu;WÕôå –õxµã±Çüs‚AZ™ªı…´∆ˇ —Á"Yá™cxß≥y”⁄?erVals°hocspValsÅY◊0Ç”
+ †ÇÃ0Ç»	+0Çπ0Çµ0ÅÈ¢=™™xé˙ˆL˙^j—@MÂTÚÆ20261020220751Z0Åò0Åï0I0	+ ﬂÇ7S^Sÿ3±‡=$5ÒuÊ·
+9=G‹óèØà{MsÕÂÓ§•*•¸ÈpåÚÄ1ÓDdsÄ 20261020220751Z†20261027220750Z°"0 0	+020161022220751Z°#0!0	+0K˙ŸÀÄî…¥ﬂ¢`øí3)0	*ÜHÜ˜ ÇÅ qˇv„|ª*Ö©ÒWxÊH¬Ñœ®Ì•-Mã˚<	h0£L≥R√)˘|óÊÚj/ç—cYG¥÷∆_Îk#´FÓëz‰%›e ÇÒCS}Noÿ!Côï@$¨ƒ\0Œ;ZÙÁ\Ãb$CT•?Ô¥]BÂF	Ô˝…a#Ü¢Äpj‹HªW<Â\ººﬁE›SvÙÎ5Dv[L.˘gLWäÈruò)lO£ø™ìè$÷=§HÕ1-/†∞é÷P”¯a˜©√QÅ≠ê=n±¯QÛ`)NÜªv
+‰mÇüEc“]sÒﬂìP˚Bı£ÓgE¿|Rçrc˘“µá Q_ÛÁ∆ª◊%ˆÍ⁄MàdqÃólÔFü’ÆˇÔ4L8XyË èZ]Fﬁ^"SPπ®·/©π∏œÃg˝˛Í=√Z&ìqKmæ}Çì„˝Oıú7W9ÍıV˝NI)XÈ◊˚˘GF´‘`cßTüMP)UK—6În¶[Ëƒ≤”R”ÖLhM†Ç10Ç-0Ç)0Ç†ZJ≤?–(∆˛K≥?n=„'∫0	*ÜHÜ˜ 0J1!0USSL.com C2PA ICA R1 202510U
+SSL Corporation10	UUS0260102201415Z270102201414Z0M10	UUS10U
+SSL Corp1+0)U"SSL.com C2PA ICA R1 OCSP Responder0Ç¢0	*ÜHÜ˜ Çè 0ÇäÇÅ ¢PìAÊJKﬁõ¶ït&X<ÏR¸ªî2Õ√∆Pﬂ–Ωú∆npã#ó◊åÓÃ|VÓgæ˘ö¿í∞Î∫•3ˇmiêÉ/à-Ì∞K],õπ∏e$cÓ∞$`ç
+Ë¯y∆”a5[åóXü≥å\ÿ‰∆¶–C≥ß”TŸlà˜ß∏ƒÿn˝1(ﬁ	.ê'ısŸw¶’Pö ŸºÀ2≈Fπ¸¢UMÓ†õ¨hj¡?8*zÿ”]∫¥≥ÎùU)ÓÏ“7üÆ≈6©ú∞∑ﬁD*ãËPß Äy{%œŸ9ÚûEõw∫x	†¶N{@é1˝Í"háÄƒÇ!‰OZÚÛà§Kâ*~L$&©†ö…ù|ÓkbÖ"2Ó÷‹+“ﬂ÷F4v†Ç(xéæ*›‰÷j*w€tz5'¶á¡∏:SÅ™ö÷+ìØ„õ∑e“&0J•æ ÒãZ4¶°“Ör8X9ƒÏ>2Ñﬂ7y÷0”7xÊËÕíÈn+nÏ0Î28.©<“-Â £Åá0ÅÑ0Uˇ0 0U#0Ä9=G‹óèØà{MsÕÂÓ§•*0	+0 0U%0
++	0U=™™xé˙ˆL˙^j—@MÂTÚÆ0UˇÄ0	*ÜHÜ˜ Ç ªs¶UÑ£hPÎÒ†l◊…)Ñù>®/Ì
+ª†Î´À¡∏Ü∑0%HmÛ·Ω°M(“+e`D‹∂ç´U?◊›Ö˛ó[$,Ï≠KKÙª	˙û∞‡∞∞˝éDr¥èj›cËÎ≤÷‘«ÒÁãﬂﬂlƒ	¢˝=sX¡()¢k`i0);U¥å©§ê©p>nrƒv0iÇO%¥OUŒÈHœ_ãÕVkﬂ‹ûÜ65é¡7ïs∏Ì∂®DæˆóﬁIºè°>r'–=!|R\P©«‹©˚˜m∞*&†îﬂdÖåß=ä:1të!·ÏJﬂÖhŒa©§k23”hÊ…ø≥¸ˇïÒ◊¬eJlNG˛®`îwhAŒN(D•∆òá®5Úéf™$Ωj¡Æ kﬁt£w&eß•¬(%˝>©ÂIπˇthrGP˚tö"hÖåøÉ úŸ„m¢<\«N•v“ˇ¬™≈Æ¥¸*Bl'®¥÷9ÀôXÀ√±¸6Ë5‘À^…òòŒËÇãÌXa∫aë—©z…>X‡¸îHLtÊœ‘|≥ÚË#KË0hª'Ïπˆ	∂ÌyìÂ
+Çµ«Á.∆Ökì•AY)î∫X”oñMüQ3ë?¿∏Pœµ∫`àÈ7
+Lñü#x⁄¡ é≈ñ>l˙_ 7Vﬂ	!òíy˜¿ø„Œíß´,W=A‘â‡?cpadY&t                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    ˆY ∆-òNó]Ú2ÛÙ∏	ÈäKa√πÚrÖ‡Ùyx“ı‚á][¸|ˆï¶ˆn∞˜Z…ΩƒJY\èn(råÊd^ö›ªg4Ã;”÷|‰Ò≠”Ùÿ8<	9{Ù
+πkÆxÁx«/Ñ˙!è5Å!9˛&>€ª~Û(W÷˜≈?ÌyŒáÖ-}ÔítZxeŸºM”˘wtyÓ<≈ó;cò≠Ü◊±∑	UD∂FcsZÓö`v~$5H¯«'é9≈fAûªê»ŒBÎBiáâLŒOöI⁄LÏÈ—ƒ1@ÿˇsãÂ”Ã°˚∂â¥'ŸUB*∞çb¡åÿ]u
+endstream
+endobj
+209 0 obj
+<< /AFRelationship /C2PA_Manifest /Desc (Content Credentials) /F (Content Credentials) /EF << /F 208 0 R >> /Subtype (application/c2pa) /Type /Filespec /UF (Content Credentials) >>
+endobj
+xref
+199 1
+0000062348 00001 n 
+208 2
+0000062508 00000 n 
+0000086888 00000 n 
+trailer
+<< /Size 210 /Root 199 1 R /Prev 57968 /ID [<9d50a97acd37417c177796c94df0638e><9d50a97acd37417c177796c94df0638e>] >>
+startxref
+87086
+%%EOF

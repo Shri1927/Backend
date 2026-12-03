@@ -1,0 +1,805 @@
+// ============================================================================
+// SIFGuru — User Profile Management — Prisma Schema
+// Generated from dbschema.md v1.0 (25 November 2026)
+// 28 tables across 8 PostgreSQL schemas
+// ============================================================================
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["multiSchema"]
+  // After generate, Prisma client supports all 8 schemas below.
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  schemas  = ["platform", "identity", "rbac", "auth", "analytics", "audit", "privacy", "support"]
+}
+
+// ============================================================================
+// ENUMS
+// ============================================================================
+
+enum Platform {
+  ANDROID
+  IOS
+  WEB_ADMIN
+
+  @@schema("auth")
+}
+
+enum OtpPurpose {
+  REGISTRATION
+  FORGOT_PASSWORD
+  CHANGE_MOBILE
+  VERIFY_EMAIL
+  CHANGE_EMAIL
+  CHANGE_EMAIL_CURRENT
+  CHANGE_EMAIL_NEW
+
+  @@schema("auth")
+}
+
+enum OtpChannel {
+  SMS
+  EMAIL
+
+  @@schema("auth")
+}
+
+enum OtpDeliveryStatus {
+  PENDING
+  ACCEPTED
+  DELIVERED
+  FAILED
+  UNKNOWN
+
+  @@schema("auth")
+}
+
+enum LoginMethod {
+  PAN
+  MOBILE
+  ADMIN_EMAIL
+
+  @@schema("auth")
+}
+
+enum MfaMethod {
+  TOTP
+
+  @@schema("auth")
+}
+
+enum ConsentRecordType {
+  CONSENT
+  NOTICE_ACKNOWLEDGMENT
+  TERMS_ACCEPTANCE
+
+  @@schema("privacy")
+}
+
+enum PrivacyRequestType {
+  ACCESS
+  CORRECTION
+  WITHDRAW_CONSENT
+  DELETION
+
+  @@schema("privacy")
+}
+
+enum RoleCode {
+  SUPER_ADMIN
+  VB_ADMIN
+  CLIENT
+
+  @@schema("rbac")
+}
+
+enum VerificationPurpose {
+  REGISTRATION
+  FORGOT_PASSWORD
+  CHANGE_MOBILE
+  VERIFY_EMAIL
+  CHANGE_EMAIL
+  CHANGE_EMAIL_CURRENT
+  CHANGE_EMAIL_NEW
+
+  @@schema("auth")
+}
+
+enum ReportFormat {
+  CSV
+  XLSX
+  PDF
+
+  @@schema("platform")
+}
+
+enum ReportJobState {
+  QUEUED
+  PROCESSING
+  COMPLETED
+  FAILED
+  EXPIRED
+
+  @@schema("platform")
+}
+
+// ============================================================================
+// PLATFORM SCHEMA
+// ============================================================================
+
+model Application {
+  id                  String   @id @default(uuid()) @map("id") @db.Uuid
+  applicationCode     String   @unique @map("application_code") @db.VarChar(50)
+  applicationName     String   @map("application_name") @db.VarChar(150)
+  description         String?  @map("description") @db.Text
+  androidPackageName  String?  @map("android_package_name") @db.VarChar(200)
+  iosBundleId         String?  @map("ios_bundle_id") @db.VarChar(200)
+  createdAt           DateTime @default(now()) @map("created_at") @db.Timestamptz()
+  updatedAt           DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz()
+
+  // Relations
+  memberships          UserApplicationMembership[]
+  userRoles            UserRole[]
+  devices              UserDevice[]
+  sessions             UserSession[]
+  otpRequests          OtpRequest[]
+  loginHistory         LoginHistory[]
+  activityEvents       UserActivityEvent[]
+  dailyAnalytics       DailyAnalytics[]
+  dailyFeatureAnalytics DailyFeatureAnalytics[]
+  auditLogs            AuditLog[]
+  legalDocuments       LegalDocument[]
+  userConsents         UserConsent[]
+  privacyRequests      PrivacyRequest[]
+  supportRecords       SupportRecord[]
+  reportJobs           ReportJob[]
+
+  @@map("applications")
+  @@schema("platform")
+}
+
+model UserApplicationMembership {
+  userId             String   @map("user_id") @db.Uuid
+  applicationId      String   @map("application_id") @db.Uuid
+  firstAccessAt      DateTime? @map("first_access_at") @db.Timestamptz()
+  lastAccessAt       DateTime? @map("last_access_at") @db.Timestamptz()
+  registrationSource String   @map("registration_source") @db.VarChar(50)
+  createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz()
+
+  // Relations
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  application Application @relation(fields: [applicationId], references: [id])
+
+  @@id([userId, applicationId])
+  @@index([applicationId, createdAt(sort: Desc)], map: "memberships_app_idx")
+  @@map("user_application_memberships")
+  @@schema("platform")
+}
+
+/// Report generation jobs (proposed table from API spec)
+model ReportJob {
+  id               String          @id @default(uuid()) @map("id") @db.Uuid
+  applicationId    String          @map("application_id") @db.Uuid
+  requestedBy      String          @map("requested_by") @db.Uuid
+  reportType       String          @map("report_type") @db.VarChar(100)
+  format           ReportFormat    @map("format")
+  sanitizedFilters Json            @default("{}") @map("sanitized_filters") @db.JsonB
+  jobState         ReportJobState  @default(QUEUED) @map("job_state")
+  storageKey       String?         @map("storage_key") @db.Text
+  createdAt        DateTime        @default(now()) @map("created_at") @db.Timestamptz()
+  completedAt      DateTime?       @map("completed_at") @db.Timestamptz()
+  expiresAt        DateTime?       @map("expires_at") @db.Timestamptz()
+  failureCode      String?         @map("failure_code") @db.VarChar(100)
+
+  // Relations
+  application Application @relation(fields: [applicationId], references: [id])
+  requestedByUser User     @relation("ReportJobRequestor", fields: [requestedBy], references: [id])
+
+  @@map("report_jobs")
+  @@schema("platform")
+}
+
+// ============================================================================
+// IDENTITY SCHEMA
+// ============================================================================
+
+model User {
+  id                 String    @id @default(uuid()) @map("id") @db.Uuid
+  userCode           String    @unique @map("user_code") @db.VarChar(30)
+  mobileEncrypted    Bytes     @map("mobile_encrypted")
+  mobileLookupHash   Bytes     @unique @map("mobile_lookup_hash")
+  mobileLastFour     String    @map("mobile_last_four") @db.Char(4)
+  emailEncrypted     Bytes     @map("email_encrypted")
+  emailLookupHash    Bytes     @unique @map("email_lookup_hash")
+  mobileVerifiedAt   DateTime? @map("mobile_verified_at") @db.Timestamptz()
+  emailVerifiedAt    DateTime? @map("email_verified_at") @db.Timestamptz()
+  createdAt          DateTime  @default(now()) @map("created_at") @db.Timestamptz()
+  updatedAt          DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz()
+  lastLoginAt        DateTime? @map("last_login_at") @db.Timestamptz()
+
+  // Relations
+  profile              UserProfile?
+  credentials          UserCredential?
+  memberships          UserApplicationMembership[]
+  userRoles            UserRole[]
+  devices              UserDevice[]
+  sessions             UserSession[]
+  otpRequests          OtpRequest[]
+  loginHistory         LoginHistory[]
+  mfaCredentials       MfaCredential[]
+  activityEvents       UserActivityEvent[]
+  consents             UserConsent[]
+  privacyRequests      PrivacyRequest[]
+  supportRecordsOwned  SupportRecord[]        @relation("SupportRecordUser")
+  supportRecordsCreated SupportRecord[]       @relation("SupportRecordCreator")
+  supportRecordsHandled SupportRecord[]       @relation("SupportRecordHandler")
+  profileChanges       ProfileChangeHistory[] @relation("ProfileChangeUser")
+  profileChangedBy     ProfileChangeHistory[] @relation("ProfileChangeActor")
+  auditLogsAsActor     AuditLog[]             @relation("AuditLogActor")
+  auditLogsAsTarget    AuditLog[]             @relation("AuditLogTarget")
+  rolesAssigned        UserRole[]             @relation("UserRoleAssigner")
+  rolePermissionsAssigned RolePermission[]    @relation("RolePermissionAssigner")
+  userPermissionsAssigned UserPermission[]    @relation("UserPermissionAssigner")
+  privacyProcessedBy   PrivacyRequest[]       @relation("PrivacyRequestProcessor")
+  verificationProofs   VerificationProof[]
+  adminInvitationsCreated AdminInvitation[]   @relation("AdminInvitationCreator")
+  adminInvitationsForUser AdminInvitation[]   @relation("AdminInvitationUser")
+  reportJobsRequested  ReportJob[]            @relation("ReportJobRequestor")
+
+  // CHECK: octet_length(mobile_lookup_hash) = 32 — requires custom SQL migration
+  // CHECK: octet_length(email_lookup_hash) = 32 — requires custom SQL migration
+
+  @@index([createdAt(sort: Desc)], map: "users_created_idx")
+  @@map("users")
+  @@schema("identity")
+}
+
+model UserProfile {
+  userId          String   @id @map("user_id") @db.Uuid
+  fullName        String   @map("full_name") @db.VarChar(200)
+  dobEncrypted    Bytes?   @map("dob_encrypted")
+  panEncrypted    Bytes?   @map("pan_encrypted")
+  panLookupHash   Bytes?   @unique @map("pan_lookup_hash")
+  panLastFour     String?  @map("pan_last_four") @db.Char(4)
+  profileImageUrl String?  @map("profile_image_url") @db.Text
+  preferences     Json     @default("{}") @map("preferences") @db.JsonB
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz()
+  updatedAt       DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz()
+
+  // Relations
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // CHECK: length(btrim(full_name)) > 0 — requires custom SQL migration
+  // CHECK: octet_length(pan_lookup_hash) = 32 — requires custom SQL migration
+  // CHECK: PAN fields all-null or all-not-null — requires custom SQL migration
+
+  @@index([fullName], map: "profiles_name_idx")
+  @@map("user_profiles")
+  @@schema("identity")
+}
+
+// ============================================================================
+// RBAC SCHEMA
+// ============================================================================
+
+model Role {
+  id          String   @id @default(uuid()) @map("id") @db.Uuid
+  roleCode    RoleCode @unique @map("role_code")
+  roleName    String   @map("role_name") @db.VarChar(100)
+  description String?  @map("description") @db.Text
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz()
+  updatedAt   DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz()
+
+  // Relations
+  userRoles       UserRole[]
+  rolePermissions RolePermission[]
+
+  // CHECK: role_code IN ('SUPER_ADMIN','VB_ADMIN','CLIENT') — enforced by RoleCode enum
+
+  @@map("roles")
+  @@schema("rbac")
+}
+
+model Permission {
+  id             String   @id @default(uuid()) @map("id") @db.Uuid
+  permissionCode String   @unique @map("permission_code") @db.VarChar(100)
+  permissionName String   @map("permission_name") @db.VarChar(150)
+  moduleName     String   @map("module_name") @db.VarChar(100)
+  description    String?  @map("description") @db.Text
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz()
+
+  // Relations
+  rolePermissions RolePermission[]
+  userPermissions UserPermission[]
+
+  @@map("permissions")
+  @@schema("rbac")
+}
+
+model UserRole {
+  userId        String   @map("user_id") @db.Uuid
+  applicationId String   @map("application_id") @db.Uuid
+  roleId        String   @map("role_id") @db.Uuid
+  assignedBy    String?  @map("assigned_by") @db.Uuid
+  assignedAt    DateTime @default(now()) @map("assigned_at") @db.Timestamptz()
+
+  // Relations
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  application Application @relation(fields: [applicationId], references: [id])
+  role        Role        @relation(fields: [roleId], references: [id])
+  assigner    User?       @relation("UserRoleAssigner", fields: [assignedBy], references: [id], onDelete: SetNull)
+
+  // Dependent relation
+  userPermissions UserPermission[]
+
+  @@id([userId, applicationId])
+  @@index([applicationId, roleId, userId], map: "roles_app_role_idx")
+  @@map("user_roles")
+  @@schema("rbac")
+}
+
+model RolePermission {
+  roleId       String   @map("role_id") @db.Uuid
+  permissionId String   @map("permission_id") @db.Uuid
+  assignedBy   String?  @map("assigned_by") @db.Uuid
+  assignedAt   DateTime @default(now()) @map("assigned_at") @db.Timestamptz()
+
+  // Relations
+  role       Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+  assigner   User?      @relation("RolePermissionAssigner", fields: [assignedBy], references: [id], onDelete: SetNull)
+
+  @@id([roleId, permissionId])
+  @@map("role_permissions")
+  @@schema("rbac")
+}
+
+model UserPermission {
+  userId        String   @map("user_id") @db.Uuid
+  applicationId String   @map("application_id") @db.Uuid
+  permissionId  String   @map("permission_id") @db.Uuid
+  isAllowed     Boolean  @map("is_allowed")
+  assignedBy    String?  @map("assigned_by") @db.Uuid
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz()
+  updatedAt     DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz()
+
+  // Relations
+  permission Permission @relation(fields: [permissionId], references: [id])
+  assigner   User?      @relation("UserPermissionAssigner", fields: [assignedBy], references: [id], onDelete: SetNull)
+  userRole   UserRole   @relation(fields: [userId, applicationId], references: [userId, applicationId], onDelete: Cascade)
+
+  @@id([userId, applicationId, permissionId])
+  @@map("user_permissions")
+  @@schema("rbac")
+}
+
+// ============================================================================
+// AUTH SCHEMA
+// ============================================================================
+
+model UserCredential {
+  userId              String   @id @map("user_id") @db.Uuid
+  passwordHash        String   @map("password_hash") @db.Text
+  passwordChangedAt   DateTime @default(now()) @map("password_changed_at") @db.Timestamptz()
+  failedLoginAttempts Int      @default(0) @map("failed_login_attempts")
+  lockedUntil         DateTime? @map("locked_until") @db.Timestamptz()
+  createdAt           DateTime @default(now()) @map("created_at") @db.Timestamptz()
+  updatedAt           DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz()
+
+  // Relations
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // CHECK: failed_login_attempts >= 0 — requires custom SQL migration
+
+  @@map("user_credentials")
+  @@schema("auth")
+}
+
+model UserDevice {
+  id               String    @id @default(uuid()) @map("id") @db.Uuid
+  userId           String    @map("user_id") @db.Uuid
+  applicationId    String    @map("application_id") @db.Uuid
+  installationId   String    @map("installation_id") @db.Uuid
+  platform         Platform  @map("platform")
+  deviceModel      String?   @map("device_model") @db.VarChar(100)
+  osVersion        String?   @map("os_version") @db.VarChar(30)
+  appVersion       String?   @map("app_version") @db.VarChar(30)
+  pushTokenEncrypted Bytes?  @map("push_token_encrypted")
+  pushTokenUpdatedAt DateTime? @map("push_token_updated_at") @db.Timestamptz()
+  firstSeenAt      DateTime  @default(now()) @map("first_seen_at") @db.Timestamptz()
+  lastSeenAt       DateTime  @default(now()) @map("last_seen_at") @db.Timestamptz()
+
+  // Relations
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  application Application @relation(fields: [applicationId], references: [id])
+  sessions    UserSession[]
+  loginHistory LoginHistory[]
+
+  @@unique([userId, applicationId, installationId])
+  @@unique([id, userId, applicationId])
+  @@map("user_devices")
+  @@schema("auth")
+}
+
+model UserSession {
+  id               String    @id @default(uuid()) @map("id") @db.Uuid
+  userId           String    @map("user_id") @db.Uuid
+  applicationId    String    @map("application_id") @db.Uuid
+  deviceId         String    @map("device_id") @db.Uuid
+  refreshTokenHash Bytes     @unique @map("refresh_token_hash")
+  tokenFamilyId    String    @map("token_family_id") @db.Uuid
+  ipAddress        String?   @map("ip_address") @db.Inet
+  createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz()
+  lastActivityAt   DateTime  @default(now()) @map("last_activity_at") @db.Timestamptz()
+  expiresAt        DateTime  @map("expires_at") @db.Timestamptz()
+  revokedAt        DateTime? @map("revoked_at") @db.Timestamptz()
+  revocationReason String?   @map("revocation_reason") @db.VarChar(100)
+
+  // Relations
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  application Application @relation(fields: [applicationId], references: [id])
+  device      UserDevice  @relation(fields: [deviceId, userId, applicationId], references: [id, userId, applicationId], onDelete: Cascade)
+
+  // CHECK: expires_at > created_at — requires custom SQL migration
+
+  @@unique([id, userId, applicationId, deviceId])
+  @@index([userId, applicationId, expiresAt], map: "sessions_user_idx")
+  @@index([tokenFamilyId], map: "sessions_family_idx")
+  @@map("user_sessions")
+  @@schema("auth")
+}
+
+model OtpRequest {
+  id                    String            @id @default(uuid()) @map("id") @db.Uuid
+  userId                String?           @map("user_id") @db.Uuid
+  applicationId         String            @map("application_id") @db.Uuid
+  destinationEncrypted  Bytes             @map("destination_encrypted")
+  destinationLookupHash Bytes             @map("destination_lookup_hash")
+  channel               OtpChannel        @default(EMAIL) @map("channel")
+  otpHash               Bytes?            @map("otp_hash")
+  purpose               OtpPurpose        @map("purpose")
+  provider              String            @default("SMTP") @map("provider") @db.VarChar(30)
+  providerRequestId     String?           @map("provider_request_id") @db.VarChar(200)
+  deliveryStatus        OtpDeliveryStatus @default(PENDING) @map("delivery_status")
+  attemptCount          Int               @default(0) @map("attempt_count")
+  maxAttempts           Int               @default(5) @map("max_attempts")
+  resendCount           Int               @default(0) @map("resend_count")
+  createdAt             DateTime          @default(now()) @map("created_at") @db.Timestamptz()
+  expiresAt             DateTime          @map("expires_at") @db.Timestamptz()
+  sentAt                DateTime?         @map("sent_at") @db.Timestamptz()
+  verifiedAt            DateTime?         @map("verified_at") @db.Timestamptz()
+  consumedAt            DateTime?         @map("consumed_at") @db.Timestamptz()
+  invalidatedAt         DateTime?         @map("invalidated_at") @db.Timestamptz()
+  failureReason         String?           @map("failure_reason") @db.VarChar(200)
+
+  // Relations
+  user        User?       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  application Application @relation(fields: [applicationId], references: [id])
+
+  // CHECK: expires_at > created_at — requires custom SQL migration
+  // CHECK: consumed_at IS NULL OR verified_at IS NOT NULL — requires custom SQL migration
+  // CHECK: attempt_count <= max_attempts — requires custom SQL migration
+  // CHECK: attempt_count >= 0 — requires custom SQL migration
+  // CHECK: max_attempts > 0 — requires custom SQL migration
+  // CHECK: resend_count >= 0 — requires custom SQL migration
+
+  @@index([applicationId, destinationLookupHash, purpose, createdAt(sort: Desc)], map: "otp_destination_idx")
+  @@index([expiresAt], map: "otp_expiry_idx")
+  @@map("otp_requests")
+  @@schema("auth")
+}
+
+model LoginHistory {
+  id            BigInt      @id @default(autoincrement()) @map("id")
+  userId        String?     @map("user_id") @db.Uuid
+  deviceId      String?     @map("device_id") @db.Uuid
+  applicationId String      @map("application_id") @db.Uuid
+  loginMethod   LoginMethod @map("login_method")
+  loginSuccess  Boolean     @map("login_success")
+  failureReason String?     @map("failure_reason") @db.VarChar(100)
+  ipAddress     String?     @map("ip_address") @db.Inet
+  loggedAt      DateTime    @default(now()) @map("logged_at") @db.Timestamptz()
+
+  // Relations
+  user        User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  device      UserDevice? @relation(fields: [deviceId], references: [id], onDelete: SetNull)
+  application Application @relation(fields: [applicationId], references: [id])
+
+  @@index([userId, loggedAt(sort: Desc)], map: "logins_user_idx")
+  @@index([applicationId, loggedAt(sort: Desc)], map: "logins_app_idx")
+  @@map("login_history")
+  @@schema("auth")
+}
+
+model MfaCredential {
+  id              String    @id @default(uuid()) @map("id") @db.Uuid
+  userId          String    @map("user_id") @db.Uuid
+  mfaMethod       MfaMethod @default(TOTP) @map("mfa_method")
+  secretEncrypted Bytes     @map("secret_encrypted")
+  enrolledAt      DateTime  @default(now()) @map("enrolled_at") @db.Timestamptz()
+  verifiedAt      DateTime? @map("verified_at") @db.Timestamptz()
+  lastUsedAt      DateTime? @map("last_used_at") @db.Timestamptz()
+  lastUsedTimeStep BigInt?  @map("last_used_time_step")
+  revokedAt       DateTime? @map("revoked_at") @db.Timestamptz()
+
+  // Relations
+  user          User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  recoveryCodes MfaRecoveryCode[]
+
+  // CHECK: mfa_method = 'TOTP' — enforced by MfaMethod enum (single value)
+
+  @@map("mfa_credentials")
+  @@schema("auth")
+}
+
+model MfaRecoveryCode {
+  id              String    @id @default(uuid()) @map("id") @db.Uuid
+  mfaCredentialId String    @map("mfa_credential_id") @db.Uuid
+  codeHash        Bytes     @unique @map("code_hash")
+  createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz()
+  consumedAt      DateTime? @map("consumed_at") @db.Timestamptz()
+
+  // Relations
+  mfaCredential MfaCredential @relation(fields: [mfaCredentialId], references: [id], onDelete: Cascade)
+
+  @@map("mfa_recovery_codes")
+  @@schema("auth")
+}
+
+/// Verification proofs for two-step OTP exchange (proposed table from API spec)
+model VerificationProof {
+  id              String    @id @default(uuid()) @map("id") @db.Uuid
+  challengeId     String    @map("challenge_id") @db.Uuid
+  userId          String?   @map("user_id") @db.Uuid
+  purpose         VerificationPurpose @map("purpose")
+  destinationHmac Bytes     @map("destination_hmac")
+  tokenHash       Bytes     @unique @map("token_hash")
+  expiresAt       DateTime  @map("expires_at") @db.Timestamptz()
+  consumedAt      DateTime? @map("consumed_at") @db.Timestamptz()
+  createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz()
+
+  // Relations
+  user User? @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("verification_proofs")
+  @@schema("auth")
+}
+
+/// Admin invitation tokens (proposed table from API spec)
+model AdminInvitation {
+  id           String    @id @default(uuid()) @map("id") @db.Uuid
+  adminUserId  String    @map("admin_user_id") @db.Uuid
+  purpose      String    @map("purpose") @db.VarChar(100)
+  tokenHash    Bytes     @unique @map("token_hash")
+  createdBy    String    @map("created_by") @db.Uuid
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz()
+  expiresAt    DateTime  @map("expires_at") @db.Timestamptz()
+  consumedAt   DateTime? @map("consumed_at") @db.Timestamptz()
+  revokedAt    DateTime? @map("revoked_at") @db.Timestamptz()
+
+  // Relations
+  adminUser  User @relation("AdminInvitationUser", fields: [adminUserId], references: [id])
+  creator    User @relation("AdminInvitationCreator", fields: [createdBy], references: [id])
+
+  @@map("admin_invitations")
+  @@schema("auth")
+}
+
+// ============================================================================
+// ANALYTICS SCHEMA
+// ============================================================================
+
+model UserActivityEvent {
+  id            String   @id @default(uuid()) @map("id") @db.Uuid
+  userId        String   @map("user_id") @db.Uuid
+  applicationId String   @map("application_id") @db.Uuid
+  sessionId     String?  @map("session_id") @db.Uuid
+  deviceId      String?  @map("device_id") @db.Uuid
+  platform      String?  @map("platform") @db.VarChar(20)
+  eventName     String   @map("event_name") @db.VarChar(100)
+  screenName    String?  @map("screen_name") @db.VarChar(100)
+  eventMetadata Json     @default("{}") @map("event_metadata") @db.JsonB
+  occurredAt    DateTime @map("occurred_at") @db.Timestamptz()
+  receivedAt    DateTime @default(now()) @map("received_at") @db.Timestamptz()
+
+  // Relations
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  application Application @relation(fields: [applicationId], references: [id])
+
+  // CHECK: platform IN ('ANDROID','IOS') — requires custom SQL migration
+
+  @@index([applicationId, occurredAt, userId], map: "activity_app_time_idx")
+  @@index([userId, occurredAt(sort: Desc)], map: "activity_user_time_idx")
+  @@index([applicationId, eventName, occurredAt], map: "activity_feature_idx")
+  @@map("user_activity_events")
+  @@schema("analytics")
+}
+
+model DailyAnalytics {
+  applicationId        String   @map("application_id") @db.Uuid
+  analyticsDate        DateTime @map("analytics_date") @db.Date
+  totalRegisteredUsers BigInt   @default(0) @map("total_registered_users")
+  newRegistrations     BigInt   @default(0) @map("new_registrations")
+  dailyUniqueUsers     BigInt   @default(0) @map("daily_unique_users")
+  androidUniqueUsers   BigInt   @default(0) @map("android_unique_users")
+  iosUniqueUsers       BigInt   @default(0) @map("ios_unique_users")
+  totalSessions        BigInt   @default(0) @map("total_sessions")
+  averageSessionSeconds Decimal? @map("average_session_seconds") @db.Decimal(12, 2)
+  successfulLogins     BigInt   @default(0) @map("successful_logins")
+  failedLogins         BigInt   @default(0) @map("failed_logins")
+  updatedAt            DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz()
+
+  // Relations
+  application Application @relation(fields: [applicationId], references: [id])
+
+  @@id([applicationId, analyticsDate])
+  @@map("daily_analytics")
+  @@schema("analytics")
+}
+
+model DailyFeatureAnalytics {
+  applicationId       String   @map("application_id") @db.Uuid
+  analyticsDate       DateTime @map("analytics_date") @db.Date
+  featureName         String   @map("feature_name") @db.VarChar(100)
+  totalViews          BigInt   @default(0) @map("total_views")
+  uniqueUsers         BigInt   @default(0) @map("unique_users")
+  totalDurationSeconds BigInt? @map("total_duration_seconds")
+  updatedAt           DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz()
+
+  // Relations
+  application Application @relation(fields: [applicationId], references: [id])
+
+  @@id([applicationId, analyticsDate, featureName])
+  @@map("daily_feature_analytics")
+  @@schema("analytics")
+}
+
+// ============================================================================
+// AUDIT SCHEMA
+// ============================================================================
+
+model AuditLog {
+  id            BigInt   @id @default(autoincrement()) @map("id")
+  actorUserId   String?  @map("actor_user_id") @db.Uuid
+  actorRole     String?  @map("actor_role") @db.VarChar(50)
+  targetUserId  String?  @map("target_user_id") @db.Uuid
+  applicationId String   @map("application_id") @db.Uuid
+  action        String   @map("action") @db.VarChar(100)
+  moduleName    String   @map("module_name") @db.VarChar(100)
+  entityType    String?  @map("entity_type") @db.VarChar(100)
+  entityId      String?  @map("entity_id") @db.Uuid
+  eventDetails  Json     @default("{}") @map("event_details") @db.JsonB
+  requestId     String   @map("request_id") @db.Uuid
+  ipAddress     String?  @map("ip_address") @db.Inet
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz()
+
+  // Relations
+  actor       User?       @relation("AuditLogActor", fields: [actorUserId], references: [id], onDelete: SetNull)
+  target      User?       @relation("AuditLogTarget", fields: [targetUserId], references: [id], onDelete: SetNull)
+  application Application @relation(fields: [applicationId], references: [id])
+
+  @@index([actorUserId, createdAt(sort: Desc)], map: "audit_actor_idx")
+  @@index([targetUserId, createdAt(sort: Desc)], map: "audit_target_idx")
+  @@index([applicationId, createdAt(sort: Desc)], map: "audit_app_idx")
+  @@map("audit_logs")
+  @@schema("audit")
+}
+
+model ProfileChangeHistory {
+  id                    String    @id @default(uuid()) @map("id") @db.Uuid
+  userId                String    @map("user_id") @db.Uuid
+  fieldName             String    @map("field_name") @db.VarChar(100)
+  oldValueMasked        String?   @map("old_value_masked") @db.Text
+  newValueMasked        String?   @map("new_value_masked") @db.Text
+  changedBy             String?   @map("changed_by") @db.Uuid
+  changeReason          String?   @map("change_reason") @db.Text
+  verificationReference String?   @map("verification_reference") @db.Uuid
+  changedAt             DateTime  @default(now()) @map("changed_at") @db.Timestamptz()
+
+  // Relations
+  user    User  @relation("ProfileChangeUser", fields: [userId], references: [id], onDelete: Cascade)
+  changer User? @relation("ProfileChangeActor", fields: [changedBy], references: [id], onDelete: SetNull)
+
+  @@index([userId, changedAt(sort: Desc)], map: "changes_user_idx")
+  @@map("profile_change_history")
+  @@schema("audit")
+}
+
+// ============================================================================
+// PRIVACY SCHEMA
+// ============================================================================
+
+model LegalDocument {
+  id            String   @id @default(uuid()) @map("id") @db.Uuid
+  applicationId String   @map("application_id") @db.Uuid
+  documentType  String   @map("document_type") @db.VarChar(50)
+  version       String   @map("version") @db.VarChar(20)
+  documentUrl   String   @map("document_url") @db.Text
+  contentHash   String   @map("content_hash") @db.VarChar(128)
+  effectiveAt   DateTime @map("effective_at") @db.Timestamptz()
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz()
+
+  // Relations
+  application Application   @relation(fields: [applicationId], references: [id])
+  consents    UserConsent[]
+
+  @@unique([applicationId, documentType, version])
+  @@unique([id, applicationId])
+  @@map("legal_documents")
+  @@schema("privacy")
+}
+
+model UserConsent {
+  id              String            @id @default(uuid()) @map("id") @db.Uuid
+  userId          String            @map("user_id") @db.Uuid
+  applicationId   String            @map("application_id") @db.Uuid
+  legalDocumentId String            @map("legal_document_id") @db.Uuid
+  purposeCode     String            @map("purpose_code") @db.VarChar(100)
+  recordType      ConsentRecordType @map("record_type")
+  acceptedAt      DateTime          @default(now()) @map("accepted_at") @db.Timestamptz()
+  withdrawnAt     DateTime?         @map("withdrawn_at") @db.Timestamptz()
+  captureSource   String            @map("capture_source") @db.VarChar(30)
+
+  // Relations
+  user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  application   Application   @relation(fields: [applicationId], references: [id])
+  legalDocument LegalDocument @relation(fields: [legalDocumentId, applicationId], references: [id, applicationId])
+
+  @@index([userId, applicationId, acceptedAt(sort: Desc)], map: "consents_user_idx")
+  @@map("user_consents")
+  @@schema("privacy")
+}
+
+model PrivacyRequest {
+  id                 String             @id @default(uuid()) @map("id") @db.Uuid
+  userId             String?            @map("user_id") @db.Uuid
+  applicationId      String             @map("application_id") @db.Uuid
+  requestType        PrivacyRequestType @map("request_type")
+  requestDetails     String?            @map("request_details") @db.Text
+  requestedAt        DateTime           @default(now()) @map("requested_at") @db.Timestamptz()
+  identityVerifiedAt DateTime?          @map("identity_verified_at") @db.Timestamptz()
+  processedBy        String?            @map("processed_by") @db.Uuid
+  completedAt        DateTime?          @map("completed_at") @db.Timestamptz()
+  resolutionNotes    String?            @map("resolution_notes") @db.Text
+
+  // Relations
+  user        User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  application Application @relation(fields: [applicationId], references: [id])
+  processor   User?       @relation("PrivacyRequestProcessor", fields: [processedBy], references: [id], onDelete: SetNull)
+
+  @@index([userId, requestedAt(sort: Desc)], map: "privacy_user_idx")
+  @@map("privacy_requests")
+  @@schema("privacy")
+}
+
+// ============================================================================
+// SUPPORT SCHEMA
+// ============================================================================
+
+model SupportRecord {
+  id               String    @id @default(uuid()) @map("id") @db.Uuid
+  userId           String    @map("user_id") @db.Uuid
+  applicationId    String    @map("application_id") @db.Uuid
+  createdBy        String?   @map("created_by") @db.Uuid
+  issueCategory    String    @map("issue_category") @db.VarChar(100)
+  issueDescription String    @map("issue_description") @db.Text
+  resolutionNotes  String?   @map("resolution_notes") @db.Text
+  handledBy             String?   @map("handled_by") @db.Uuid
+  isTechnicalEscalation Boolean   @default(false) @map("is_technical_escalation")
+  createdAt             DateTime  @default(now()) @map("created_at") @db.Timestamptz()
+  updatedAt        DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz()
+  resolvedAt       DateTime? @map("resolved_at") @db.Timestamptz()
+
+  // Relations
+  user        User        @relation("SupportRecordUser", fields: [userId], references: [id], onDelete: Cascade)
+  application Application @relation(fields: [applicationId], references: [id])
+  creator     User?       @relation("SupportRecordCreator", fields: [createdBy], references: [id], onDelete: SetNull)
+  handler     User?       @relation("SupportRecordHandler", fields: [handledBy], references: [id], onDelete: SetNull)
+
+  @@index([applicationId, userId, createdAt(sort: Desc)], map: "support_user_idx")
+  @@map("support_records")
+  @@schema("support")
+}

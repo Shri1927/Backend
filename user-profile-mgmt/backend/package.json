@@ -1,0 +1,56 @@
+{
+  "name": "sifguru-backend",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "SIFGuru User Profile Management API",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --env-file=../.env --watch src/server.js",
+    "start": "node src/server.js",
+    "db:migrate:dev": "npx prisma migrate dev",
+    "db:migrate:deploy": "npx prisma migrate deploy",
+    "db:generate": "npx prisma generate",
+    "db:seed": "node prisma/seed.js",
+    "db:seed:development-legal": "node --env-file=../.env prisma/seed-development-legal.js",
+    "db:studio": "npx prisma studio",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:smtp": "node --env-file=../.env src/scripts/testSmtp.js",
+    "lint": "eslint src/",
+    "format": "prettier --write src/"
+  },
+  "prisma": {
+    "seed": "node prisma/seed.js"
+  },
+  "dependencies": {
+    "express": "*",
+    "@prisma/client": "^6.19.0",
+    "ioredis": "*",
+    "jsonwebtoken": "*",
+    "argon2": "*",
+    "otplib": "*",
+    "qrcode": "*",
+    "zod": "*",
+    "helmet": "*",
+    "cors": "*",
+    "cookie-parser": "*",
+    "express-rate-limit": "*",
+    "rate-limit-redis": "*",
+    "nodemailer": "*",
+    "pino": "*",
+    "pino-http": "*",
+    "exceljs": "*",
+    "pdfkit": "*",
+    "node-cron": "*",
+    "swagger-ui-express": "*",
+    "uuid": "*"
+  },
+  "devDependencies": {
+    "prisma": "^6.19.0",
+    "vitest": "*",
+    "supertest": "*",
+    "eslint": "*",
+    "prettier": "*",
+    "pino-pretty": "*"
+  }
+}

@@ -1,0 +1,266 @@
+{
+  "verified_at": "2026-11-22T07:48:33.014448+00:00",
+  "local_scheme_identities_verified": 34,
+  "cross_amc_primary_mismatches": [],
+  "quarantined_reports": [
+    [
+      687,
+      false,
+      "FAILED"
+    ],
+    [
+      688,
+      false,
+      "FAILED"
+    ],
+    [
+      689,
+      false,
+      "FAILED"
+    ],
+    [
+      690,
+      false,
+      "FAILED"
+    ],
+    [
+      691,
+      false,
+      "FAILED"
+    ]
+  ],
+  "storage": {
+    "reports_checked": 34,
+    "checks": 37626,
+    "mismatches": [],
+    "sections": {
+      "risk_bands": 34,
+      "allocations": 697,
+      "holdings": 2215,
+      "quant_indicators": 26,
+      "published_performance": 48,
+      "idcw_events": 16,
+      "external_links": 14,
+      "extension_sections": 114
+    },
+    "status": "PASSED"
+  },
+  "database_latest": [
+    [
+      "Magnum Hybrid Long-Short Fund",
+      "2026-09-01",
+      "9b3935143f41a74e9931d3bcb3416a5af0707a8cfb8124d6fefac713a1ea87a6",
+      1348
+    ],
+    [
+      "qsif Equity Long-Short Fund",
+      "2026-10-01",
+      "62230b7b612e6496b90ea5afbb2136b2ee3ae1e0cd6ba9ed03554d78cc6dc7be",
+      1391
+    ],
+    [
+      "qsif Hybrid Long-Short Fund",
+      "2026-10-01",
+      "62230b7b612e6496b90ea5afbb2136b2ee3ae1e0cd6ba9ed03554d78cc6dc7be",
+      1392
+    ],
+    [
+      "qsif Equity Ex-Top 100 Long-Short Fund",
+      "2026-10-01",
+      "62230b7b612e6496b90ea5afbb2136b2ee3ae1e0cd6ba9ed03554d78cc6dc7be",
+      1232
+    ],
+    [
+      "Altiva Hybrid Long-Short Fund",
+      "2026-09-01",
+      "e59571cb4e267f2f975714b58bae99de58cb9a541f0d9a3776f9cda2db2a6626",
+      2
+    ],
+    [
+      "Diviniti Equity Long-Short Fund",
+      "2026-09-01",
+      "21925d895ad2e12530e41833d7474eea2748e1acd378553ca79f8022de4e05b5",
+      5
+    ],
+    [
+      "Titanium Hybrid Long-Short Fund",
+      "2026-10-01",
+      "0d47f6b54000591ffb36e19776ed1747a3c30436505ea6cbc36d75f634d1a0dd",
+      1383
+    ],
+    [
+      "Arudha Hybrid Long-Short Fund",
+      "2026-09-01",
+      "7716150174f5d94388656a52420e77303920a968ecd9ef54c749d9b2342d7fb7",
+      4
+    ],
+    [
+      "iSIF Hybrid Long-Short Fund",
+      "2026-10-01",
+      "d314881829245c837345b425ae4e22363f7cbe86a9af3f5ccb93ac667fd50890",
+      1390
+    ],
+    [
+      "iSIF Equity Ex-Top 100 Long-Short Fund",
+      "2026-10-01",
+      "d314881829245c837345b425ae4e22363f7cbe86a9af3f5ccb93ac667fd50890",
+      1388
+    ],
+    [
+      "DynaSIF Equity Long-Short Fund",
+      "2026-09-01",
+      "b83b50a369bd8727f96a55117b212fa7d737978ae7d77cb2894bf862e4c3631e",
+      650
+    ],
+    [
+      "DynaSIF Active Asset Allocator Long-Short Fund",
+      "2026-09-01",
+      "b83b50a369bd8727f96a55117b212fa7d737978ae7d77cb2894bf862e4c3631e",
+      1385
+    ],
+    [
+      "Arudha Equity Long-Short Fund",
+      "2026-09-01",
+      "7716150174f5d94388656a52420e77303920a968ecd9ef54c749d9b2342d7fb7",
+      3
+    ],
+    [
+      "Apex Hybrid Long-Short Fund",
+      "2026-10-01",
+      "90558bbe8de610750402dd9a8cfce4e7ebf12e2d09cb4172eef01c47c115f343",
+      1381
+    ],
+    [
+      "Sapphire Equity Long-Short Fund",
+      "2026-09-01",
+      "604af61d646f421d0fc12b4b4083465695e449dfba9afe41264dc137d52feb8e",
+      23
+    ],
+    [
+      "WSIF Equity Long-Short Fund",
+      "2026-10-01",
+      "4657a98f7af9004cbed90d51bb0fcd41bfca3030f384171b6b31fca9ece93823",
+      1378
+    ],
+    [
+      "WSIF Equity Ex-Top 100 Long-Short Fund",
+      "2026-10-01",
+      "4657a98f7af9004cbed90d51bb0fcd41bfca3030f384171b6b31fca9ece93823",
+      1397
+    ],
+    [
+      "Titanium Equity Long-Short Fund",
+      "2026-10-01",
+      "0d47f6b54000591ffb36e19776ed1747a3c30436505ea6cbc36d75f634d1a0dd",
+      1382
+    ],
+    [
+      "qsif Sector Rotation Long-Short Fund",
+      "2026-10-01",
+      "62230b7b612e6496b90ea5afbb2136b2ee3ae1e0cd6ba9ed03554d78cc6dc7be",
+      1393
+    ],
+    [
+      "Arthaya Equity Long-Short Fund",
+      "2026-10-01",
+      "ee6e9bd12a60f05a00b98add4f3146999501d6d8af47691876bdc01b6d2437bb",
+      1384
+    ],
+    [
+      "qsif Active Asset Allocator Long-Short Fund",
+      "2026-10-01",
+      "62230b7b612e6496b90ea5afbb2136b2ee3ae1e0cd6ba9ed03554d78cc6dc7be",
+      1231
+    ],
+    [
+      "Altiva Equity Ex-Top 100 Long-Short Fund",
+      "2026-09-01",
+      "b417592b613ee2f44c431088521fb688dc32c1b972914131ac9a34cbade570b0",
+      1
+    ],
+    [
+      "Platinum Hybrid Long-Short Fund",
+      "2026-09-01",
+      "5d6cf8e999e92a749663c22ce7d02e57bcf4c565ea0af07e8a7727f12982de03",
+      683
+    ],
+    [
+      "iSIF Equity Long-Short Fund",
+      "2026-10-01",
+      "d314881829245c837345b425ae4e22363f7cbe86a9af3f5ccb93ac667fd50890",
+      1361
+    ],
+    [
+      "iSIF Active Asset Allocator Long-Short Fund",
+      "2026-10-01",
+      "d314881829245c837345b425ae4e22363f7cbe86a9af3f5ccb93ac667fd50890",
+      1360
+    ],
+    [
+      "RedHex Hybrid Long-Short Fund",
+      "2026-10-01",
+      "747f68548ebb684d6958890af1c6ba9c2ce76d012bff99821e148e0dad06b3eb",
+      1372
+    ],
+    [
+      "DynaSIF Equity Ex-Top 100 Long-Short Fund",
+      "2026-09-01",
+      "b83b50a369bd8727f96a55117b212fa7d737978ae7d77cb2894bf862e4c3631e",
+      649
+    ],
+    [
+      "Infinity Hybrid Long-Short Fund",
+      "2026-09-01",
+      "6c7c2d90098a64c083e4aa5f8ae102fec344de86fc15b2595c237f6a5e293366",
+      9
+    ],
+    [
+      "Prism Hybrid Long-Short Fund",
+      "2026-08-01",
+      "d8e3fbde0359c8538d59cbd1b47c1df2c733145b57d72abbfa67f4ff4913fb64",
+      16
+    ],
+    [
+      "Summit Equity Long-Short Fund",
+      "2026-09-01",
+      "915a907d54a36a291a35e3ba8f60f1bee2b0dbee511e945967b8e9162b4d6339",
+      24
+    ],
+    [
+      "Magnum Equity Ex-Top 100 Long-Short Fund",
+      "2026-09-01",
+      "9b3935143f41a74e9931d3bcb3416a5af0707a8cfb8124d6fefac713a1ea87a6",
+      1349
+    ],
+    [
+      "Apex Equity Long-Short Fund",
+      "2026-10-01",
+      "90558bbe8de610750402dd9a8cfce4e7ebf12e2d09cb4172eef01c47c115f343",
+      1380
+    ],
+    [
+      "Apex Equity Ex-Top 100 Long-Short Fund",
+      "2026-10-01",
+      "90558bbe8de610750402dd9a8cfce4e7ebf12e2d09cb4172eef01c47c115f343",
+      1379
+    ],
+    [
+      "Titanium Active Asset Allocator Long-Short Fund",
+      "2026-10-01",
+      "0d47f6b54000591ffb36e19776ed1747a3c30436505ea6cbc36d75f634d1a0dd",
+      1396
+    ]
+  ],
+  "tests_passed": 54,
+  "source_runs": [
+    80,
+    81,
+    84,
+    85,
+    87
+  ],
+  "identity_repair_runs": [
+    82,
+    83
+  ]
+}

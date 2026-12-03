@@ -1,0 +1,30 @@
+{
+	default_sni 187.127.178.97
+}
+
+http://187.127.178.97 {
+	redir https://187.127.178.97{uri} permanent
+}
+
+https://187.127.178.97 {
+	tls internal
+	encode gzip
+
+	handle /api/v1/* {
+		reverse_proxy identity-api:4000
+	}
+
+	handle /api/* {
+		reverse_proxy research:10000
+	}
+
+	handle /health {
+		reverse_proxy research:10000
+	}
+
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+}

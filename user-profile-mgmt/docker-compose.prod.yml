@@ -1,0 +1,62 @@
+# SIFGuru User Profile Management — Production Docker Compose Overrides
+# Usage: docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+
+services:
+  nginx:
+    image: nginx:alpine
+    container_name: sifguru-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./infrastructure/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+      - ./frontend/dist:/usr/share/nginx/html:ro
+    depends_on:
+      - backend
+    restart: always
+    networks:
+      - sifguru-network
+
+  backend:
+    ports: []
+    volumes: []
+    command: node src/server.js
+    restart: always
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+        reservations:
+          cpus: "0.25"
+          memory: 128M
+    networks:
+      - sifguru-network
+
+  postgres:
+    ports: []
+    restart: always
+    networks:
+      - sifguru-network
+
+  redis:
+    ports: []
+    restart: always
+    command: redis-server --appendonly yes
+    networks:
+      - sifguru-network
+
+  worker:
+    restart: always
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+        reservations:
+          cpus: "0.1"
+          memory: 64M
+    networks:
+      - sifguru-network
+
