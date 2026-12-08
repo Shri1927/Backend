@@ -2,6 +2,7 @@ import { config as loadDotenv } from 'dotenv';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { schedulerJobs, type SchedulerJobId } from '../services/scheduler-clock.js';
 
 // Preserve the existing shared environment and certificate-relative paths.
 // Both src/config and dist/config have the same depth below Backend.
@@ -56,6 +57,33 @@ export function readConfig(env: NodeJS.ProcessEnv = process.env) {
   if (schedulerEnabled && (!env.SCHEDULER_PGUSER || !env.SCHEDULER_PGPASSWORD)) {
     throw new Error('Internal schedulers require dedicated SCHEDULER_PGUSER and SCHEDULER_PGPASSWORD credentials');
   }
+  for (const name of ['AMFI_NFO_SYNC_ENABLED', 'AMFI_NFO_ALLOW_LOCAL_FIXTURES','AMFI_NFO_ALLOW_PUBLIC_LOCAL_IMPORT', 'AMFI_NFO_ALLOW_PUBLIC_IMPORT']) {
+    if (env[name] && !['true','false'].includes(env[name]!)) throw new Error(`Invalid ${name}`);
+  }
+  const nfoMode = env.AMFI_NFO_SOURCE_MODE ?? 'fixture';
+  if (!['fixture','amfi'].includes(nfoMode)) throw new Error('Invalid AMFI_NFO_SOURCE_MODE');
+  const nfoEnabled = env.AMFI_NFO_SYNC_ENABLED === 'true';
+  const allowFixtures = env.AMFI_NFO_ALLOW_LOCAL_FIXTURES === 'true';
+  const allowPublicLocalImport = env.AMFI_NFO_ALLOW_PUBLIC_LOCAL_IMPORT === 'true';
+  const allowPublicImport = env.AMFI_NFO_ALLOW_PUBLIC_IMPORT === 'true';
+  if (allowPublicImport && (!production || nfoMode !== 'amfi' || allowFixtures || allowPublicLocalImport)) {
+    throw new Error('Production AMFI import requires production amfi mode without local fixture flags');
+  }
+  if (nfoEnabled && nfoMode === 'amfi' && production && !allowPublicImport) {
+    throw new Error('Production AMFI import requires AMFI_NFO_ALLOW_PUBLIC_IMPORT=true');
+  }
+  if(allowPublicLocalImport && (!['development','test'].includes(env.NODE_ENV ?? '')
+    || !['127.0.0.1','localhost','::1'].includes(databaseHost) || !['sif_research_local','sif_nfo_test'].includes(database))) {
+    throw new Error('Public AMFI import is currently restricted to isolated local development');
+  }
+  if (nfoEnabled && nfoMode === 'fixture' && (!allowFixtures || !['development','test'].includes(env.NODE_ENV ?? '')
+    || !['127.0.0.1','localhost','::1'].includes(databaseHost) || !['sif_research_local','sif_nfo_test'].includes(database))) {
+    throw new Error('NFO fixtures require explicitly enabled isolated local development');
+  }
+  const jobs = env.INTERNAL_SCHEDULER_JOBS?.split(',') ?? [...schedulerJobs];
+  if (!jobs.length || jobs.some(job => !schedulerJobs.includes(job as SchedulerJobId)) || new Set(jobs).size !== jobs.length) {
+    throw new Error('Invalid INTERNAL_SCHEDULER_JOBS');
+  }
   return {
     host,
     port: integer(env, 'PORT', 3000, 65535),
@@ -69,6 +97,14 @@ export function readConfig(env: NodeJS.ProcessEnv = process.env) {
       python: env.SCHEDULER_PYTHON ?? 'python3',
       user: env.SCHEDULER_PGUSER ?? '',
       password: env.SCHEDULER_PGPASSWORD ?? '',
+      jobs: jobs as SchedulerJobId[],
+    },
+    nfo: {
+      enabled: nfoEnabled, mode: nfoMode as 'fixture'|'amfi', allowLocalFixtures: allowFixtures,
+      allowPublicLocalImport, allowPublicImport,
+      sourceUrl: env.AMFI_NFO_SOURCE_URL ?? 'https://www.amfiindia.com/sif/new-fund-offer',
+      timeoutSeconds: integer(env, 'AMFI_NFO_TIMEOUT_SECONDS', 300, 300),
+      fixturePath: env.AMFI_NFO_FIXTURE_PATH ?? '', environment: env.NODE_ENV ?? 'production',
     },
     database: {
       host: databaseHost,

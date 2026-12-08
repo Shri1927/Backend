@@ -24,7 +24,19 @@
 **/*.jks
 **/*.keystore
 .server-logs/
+.local/
 .agents/
 .codex/
 .aws/
+deploy/*.env
+deploy/certs/
+deploy/backups/
+deploy/caddy-root.crt
+user-profile-mgmt/backend/storage/reports/*
+!user-profile-mgmt/backend/storage/reports/.gitkeep
 
+
+# Flutter and workspace-only artifacts are not part of this backend export.
+/Frontend/
+/assessment-reports/
+/.vscode/

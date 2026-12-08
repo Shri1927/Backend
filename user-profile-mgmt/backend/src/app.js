@@ -22,7 +22,7 @@ app.use(helmet());
 // 2. CORS — allow admin origin and handle credentials
 app.use(
   cors({
-    origin: env.ADMIN_ORIGIN,
+    origin: [env.ADMIN_ORIGIN, ...env.CLIENT_ORIGINS.split(',').map((origin) => origin.trim()).filter(Boolean)],
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization', 'X-Request-Id'],

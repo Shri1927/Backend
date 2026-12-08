@@ -50,7 +50,7 @@ class WorkerBuildTests(unittest.TestCase):
         content = io.BytesIO()
         with tarfile.open(fileobj=content, mode='w:gz') as archive:
             for name in ['ingestion/requirements.lock.txt', 'factsheetDataIngestion/config.py', 'SIF/official_sources.json',
-                         'database/migrate.py', 'scripts/run_server_job.py', 'requirements-scheduler.lock.txt', '.env']:
+                         'database/migrate.py', 'scripts/run_server_job.py', 'scripts/refresh_official_benchmarks.py', 'requirements-scheduler.lock.txt', '.env']:
                 data = b'# fixture'
                 entry = tarfile.TarInfo('repo/Schedular/' + name)
                 entry.size = len(data)
@@ -69,7 +69,7 @@ class WorkerBuildTests(unittest.TestCase):
             self.assertTrue((root / 'bundle/scripts/run_server_job.py').is_file())
             self.assertFalse((root / 'bundle/.env').exists())
             self.assertFalse((root / 'bundle/ingestion/bad.py').exists())
-            self.assertTrue(fetch.call_args.args[0].endswith('/' + 'a' * 40))
+            self.assertEqual(fetch.call_args.args[0], 'https://codeload.github.com/Shri1927/Backend/tar.gz/' + 'a' * 40)
 
     def test_native_environment_does_not_add_empty_library_or_invalid_ocr_paths(self):
         with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {'PATH': 'host-bin', 'LD_LIBRARY_PATH': ''}, clear=True):

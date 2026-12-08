@@ -4,13 +4,14 @@ import { createPool, verifyDatabase } from './config/database.js';
 import { registerHealth } from './routes/health.js';
 import { registerAdminSync } from './routes/admin-sync.js';
 import { registerFundRoutes } from './routes/funds.js';
+import { registerNfoRoutes } from './routes/nfos.js';
 import { registerFundAllocationRoutes } from './routes/allocations.js';
 import { registerRiskBandRoutes } from './routes/bands.js';
 import { registerCategoryComparison } from './routes/category-comparison.js';
 import { registerSchemePerformance } from './routes/scheme-performance.js';
 import { registerPipelineMonitor } from './routes/pipeline-monitor.js';
 import { InternalScheduler } from './services/internal-scheduler.js';
-import { getServerMonitor } from './services/server-monitor.js';
+import { getServerMonitor, appendNfoMonitor } from './services/server-monitor.js';
 import { getPipelineMonitor } from './services/pipeline-monitor.js';
 import { registerOperations } from './routes/operations.js';
 import { OperationsEvents } from './services/operations-monitor.js';
@@ -54,6 +55,7 @@ export async function buildApp(config: AppConfig = readConfig()) {
     registerHealth(app, pool, config.database.database);
     registerAdminSync(app, pool, config.syncFreshnessMaxMinutes, config.adminApiKey);
     registerFundRoutes(app, pool);
+    registerNfoRoutes(app, pool);
     registerFundAllocationRoutes(app, pool);
     registerRiskBandRoutes(app, pool);
     registerCategoryComparison(app, pool);
@@ -66,17 +68,18 @@ export async function buildApp(config: AppConfig = readConfig()) {
       await scheduler.initialize();
       app.addHook('onListen', async () => { scheduler!.start(); });
       registerPipelineMonitor(app, pool, config.syncFreshnessMaxMinutes,
-        (database, freshness) => getServerMonitor(database, freshness, config.scheduler.scope));
+        async (database, freshness) => appendNfoMonitor(await getServerMonitor(database, freshness, config.scheduler.scope), database, config));
     } else {
-      registerPipelineMonitor(app, pool, config.syncFreshnessMaxMinutes);
+      registerPipelineMonitor(app, pool, config.syncFreshnessMaxMinutes,
+        async (database, freshness) => appendNfoMonitor(await getPipelineMonitor(database, freshness), database, config));
     }
     registerOperations(app, pool, {
       key: config.monitorApiKey, expectedDatabase: config.database.database,
       threshold: config.syncFreshnessMaxMinutes,
       mode: config.scheduler.enabled ? 'internal' : process.platform === 'win32' ? 'windows-tasks' : 'external',
-      monitor: () => config.scheduler.enabled
-        ? getServerMonitor(pool, config.syncFreshnessMaxMinutes, config.scheduler.scope)
-        : getPipelineMonitor(pool, config.syncFreshnessMaxMinutes),
+      monitor: async () => appendNfoMonitor(config.scheduler.enabled
+        ? await getServerMonitor(pool, config.syncFreshnessMaxMinutes, config.scheduler.scope)
+        : await getPipelineMonitor(pool, config.syncFreshnessMaxMinutes), pool, config),
       events,
     });
     return app;

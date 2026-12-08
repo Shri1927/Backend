@@ -41,7 +41,7 @@ process.on('SIGINT', () => gracefulShutdown('SIGINT'));
 process.on('SIGTERM', () => gracefulShutdown('SIGTERM'));
 
 // Start listening
-server = app.listen(env.PORT, () => {
+server = app.listen({ port: env.PORT, host: env.HOST }, () => {
   logger.info(
     {
       port: env.PORT,

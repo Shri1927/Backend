@@ -28,6 +28,14 @@ def check_runtime(browser=False):
 
 
 def run(job):
+    if job == 'amfi_nfo':
+        from ingestion.amfi_nfo.worker import execute
+        print('SIF_WORKER_STAGE=nfo_snapshot', flush=True)
+        result = execute(trigger='internal-scheduler')
+        if result.exit_code != 0:
+            raise RuntimeError('NFO worker did not complete')
+        print('SIF_WORKER_STAGE=complete', flush=True)
+        return
     check_runtime()
     if job == 'nav':
         from ingestion.tigzig.worker import run_sync_job
@@ -70,10 +78,16 @@ if __name__ == '__main__':
     try:
         if sys.argv[1:] == ['--check']:
             check_runtime(browser=True)
+        elif sys.argv[1:] == ['--check-nfo']:
+            import psycopg, dotenv
+            from ingestion.amfi_nfo.worker import NfoSettings
+            from ingestion.tigzig.config import DatabaseConfig
+            DatabaseConfig.from_env()
+            NfoSettings.from_env()
         elif len(sys.argv) == 2:
             run(sys.argv[1])
         else:
-            raise ValueError('Expected --check, nav, factsheets, or benchmarks')
+            raise ValueError('Expected --check, --check-nfo, nav, factsheets, benchmarks or amfi_nfo')
     except Exception as error:
         # The scheduler persists a safe failure message; no database secrets in logs.
         print(f'SIF_WORKER_ERROR={type(error).__name__}', file=sys.stderr, flush=True)

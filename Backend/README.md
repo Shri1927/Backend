@@ -1,14 +1,32 @@
-# Backend API
+# Research backend API
 
-Run `npm run build` and `npm start` here, or use `npm run dev` for development.
-The TypeScript API, routes, calculations, tests, and public database CA are in this folder.
+Run `npm ci`, `npm run build` and `npm start` here. `npm run dev` starts the
+TypeScript server directly. Research configuration comes from the private
+`../Schedular/.env`, or an explicit `SIF_ENV_FILE` path. Do not commit credentials.
 
-The existing shared environment stays in `../Schedular/.env`; `SIF_ENV_FILE` can select a different file relative to `Schedular`, or an absolute path. Existing API role overrides continue to apply. The old, unused `.env` inside this folder is preserved.
+The Docker context is the repository root:
 
-Internal scheduling is enabled only by `INTERNAL_SCHEDULERS_ENABLED=true` and the existing dedicated worker credentials. It launches Python entry points in `../Schedular/scripts/`. The standalone Windows tasks use the same scheduler folder. Flutter calls the existing HTTP endpoints; its URLs and Dart package name are unchanged.
+```sh
+docker build -f Backend/Dockerfile .
+```
 
-After building, `node scripts/verify-layout.mjs` performs read-only checks of worker paths, existing monitor output, database health, and API responses. It requires the existing private environment and access to the database.
+The image includes the sibling Python workers from `Schedular/`. Native Render
+builds can retrieve those sources from this repository's exact deployment commit.
 
-The Docker build context is the workspace root: `docker build -f Backend/Dockerfile .`. Render configuration is in `../render.yaml`. See the [workspace instructions](../README.md) for the folder map and runtime paths.
+## AMFI NFO production integration
 
-Run `npm test` for the API and calculation suites. Test files run at concurrency two to avoid overwhelming the small database pool. The normal API integration tests work with the existing read-only role. The misconfigured-plan regression overlays a row in read-only SELECT queries; it does not need an UPDATE grant. Live scheduler and calculation-write tests remain explicitly opt-in.
+`GET /api/nfos` and `GET /api/nfos/:id` return synchronized offers from PostgreSQL.
+Requests never scrape AMFI, and normal listing, history, search and detail APIs
+exclude synthetic fixtures. All thirteen published fields and full subscription
+conditions are retained; amounts are exact decimal strings.
+
+Follow [the VPS deployment runbook](../deploy/README.md) to apply migration 0012
+and provision the API/worker grants. Production requires verified database TLS,
+`AMFI_NFO_SOURCE_MODE=amfi`, `AMFI_NFO_SYNC_ENABLED=true`, and
+`AMFI_NFO_ALLOW_PUBLIC_IMPORT=true`. Local fixture flags must remain false.
+The existing scheduler runs NFO updates at 01:45, 07:45, 13:45 and 19:45 IST.
+
+`npm run build` checks the TypeScript build. `npm test` runs API/calculation tests;
+some NFO tests additionally require a configured isolated local PostgreSQL
+database. The historical [local NFO guide](../Schedular/docs/amfi-nfo-local.md)
+also describes helper scripts available only in the full application workspace.

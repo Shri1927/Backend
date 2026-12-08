@@ -1,4 +1,4 @@
-export const schedulerJobs = ['nav', 'factsheets', 'benchmarks'] as const;
+export const schedulerJobs = ['nav', 'factsheets', 'benchmarks', 'amfi_nfo'] as const;
 export type SchedulerJobId = typeof schedulerJobs[number];
 const istOffset = 330 * 60000;
 
@@ -7,6 +7,12 @@ const istOffset = 330 * 60000;
 export function scheduledSlot(job: SchedulerJobId, now: Date, next = false): Date {
   const ist = new Date(now.getTime() + istOffset);
   const day = Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate()) - istOffset;
+  if (job === 'amfi_nfo') {
+    const first = day + (1 * 60 + 45) * 60000;
+    const interval = 6 * 3600000;
+    const slot = first + Math.floor((now.getTime() - first) / interval) * interval;
+    return new Date(next ? slot + interval : slot);
+  }
   if (job === 'factsheets' || job === 'benchmarks') {
     const slot = day + (job === 'benchmarks' ? (21 * 60 + 30) * 60000 : ((11 * 60 + 1) * 60 + 59) * 1000);
     return new Date(next ? slot > now.getTime() ? slot : slot + 86400000

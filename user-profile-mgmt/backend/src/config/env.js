@@ -15,6 +15,7 @@ const envSchema = z.object({
     .enum(["development", "test", "staging", "production"])
     .default("development"),
   PORT: z.coerce.number().int().positive().default(4000),
+  HOST: z.string().min(1).optional(),
   ADMIN_MFA_ENABLED: boolFromEnv(true),
 
   // Database & Cache
@@ -66,6 +67,7 @@ const envSchema = z.object({
 
   // Origins & URLs
   ADMIN_ORIGIN: z.string().min(1, "ADMIN_ORIGIN is required"),
+  CLIENT_ORIGINS: z.string().default(""),
   PUBLIC_API_URL: z.string().min(1, "PUBLIC_API_URL is required"),
   // Server-to-server operations bridge; never placed in VITE_ variables.
   SIF_API_BASE_URL: z.string().optional(),

@@ -30,6 +30,9 @@ def main() -> int:
                 # Conditional UPSERTs make identical metrics a zero-write operation
                 # and allow recovery after a prior calculation failure.
                 subprocess.run([node, str(engine)], cwd=ROOT.parent / 'Backend', check=True,
+                               env={**os.environ,
+                                    'BACKEND_PGUSER': os.environ['PGUSER'],
+                                    'BACKEND_PGPASSWORD': os.environ['PGPASSWORD']},
                                stdout=output, stderr=output,
                                creationflags=subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0)
                 return 0

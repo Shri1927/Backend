@@ -17,4 +17,11 @@ Frontend
 .agents
 .codex
 .aws
+.local
+assessment-reports
+deploy/*.env
+deploy/certs
+deploy/backups
+user-profile-mgmt/backend/storage/reports
+**/build
 Backend/docs

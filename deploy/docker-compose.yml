@@ -96,6 +96,7 @@ services:
     logging: *default-logging
 
   research:
+    image: sifguru-research:latest
     build:
       context: ..
       dockerfile: Backend/Dockerfile
@@ -113,6 +114,22 @@ services:
     shm_size: 1g
     networks:
       - internal
+    logging: *default-logging
+
+  research-migrate:
+    profiles: ["tools"]
+    image: sifguru-research:latest
+    command: ["python3", "/app/Schedular/scripts/configure_production_nfo.py"]
+    env_file:
+      - research-migrate.env
+    depends_on:
+      research-db:
+        condition: service_healthy
+    volumes:
+      - ./certs/pg/ca.crt:/certs/ca.crt:ro
+    networks:
+      - internal
+    restart: "no"
     logging: *default-logging
 
   identity-api:
@@ -184,6 +201,7 @@ services:
     ports:
       - "80:80"
       - "443:443"
+      - "8443:443"
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data

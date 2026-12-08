@@ -1,27 +1,49 @@
-# SIF application workspace
+# SIFGuru backend services
 
-The application is organised into three source folders:
+This repository contains the research API, identity API, Python ingestion workers,
+database migrations, and VPS deployment configuration. This update contains no
+Flutter application or admin frontend changes.
 
-- `Frontend/`: the Flutter application, assets, platform projects, and Flutter tests. Its Dart package name remains `sif_research`.
-- `Backend/`: the Fastify/TypeScript API, calculations, API tests, certificates, and Docker build. The internal scheduler lifecycle stays integrated with the API and starts the workers in `Schedular/`.
-- `Schedular/`: NAV ingestion, factsheet extraction, scheduled worker entry points, Windows task installers, the Python environment, shared database schema/migrations, ingestion documentation, and existing local data and logs. `Schedular/SIF/` contains the installed daily factsheet monitor.
+- `Backend/`: Fastify/TypeScript research API and its tests.
+- `Schedular/`: Python NAV, factsheet, benchmark and AMFI NFO workers, schemas and migrations.
+- `user-profile-mgmt/backend/`: identity, authentication and profile API.
+- `deploy/`: production Docker Compose, HTTPS gateway and environment examples.
 
-## Run the application
+## Production VPS
 
-From `Backend/`, run `npm run build` and `npm start` (or `npm run dev`). The API continues to load the existing private `Schedular/.env`, including the read-only API role overrides and certificate configuration. `SIF_ENV_FILE` still selects another environment file relative to `Schedular/`; an absolute path also works. The pre-existing `Backend/.env` was not previously loaded and is retained unchanged.
+Follow [the VPS deployment runbook](deploy/README.md). Both APIs use
+`https://187.127.178.97:8443`: research routes under `/api/`, identity under `/api/v1/`.
+The NFO update includes migration 0012, explicit production public-source opt-in,
+separate non-owner API/worker logins, history-preserving grants and four IST slots.
+The API excludes synthetic fixtures from normal responses.
 
-From `Frontend/`, run `flutter run -d chrome`. Development still uses `http://127.0.0.1:3000`; production still uses `https://sif-vb.onrender.com`. `APP_ENV` and `API_BASE_URL` work as before. Folder names do not change the Dart package name or public API routes.
+A GitHub push updates source control. Apply the documented migration and restart
+on the VPS to enable the new endpoints there. Preserve the existing database
+volumes, real environment files and Caddy CA; examples contain placeholders only.
 
-From `Schedular/`, a single NAV check is `.\.venv\Scripts\python.exe scripts\run_nav_sync.py`. A single installed-monitor check is `.\.venv\Scripts\python.exe SIF\monitor.py --once`. Existing Windows tasks retain their daily 11:01:59 IST factsheet and two-hourly NAV schedules. `scripts/update_task_paths.ps1` updates only the actions of already-installed tasks; each existing installer also supports a fresh installation.
+## Backend development
 
-## Render
+Install the locked Node dependencies separately in `Backend/` and
+`user-profile-mgmt/backend/`. Research loads `Schedular/.env` by default;
+`SIF_ENV_FILE` selects another private environment file. Development commands
+start the corresponding backend directly and do not require the full app's
+local launchers.
 
-The repository root is now this workspace. `render.yaml` uses `Backend/Dockerfile` with build context `.`. For a manually configured Docker service use an empty Root Directory and Dockerfile Path `Backend/Dockerfile`. A native Node deployment uses Root Directory `Backend`, build command `npm ci && npm run build`, and start command `npm start`. The worker preparation script can bundle `Schedular` from the same commit when Render excludes sibling folders.
+```sh
+cd Backend
+npm ci
+npm run build
+npm start
+# For development: npm run dev
+```
 
-The current Render deployment is unchanged until these files are committed, pushed, and redeployed. No new service or paid plan is created by this reorganisation. Environment variables, credentials, API URLs, and schedule times retain their existing meaning. See `Schedular/docs/render-deployment.md` for worker enablement and always-on instance requirements.
+Identity uses its existing `user-profile-mgmt/.env` configuration. Python worker
+requirements are locked in `Schedular/ingestion/requirements.lock.txt` and
+`Schedular/requirements-scheduler.lock.txt`. The research Docker image installs
+the complete worker runtime. The full app workspace's local-only helper commands
+in the historical NFO guide are not part of this backend export.
 
-## Project references and history
-
-Use `Frontend/`, `Backend/`, and `Schedular/` directly. The old folder aliases and diagnostic profiles have been removed. Windows tasks and Python launchers use the new locations. The Flutter prototype is in `Frontend/design/`; reference documents are in `Backend/docs/reference/`, and the original metadata CSV is in `Schedular/data/reference/`.
-
-The former `Backennd/.git` is now the workspace `.git`, with its commits, remotes, and uncommitted changes preserved. The older nested `db-test` repository history is retained at `.git/legacy-db-test`; inspect it with `git --git-dir=.git/legacy-db-test log`. The move is not committed automatically. Private environment files, downloaded data, caches, and logs remain ignored.
+Existing admin web assets in the repository are retained unchanged for the
+current Caddy build. The Flutter source and APK builds remain in the application
+repository. `render.yaml` is retained for existing Render deployments; the VPS
+configuration is in `deploy/`.

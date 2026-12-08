@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "identity_contract": "fixture-offer-v1",
+  "complete": true,
+  "verified_empty": false,
+  "expected_count": 0,
+  "records": []
+}

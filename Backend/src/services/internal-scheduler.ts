@@ -20,6 +20,13 @@ export function workerEnvironment(config: AppConfig): NodeJS.ProcessEnv {
     PGHOST: config.database.host, PGPORT: String(config.database.port),
     PGDATABASE: config.database.database, PGEXPECTED_DATABASE: config.database.database,
     PGSSLMODE: config.database.ssl ? 'verify-full' : 'disable',
+    NODE_ENV: config.nfo.environment,
+    AMFI_NFO_SYNC_ENABLED: String(config.nfo.enabled), AMFI_NFO_SOURCE_MODE: config.nfo.mode,
+    AMFI_NFO_ALLOW_LOCAL_FIXTURES: String(config.nfo.allowLocalFixtures),
+    AMFI_NFO_ALLOW_PUBLIC_LOCAL_IMPORT: String(config.nfo.allowPublicLocalImport),
+    AMFI_NFO_ALLOW_PUBLIC_IMPORT: String(config.nfo.allowPublicImport),
+    AMFI_NFO_SOURCE_URL: config.nfo.sourceUrl, AMFI_NFO_TIMEOUT_SECONDS: String(config.nfo.timeoutSeconds),
+    ...(config.nfo.fixturePath ? { AMFI_NFO_FIXTURE_PATH: config.nfo.fixturePath } : {}),
     ...(config.database.ssl ? { PGSSLROOTCERT: process.env.PGSSLROOTCERT
       ?? fileURLToPath(new URL('../../certs/supabase-ca.crt', import.meta.url)) } : {}),
     BACKEND_PGUSER: config.scheduler.user, BACKEND_PGPASSWORD: config.scheduler.password,
@@ -30,7 +37,7 @@ export function workerEnvironment(config: AppConfig): NodeJS.ProcessEnv {
     SIF_METRICS_ENTRYPOINT: fileURLToPath(new URL('../utils/calculate-scheme-performance.js', import.meta.url)) };
 }
 
-export function runWorker(config: AppConfig, job: SchedulerJobId | '--check', signal: AbortSignal, log?: Logger): Promise<number> {
+export function runWorker(config: AppConfig, job: SchedulerJobId | '--check' | '--check-nfo', signal: AbortSignal, log?: Logger): Promise<number> {
   return new Promise((resolve) => {
     let timedOut = false;
     const runtime = workerRuntime(config);
@@ -39,7 +46,7 @@ export function runWorker(config: AppConfig, job: SchedulerJobId | '--check', si
       env: workerEnvironment(config), stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true, detached: process.platform !== 'win32' });
     const stages: Record<string, string> = { dependencies: 'checking dependencies', nav_source: 'checking NAV source',
       nav_metrics: 'calculating scheme metrics', factsheet_discovery: 'discovering official factsheets',
-      factsheet_database: 'ingesting extracted factsheets', benchmark_refresh: 'refreshing official benchmarks', complete: 'worker finished' };
+      factsheet_database: 'ingesting extracted factsheets', nfo_snapshot: 'validating and publishing NFO snapshot', benchmark_refresh: 'refreshing official benchmarks', complete: 'worker finished' };
     for (const stream of [child.stdout, child.stderr]) {
       let pending = '';
       stream?.on('data', (chunk: Buffer) => {
@@ -62,7 +69,7 @@ export function runWorker(config: AppConfig, job: SchedulerJobId | '--check', si
       } catch { /* It already exited. */ }
     };
     const timer = setTimeout(() => { timedOut = true; stop(); },
-      job === '--check' ? 30000 : job === 'factsheets' ? 40 * 60000 : 90 * 60000);
+      job.startsWith('--check') ? 30000 : job === 'amfi_nfo' ? config.nfo.timeoutSeconds * 1000 : job === 'factsheets' ? 40 * 60000 : 90 * 60000);
     const onAbort = () => stop();
     signal.addEventListener('abort', onAbort, { once: true });
     if (signal.aborted) stop();
@@ -86,7 +93,8 @@ export class InternalScheduler {
 
   constructor(private config: AppConfig, private log: Logger,
     private execute = (job: SchedulerJobId, signal: AbortSignal) => runWorker(config, job, signal, log),
-    pool?: pg.Pool, private now = () => new Date()) {
+    pool?: pg.Pool, private now = () => new Date(),
+    private checkRuntime = (job: '--check'|'--check-nfo') => runWorker(config, job, this.controller.signal, log)) {
     this.pool = pool ?? createPool({ ...config, database: { ...config.database,
       user: config.scheduler.user, password: config.scheduler.password, max: 2,
       application_name: 'sif-internal-scheduler' } });
@@ -94,13 +102,17 @@ export class InternalScheduler {
   }
 
   async initialize() {
-    if (await runWorker(this.config, '--check', this.controller.signal, this.log) !== 0) {
+    const legacy = this.config.scheduler.jobs.some(job => job !== 'amfi_nfo');
+    if ((legacy || this.config.nfo.enabled) && await this.checkRuntime(legacy ? '--check' : '--check-nfo') !== 0) {
       throw new Error('Internal scheduler Python runtime check failed. Install the server worker dependencies.');
     }
     for (const job of schedulerJobs) {
-      await this.pool.query(`INSERT INTO public.sif_scheduler_jobs(scope,job_id,next_run_at)
-        VALUES ($1,$2,$3) ON CONFLICT (scope,job_id) DO NOTHING`,
-      [this.config.scheduler.scope, job, scheduledSlot(job, this.now(), true)]);
+      const enabled = this.config.scheduler.jobs.includes(job) && (job !== 'amfi_nfo' || this.config.nfo.enabled);
+      await this.pool.query(`INSERT INTO public.sif_scheduler_jobs(scope,job_id,next_run_at,enabled)
+        VALUES ($1,$2,$3,$4) ON CONFLICT (scope,job_id) DO NOTHING`,
+      [this.config.scheduler.scope, job, scheduledSlot(job, this.now(), true), enabled]);
+      if (job === 'amfi_nfo') await this.pool.query('UPDATE public.sif_scheduler_jobs SET enabled=$3 WHERE scope=$1 AND job_id=$2',
+        [this.config.scheduler.scope, job, enabled]);
     }
   }
 
@@ -114,7 +126,7 @@ export class InternalScheduler {
     tick();
     this.timer = setInterval(tick, 1000);
     this.heartbeatTimer = setInterval(() => { void this.heartbeat(); }, 30000);
-    this.log.info('Internal schedulers active: NAV every two hours; factsheets daily at 11:01:59 IST; benchmarks daily at 21:30 IST.');
+    this.log.info('Internal schedulers: NAV every two hours; factsheets 11:01:59; benchmarks 21:30; NFO 01:45, 07:45, 13:45, 19:45 IST (feature gated).');
   }
 
   private async heartbeat() {
@@ -149,7 +161,9 @@ export class InternalScheduler {
       // the daily factsheet job after a long outage or overlapping execution.
       const tickTime = this.now();
       const candidates = rows.map((row) => ({ row, due: dueAttempt(row.job_id, row, tickTime) }))
-        .filter((candidate) => candidate.row.enabled && candidate.due !== null)
+        .filter((candidate) => candidate.row.enabled && candidate.due !== null
+          && this.config.scheduler.jobs.includes(candidate.row.job_id)
+          && (candidate.row.job_id !== 'amfi_nfo' || this.config.nfo.enabled))
         .sort((left, right) => left.due!.slot.getTime() - right.due!.slot.getTime());
       for (const { row, due } of candidates) {
         if (!row.enabled || this.controller.signal.aborted) continue;

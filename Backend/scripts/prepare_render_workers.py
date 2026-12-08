@@ -64,7 +64,7 @@ def prepare_sources(destination):
     commit = os.environ.get('RENDER_GIT_COMMIT', '')
     if not re.fullmatch(r'[0-9a-fA-F]{40}', commit):
         raise RuntimeError('Worker sources are outside the root directory and RENDER_GIT_COMMIT is missing')
-    url = f'https://codeload.github.com/nothingg6655-dot/sif-vb/tar.gz/{commit}'
+    url = f'https://codeload.github.com/Shri1927/Backend/tar.gz/{commit}'
     with urllib.request.urlopen(url, timeout=120) as response, tempfile.TemporaryFile() as archive_file:
         size = 0
         while chunk := response.read(1024 * 1024):
