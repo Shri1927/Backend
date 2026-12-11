@@ -108,6 +108,76 @@ export async function readNavHistory(
   return { rows: rows.rows, total: count.rows[0]?.total ?? 0 };
 }
 
+export interface FundHoldingRow {
+  holdingId: number;
+  rowNumber: number;
+  portfolioSection: string;
+  instrumentName: string;
+  assetClass: string | null;
+  categoryName: string | null;
+  sectorName: string | null;
+  marketCapClass: string | null;
+  rating: string | null;
+  derivativeType: string | null;
+  quantity: string | null;
+  marketValueInrLakhs: string | null;
+  percentToNetAssets: string | null;
+}
+
+async function readReportHoldings(pool: pg.Pool, reportId: number): Promise<FundHoldingRow[]> {
+  const result = await pool.query<FundHoldingRow>(`
+    SELECT holding_id::integer AS "holdingId",
+           row_number AS "rowNumber",
+           portfolio_section AS "portfolioSection",
+           published_instrument_name AS "instrumentName",
+           asset_class AS "assetClass",
+           category_name AS "categoryName",
+           sector_name AS "sectorName",
+           market_cap_class AS "marketCapClass",
+           rating,
+           derivative_type AS "derivativeType",
+           quantity::text AS quantity,
+           market_value_inr_lakhs::text AS "marketValueInrLakhs",
+           percent_to_net_assets::text AS "percentToNetAssets"
+    FROM public.sif_report_holdings
+    WHERE report_id=$1 AND is_aggregate IS FALSE
+    ORDER BY percent_to_net_assets DESC NULLS LAST, row_number ASC
+  `, [reportId]);
+  return result.rows;
+}
+
+export async function readFundHoldings(pool: pg.Pool, slug: string) {
+  const fund = (await pool.query<{
+    fundId: number; fullName: string; slug: string;
+  }>(`
+    SELECT fund_id::integer AS "fundId",canonical_name AS "fullName",slug
+    FROM public.app_funds WHERE slug=$1
+  `, [slug])).rows[0];
+  if (!fund) return null;
+  const report = (await pool.query<{ reportId: number; reportAsOf: string }>(`
+    SELECT r.report_id::integer AS "reportId",
+           coalesce(r.portfolio_as_of,r.report_month)::text AS "reportAsOf"
+    FROM public.sif_strategies st
+    JOIN LATERAL (
+      SELECT report.* FROM public.sif_factsheet_reports report
+      JOIN public.sif_factsheet_documents doc ON doc.document_id=report.document_id
+      WHERE report.strategy_id=st.strategy_id AND report.is_primary
+        AND doc.official_only IS TRUE AND doc.amc_id=st.amc_id
+        AND report.validation_status IN ('PASSED','WARNING')
+        AND coalesce(report.portfolio_as_of,report.report_month) <= CURRENT_DATE
+      ORDER BY report.report_month DESC,report.extracted_at DESC,report.report_id DESC LIMIT 1
+    ) r ON true
+    WHERE st.slug=$1 AND st.is_active
+  `, [slug])).rows[0] ?? null;
+  const holdings = report ? await readReportHoldings(pool, report.reportId) : [];
+  return {
+    ...fund,
+    reportId: report?.reportId ?? null,
+    reportAsOf: report?.reportAsOf ?? null,
+    holdings,
+  };
+}
+
 export async function readFundDetails(pool: pg.Pool, slug: string) {
   const fund = (await pool.query<{
     fundId: number; fullName: string; slug: string; status: string; createdAt: Date; updatedAt: Date;
@@ -215,6 +285,8 @@ export async function readFundDetails(pool: pg.Pool, slug: string) {
       WHERE st.slug=$1 AND st.is_active
     `, [slug])
   ]);
+  const profileRow = profile.rows[0] ?? null;
+  const holdings = profileRow ? await readReportHoldings(pool, profileRow.reportId) : [];
   return { fund, schemes: schemes.rows, aaum: aaum.rows, source: source.rows[0] ?? null,
-    profile: profile.rows[0] ?? null };
+    profile: profileRow, holdings };
 }

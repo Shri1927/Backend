@@ -1,6 +1,8 @@
 import { z } from 'zod';
 import {
   E164_INDIA_REGEX,
+  isValidName,
+  NAME_VALIDATION_MESSAGE,
   normalizeName,
   normalizeMobile,
   normalizeEmail,
@@ -24,7 +26,7 @@ export const createVbAdminSchema = z
     fullName: z
       .string()
       .transform(normalizeName)
-      .refine((v) => v.length >= 2 && v.length <= 200, 'Full name must be 2–200 characters.'),
+      .refine((v) => isValidName(v), NAME_VALIDATION_MESSAGE),
     emailAddress: z
       .string()
       .transform(normalizeEmail)
@@ -51,7 +53,7 @@ export const updateVbAdminSchema = z
     fullName: z
       .string()
       .transform(normalizeName)
-      .refine((v) => v.length >= 2 && v.length <= 200)
+      .refine((v) => isValidName(v), NAME_VALIDATION_MESSAGE)
       .optional(),
     reason: z.string().trim().min(3).max(500),
   })

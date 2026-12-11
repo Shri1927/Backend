@@ -2,7 +2,7 @@ import type { FastifyInstance } from 'fastify';
 import type pg from 'pg';
 import {
   annualAnalytics, benchmarkCatalog, benchmarkComparison, benchmarkPerformance,
-  fundDetails, heatmap, liveTicker, monthlyAnalytics, navHistory, performance,
+  fundDetails, fundHoldings, heatmap, liveTicker, monthlyAnalytics, navHistory, performance,
   rollingAnalytics, sifTer, trendAnalytics, unifiedPerformance,
 } from '../services/funds.js';
 import { apiError, isIsoDate, positiveInteger } from '../utils/http.js';
@@ -189,6 +189,19 @@ export function registerFundRoutes(app: FastifyInstance, pool: pg.Pool) {
     } catch {
       app.log.error('Fund detail query failed');
       return apiError(reply, 500, 'FUND_UNAVAILABLE', 'Fund details are unavailable');
+    }
+  });
+
+  app.get<{ Params: { slug: string } }>('/api/funds/:slug/holdings', async (request, reply) => {
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(request.params.slug)) {
+      return apiError(reply, 400, 'INVALID_SLUG', 'Fund slug is invalid');
+    }
+    try {
+      const result = await fundHoldings(pool, request.params.slug);
+      return result ?? apiError(reply, 404, 'FUND_NOT_FOUND', 'Fund was not found');
+    } catch {
+      app.log.error('Fund holdings query failed');
+      return apiError(reply, 500, 'HOLDINGS_UNAVAILABLE', 'Fund holdings are unavailable');
     }
   });
 

@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { PrismaClient } from '@prisma/client';
+import { publicUrls } from '../src/config/publicUrls.js';
 
 const prisma = new PrismaClient();
 
@@ -38,6 +39,12 @@ const PERMISSIONS = [
   { code: 'system.monitor', name: 'Monitor System Health', module: 'system', description: 'View system health, DB, Redis, SMS metrics' },
   { code: 'security.view', name: 'View Security Events', module: 'security', description: 'View login attempts and security events' },
   { code: 'sessions.revoke', name: 'Revoke User Sessions', module: 'sessions', description: 'Revoke user sessions for security' },
+
+  // Investment ingestion & oversight
+  { code: 'ingest.configure', name: 'Configure Gmail Ingestion', module: 'ingest', description: 'Manage Gmail accounts, report sources, ZIP passwords, and mappings' },
+  { code: 'ingest.run', name: 'Run Ingestion Sync', module: 'ingest', description: 'Trigger manual sync and retry failed import jobs' },
+  { code: 'investments.import_view', name: 'View Import Summaries', module: 'investments', description: 'View sanitized investment import job metrics and statuses' },
+  { code: 'investments.view', name: 'View Client Investments', module: 'investments', description: 'View authorized client folio and transaction summaries' },
 ];
 
 const ROLE_DEFINITIONS = [
@@ -54,6 +61,9 @@ const ROLE_DEFINITIONS = [
       'users.diagnostics',
       'sessions.revoke',
       'support.technical',
+      'ingest.configure',
+      'ingest.run',
+      'investments.import_view',
     ],
   },
   {
@@ -62,6 +72,8 @@ const ROLE_DEFINITIONS = [
     description: 'VB business administrator for user directory, analytics, reports, and support',
     permissions: [
       'users.view',
+      'users.search_pan',
+      'users.search_contact',
       'users.edit',
       'users.history.view',
       'users.devices.view',
@@ -70,6 +82,8 @@ const ROLE_DEFINITIONS = [
       'analytics.view',
       'reports.download',
       'support.manage',
+      'investments.import_view',
+      'investments.view',
     ],
   },
   {
@@ -162,7 +176,9 @@ async function main() {
   });
   const hasPublishedDocs = existingDocs.some((d) => !d.version.startsWith('dev-sample-'));
   if (!hasPublishedDocs) {
-    const publicApiBase = (process.env.PUBLIC_API_URL || 'https://187.127.178.97:8443/api/v1').replace(/\/+$/, '');
+    const publicApiBase = (process.env.PUBLIC_BASE_URL
+      ? publicUrls(process.env.PUBLIC_BASE_URL).PUBLIC_API_URL
+      : process.env.PUBLIC_API_URL || 'https://187.127.178.97:8443/api/v1').replace(/\/+$/, '');
     const version = '1.0';
     for (const { documentType, file } of [
       { documentType: 'PRIVACY_NOTICE', file: 'privacy.html' },

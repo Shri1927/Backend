@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { env } from "../../config/env.js";
+import { isPrivateResearchBridge } from '../../config/publicUrls.js';
 
 const date = z.string().datetime({ offset: true }).nullable();
 const count = z.number().nonnegative().nullable();
@@ -143,11 +144,11 @@ export async function getSifOperations({
       !["http:", "https:"].includes(origin.protocol) ||
       (config.NODE_ENV !== "development" &&
         config.NODE_ENV !== "test" &&
-        origin.protocol !== "https:")
+        origin.protocol !== "https:" && !isPrivateResearchBridge(origin, config))
     ) {
       return unavailable(
         "configuration_required",
-        "The SIF API origin must be a valid server origin; staging and production require HTTPS.",
+        "The SIF API origin must use HTTPS or the explicitly configured private research service.",
       );
     }
     const response = await fetchImpl(new URL("/api/admin/operations", origin), {

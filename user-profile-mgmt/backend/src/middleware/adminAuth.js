@@ -83,6 +83,26 @@ export async function authenticateAdmin(req, _res, next) {
   }
 }
 
+function isAllowedAdminOrigin(origin) {
+  if (!origin || origin === env.ADMIN_ORIGIN) return true;
+  if (process.env.NODE_ENV === 'development') {
+    try {
+      const expected = new URL(env.ADMIN_ORIGIN);
+      const actual = new URL(origin);
+      const loopback = new Set(['127.0.0.1', 'localhost']);
+      return (
+        actual.protocol === expected.protocol &&
+        actual.port === expected.port &&
+        loopback.has(actual.hostname) &&
+        loopback.has(expected.hostname)
+      );
+    } catch {
+      return false;
+    }
+  }
+  return false;
+}
+
 /**
  * CSRF and Origin check for admin state-changing requests (POST/PUT/PATCH/DELETE).
  */
@@ -93,7 +113,7 @@ export function verifyAdminCsrf(req, _res, next) {
   }
 
   const origin = req.headers.origin;
-  if (origin && origin !== env.ADMIN_ORIGIN) {
+  if (!isAllowedAdminOrigin(origin)) {
     return next(new AppError('Invalid request origin.', 403, 'INVALID_ORIGIN'));
   }
 

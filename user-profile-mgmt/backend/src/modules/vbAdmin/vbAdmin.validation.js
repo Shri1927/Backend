@@ -1,5 +1,9 @@
 import { z } from 'zod';
-import { normalizeName } from '../../utils/normalizers.js';
+import {
+  isValidName,
+  NAME_VALIDATION_MESSAGE,
+  normalizeName,
+} from '../../utils/normalizers.js';
 
 export const paginationQuerySchema = z.object({
   page: z.coerce.number().int().min(1).default(1),
@@ -54,7 +58,7 @@ export const updateUserProfileSchema = z
     fullName: z
       .string()
       .transform(normalizeName)
-      .refine((v) => v.length >= 2 && v.length <= 200, 'Full name must be 2–200 characters.'),
+      .refine((v) => isValidName(v), NAME_VALIDATION_MESSAGE),
     reason: z.string().trim().min(3).max(500),
   })
   .strict();

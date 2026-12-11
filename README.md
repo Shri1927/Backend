@@ -11,6 +11,19 @@ Flutter application or admin frontend changes.
 
 ## Production VPS
 
+Configure all public URLs from one origin, then deploy using the validated scripts:
+
+```bash
+python3 deploy/configure_vps.py init --base-url https://187.127.178.97:8443 --tls internal
+# Fill the private SMTP settings; retain existing PostgreSQL certificates.
+python3 deploy/configure_vps.py check --require-certificates
+bash deploy/deploy-vps.sh
+```
+
+For a fresh host, generate PostgreSQL certificates before the check. The full
+steps, domain/public-certificate mode and public app-config export are in
+[the deployment runbook](deploy/README.md). No frontend updates are included here.
+
 Follow [the VPS deployment runbook](deploy/README.md). Both APIs use
 `https://187.127.178.97:8443`: research routes under `/api/`, identity under `/api/v1/`.
 The NFO update includes migration 0012, explicit production public-source opt-in,

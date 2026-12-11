@@ -335,47 +335,120 @@ export async function sensitiveUserSearch({
     throw new AppError('Forbidden: users.search_contact required.', 403, 'PERMISSION_DENIED');
   }
 
-  let normalized;
-  if (field === 'pan') {
-    normalized = normalizePan(value);
-    if (!PAN_REGEX.test(normalized)) {
-      throw new AppError('Invalid PAN format.', 422, 'VALIDATION_ERROR');
-    }
-  } else if (field === 'mobile') {
-    normalized = normalizeMobile(value);
-  } else {
-    normalized = normalizeEmail(value);
+  const rawTrimmed = String(value ?? '').trim();
+  if (rawTrimmed.length < 3) {
+    throw new AppError('Enter at least 3 characters to search.', 422, 'VALIDATION_ERROR');
   }
 
-  const lookupHash = hmac(normalized);
-  const where =
-    field === 'pan'
-      ? {
-          userRoles: { some: { applicationId, role: { roleCode: 'CLIENT' } } },
-          profile: { panLookupHash: lookupHash },
-        }
-      : field === 'mobile'
+  let exactNormalized = null;
+  if (field === 'pan') {
+    const candidate = normalizePan(rawTrimmed);
+    if (PAN_REGEX.test(candidate)) exactNormalized = candidate;
+  } else if (field === 'mobile') {
+    const candidate = normalizeMobile(rawTrimmed);
+    if (/^\+91[6-9][0-9]{9}$/.test(candidate)) exactNormalized = candidate;
+  } else {
+    const candidate = normalizeEmail(rawTrimmed);
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(candidate)) exactNormalized = candidate;
+  }
+
+  let totalRecords = 0;
+  let users = [];
+
+  if (exactNormalized) {
+    const lookupHash = hmac(exactNormalized);
+    const exactWhere =
+      field === 'pan'
         ? {
             userRoles: { some: { applicationId, role: { roleCode: 'CLIENT' } } },
-            mobileLookupHash: lookupHash,
+            profile: { panLookupHash: lookupHash },
           }
-        : {
-            userRoles: { some: { applicationId, role: { roleCode: 'CLIENT' } } },
-            emailLookupHash: lookupHash,
-          };
+        : field === 'mobile'
+          ? {
+              userRoles: { some: { applicationId, role: { roleCode: 'CLIENT' } } },
+              mobileLookupHash: lookupHash,
+            }
+          : {
+              userRoles: { some: { applicationId, role: { roleCode: 'CLIENT' } } },
+              emailLookupHash: lookupHash,
+            };
 
-  const [totalRecords, users] = await Promise.all([
-    prisma.user.count({ where }),
-    prisma.user.findMany({
-      where,
+    [totalRecords, users] = await Promise.all([
+      prisma.user.count({ where: exactWhere }),
+      prisma.user.findMany({
+        where: exactWhere,
+        include: {
+          profile: { select: { fullName: true, panLastFour: true } },
+          devices: { select: { platform: true } },
+        },
+        skip: (page - 1) * limit,
+        take: limit,
+      }),
+    ]);
+  }
+
+  // Fallback to partial / close-match filtering over decrypted values when
+  // query is partial (>= 3 chars) or exact hash returned no results.
+  if (users.length === 0) {
+    const allClients = await prisma.user.findMany({
+      where: {
+        userRoles: { some: { applicationId, role: { roleCode: 'CLIENT' } } },
+      },
       include: {
-        profile: { select: { fullName: true, panLastFour: true } },
+        profile: { select: { fullName: true, panLastFour: true, panEncrypted: true } },
         devices: { select: { platform: true } },
       },
-      skip: (page - 1) * limit,
-      take: limit,
-    }),
-  ]);
+      orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
+    });
+
+    const queryUpper = rawTrimmed.toUpperCase();
+    const queryLower = rawTrimmed.toLowerCase();
+    const queryDigits = rawTrimmed.replace(/\D/g, '');
+
+    const scored = [];
+    for (const u of allClients) {
+      let target = '';
+      try {
+        if (field === 'pan') {
+          target = u.profile?.panEncrypted ? decrypt(u.profile.panEncrypted).toUpperCase() : '';
+        } else if (field === 'mobile') {
+          target = u.mobileEncrypted ? decrypt(u.mobileEncrypted) : '';
+        } else {
+          target = u.emailEncrypted ? decrypt(u.emailEncrypted).toLowerCase() : '';
+        }
+      } catch {
+        continue;
+      }
+      if (!target) continue;
+
+      let rank = -1;
+      if (field === 'pan') {
+        if (target === queryUpper) rank = 0;
+        else if (target.startsWith(queryUpper)) rank = 1;
+        else if (target.includes(queryUpper)) rank = 2;
+      } else if (field === 'mobile') {
+        const targetDigits = target.replace(/\D/g, '');
+        if (target.toLowerCase().includes(queryLower)) {
+          rank = target.endsWith(rawTrimmed) || target.startsWith(rawTrimmed) ? 1 : 2;
+        } else if (queryDigits.length >= 3 && targetDigits.includes(queryDigits)) {
+          rank = targetDigits.endsWith(queryDigits) ? 1 : 2;
+        }
+      } else {
+        if (target === queryLower) rank = 0;
+        else if (target.startsWith(queryLower)) rank = 1;
+        else if (target.includes(queryLower)) rank = 2;
+      }
+
+      if (rank >= 0) {
+        scored.push({ user: u, rank });
+      }
+    }
+
+    scored.sort((a, b) => a.rank - b.rank);
+    totalRecords = scored.length;
+    const start = (page - 1) * limit;
+    users = scored.slice(start, start + limit).map((s) => s.user);
+  }
 
   // Audit sensitive search without logging the raw search value
   await prisma.auditLog.create({

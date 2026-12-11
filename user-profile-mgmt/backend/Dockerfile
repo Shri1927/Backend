@@ -39,11 +39,18 @@ COPY src ./src
 # ---- Stage 3: Production ----
 FROM node:24-alpine AS production
 
-RUN apk add --no-cache openssl libc6-compat
+RUN apk add --no-cache openssl libc6-compat python3 py3-pip
 
 WORKDIR /app
 
 ENV NODE_ENV=production
+
+COPY --from=build /app/src/python/requirements.txt /tmp/ingest-requirements.txt
+RUN python3 -m venv /opt/ingest-venv && \
+    /opt/ingest-venv/bin/pip install --no-cache-dir -r /tmp/ingest-requirements.txt && \
+    rm -f /tmp/ingest-requirements.txt
+
+ENV INGESTION_PYTHON_EXECUTABLE=/opt/ingest-venv/bin/python
 
 # Copy production node_modules from deps stage
 COPY --from=deps /app/node_modules ./node_modules

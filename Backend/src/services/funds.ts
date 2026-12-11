@@ -1,6 +1,6 @@
 import type pg from 'pg';
 import {
-  readFundDetails, readLiveTicker, readNavHistory, readPerformanceNav,
+  readFundDetails, readFundHoldings, readLiveTicker, readNavHistory, readPerformanceNav,
   readPreferredNav, resolveScheme
 } from '../repositories/funds.js';
 import {
@@ -272,6 +272,45 @@ export async function benchmarkComparison(
   };
 }
 
+function serializeHolding(holding: {
+  holdingId: number; rowNumber: number; portfolioSection: string; instrumentName: string;
+  assetClass: string | null; categoryName: string | null; sectorName: string | null;
+  marketCapClass: string | null; rating: string | null; derivativeType: string | null;
+  quantity: string | null; marketValueInrLakhs: string | null; percentToNetAssets: string | null;
+}) {
+  return {
+    holdingId: holding.holdingId,
+    rowNumber: holding.rowNumber,
+    portfolioSection: holding.portfolioSection,
+    instrumentName: holding.instrumentName,
+    assetClass: holding.assetClass,
+    categoryName: holding.categoryName,
+    sectorName: holding.sectorName,
+    marketCapClass: holding.marketCapClass,
+    rating: holding.rating,
+    derivativeType: holding.derivativeType,
+    quantity: numberOrNull(holding.quantity),
+    marketValueInrLakhs: numberOrNull(holding.marketValueInrLakhs),
+    percentToNetAssets: numberOrNull(holding.percentToNetAssets),
+  };
+}
+
+export async function fundHoldings(pool: pg.Pool, slug: string) {
+  const result = await readFundHoldings(pool, slug);
+  if (!result) return null;
+  return {
+    success: true,
+    data: {
+      fundId: result.fundId,
+      fullName: result.fullName,
+      slug: result.slug,
+      reportId: result.reportId,
+      reportAsOf: result.reportAsOf,
+      holdings: result.holdings.map(serializeHolding),
+    },
+  };
+}
+
 export async function fundDetails(pool: pg.Pool, slug: string) {
   const details = await readFundDetails(pool, slug);
   if (!details) return null;
@@ -295,6 +334,7 @@ export async function fundDetails(pool: pg.Pool, slug: string) {
         expenseRatioPercent: numberOrNull(details.profile.expenseRatioPercent),
         netAumCr: numberOrNull(details.profile.netAumCr),
       } : null,
+      holdings: details.holdings.map(serializeHolding),
       benchmark: details.profile?.benchmarkName
         ? { available: true, name: details.profile.benchmarkName }
         : { available: false, reason: 'Benchmark is not disclosed in the latest verified factsheet' },

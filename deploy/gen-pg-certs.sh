@@ -50,6 +50,10 @@ rm -f "${CERT_DIR}/ca.srl"
 # 4. Permissions & ownership (Postgres container UID/GID 999)
 chmod 600 "${CERT_DIR}/ca.key" "${CERT_DIR}/server.key"
 chmod 644 "${CERT_DIR}/ca.crt" "${CERT_DIR}/server.crt"
-sudo chown 999:999 "${CERT_DIR}/server.key" "${CERT_DIR}/server.crt"
+if [[ "$(id -u)" == "0" ]]; then
+  chown 999:999 "${CERT_DIR}/server.key" "${CERT_DIR}/server.crt"
+else
+  sudo chown 999:999 "${CERT_DIR}/server.key" "${CERT_DIR}/server.crt"
+fi
 
 echo "Generated PostgreSQL CA and server certificates in ${CERT_DIR}"

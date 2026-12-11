@@ -32,6 +32,7 @@ deploy/*.env
 deploy/certs/
 deploy/backups/
 deploy/caddy-root.crt
+deploy/client.production.json
 user-profile-mgmt/backend/storage/reports/*
 !user-profile-mgmt/backend/storage/reports/.gitkeep
 

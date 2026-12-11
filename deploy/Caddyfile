@@ -1,13 +1,13 @@
 {
-	default_sni 187.127.178.97
+	default_sni {$PUBLIC_HOST}
 }
 
-http://187.127.178.97 {
-	redir https://187.127.178.97:8443{uri} permanent
+http://{$PUBLIC_HOST} {
+	redir {$PUBLIC_BASE_URL}{uri} permanent
 }
 
-https://187.127.178.97 {
-	tls internal
+https://{$PUBLIC_HOST} {
+	{$CADDY_TLS_DIRECTIVE}
 	encode gzip
 
 	handle /api/v1/* {

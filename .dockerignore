@@ -22,6 +22,7 @@ assessment-reports
 deploy/*.env
 deploy/certs
 deploy/backups
+deploy/client.production.json
 user-profile-mgmt/backend/storage/reports
 **/build
 Backend/docs

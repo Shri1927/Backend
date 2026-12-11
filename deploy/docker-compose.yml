@@ -6,6 +6,14 @@ x-logging: &default-logging
     max-size: "10m"
     max-file: "3"
 
+x-public-urls: &public-urls
+  PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:?Run configure_vps.py init first}
+  ADMIN_ORIGIN: ${PUBLIC_BASE_URL:?Run configure_vps.py init first}
+  PUBLIC_API_URL: ${PUBLIC_BASE_URL:?Run configure_vps.py init first}/api/v1
+  SIF_API_BASE_URL: http://research:10000
+  SIF_ALLOW_INTERNAL_HTTP: "true"
+  NODE_EXTRA_CA_CERTS: ""
+
 services:
   init-perms:
     image: alpine:3.20
@@ -139,16 +147,18 @@ services:
     restart: unless-stopped
     env_file:
       - identity.env
+    environment:
+      <<: *public-urls
+      HOST: 0.0.0.0
     depends_on:
       identity-db:
         condition: service_healthy
       redis:
-        condition: service_started
+        condition: service_healthy
       init-perms:
         condition: service_completed_successfully
     volumes:
       - reports:/app/storage/reports
-      - caddy_data:/caddy-data:ro
     mem_limit: 1g
     networks:
       - internal
@@ -160,15 +170,19 @@ services:
       dockerfile: Dockerfile
     restart: unless-stopped
     command: ["node", "src/workers/index.js"]
+    # This is a cron worker, not an HTTP server on port 4000.
+    healthcheck:
+      disable: true
     env_file:
       - identity.env
     environment:
+      <<: *public-urls
       TZ: Asia/Kolkata
     depends_on:
       identity-db:
         condition: service_healthy
       redis:
-        condition: service_started
+        condition: service_healthy
       init-perms:
         condition: service_completed_successfully
     volumes:
@@ -185,6 +199,8 @@ services:
       dockerfile: Dockerfile.migrate
     env_file:
       - identity.env
+    environment:
+      <<: *public-urls
     depends_on:
       identity-db:
         condition: service_healthy
@@ -197,11 +213,16 @@ services:
     build:
       context: ..
       dockerfile: deploy/Dockerfile.web
+      args:
+        VITE_API_BASE_URL: /api/v1
     restart: unless-stopped
+    environment:
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:?Run configure_vps.py init first}
+      PUBLIC_HOST: ${PUBLIC_HOST:?Run configure_vps.py init first}
+      CADDY_TLS_DIRECTIVE: ${CADDY_TLS_DIRECTIVE-tls internal}
     ports:
       - "80:80"
-      - "443:443"
-      - "8443:443"
+      - "${PUBLIC_HTTPS_PORT:?Run configure_vps.py init first}:443"
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data

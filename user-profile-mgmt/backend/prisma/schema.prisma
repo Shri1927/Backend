@@ -13,7 +13,7 @@ generator client {
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
-  schemas  = ["platform", "identity", "rbac", "auth", "analytics", "audit", "privacy", "support"]
+  schemas  = ["platform", "identity", "rbac", "auth", "analytics", "audit", "privacy", "support", "ingest", "investment"]
 }
 
 // ============================================================================
@@ -156,6 +156,13 @@ model Application {
   privacyRequests      PrivacyRequest[]
   supportRecords       SupportRecord[]
   reportJobs           ReportJob[]
+  gmailAccounts        GmailAccount[]
+  mappingProfiles      MappingProfile[]
+  reportSources        ReportSource[]
+  importJobs           ImportJob[]
+  quarantinedRecords   QuarantinedRecord[]
+  investmentFolios     InvestmentFolio[]
+  investmentTxns       InvestmentTransaction[]
 
   @@map("applications")
   @@schema("platform")
@@ -248,6 +255,7 @@ model User {
   adminInvitationsCreated AdminInvitation[]   @relation("AdminInvitationCreator")
   adminInvitationsForUser AdminInvitation[]   @relation("AdminInvitationUser")
   reportJobsRequested  ReportJob[]            @relation("ReportJobRequestor")
+  investmentFolios     InvestmentFolio[]
 
   // CHECK: octet_length(mobile_lookup_hash) = 32 — requires custom SQL migration
   // CHECK: octet_length(email_lookup_hash) = 32 — requires custom SQL migration
@@ -802,4 +810,344 @@ model SupportRecord {
   @@index([applicationId, userId, createdAt(sort: Desc)], map: "support_user_idx")
   @@map("support_records")
   @@schema("support")
+}
+
+// ============================================================================
+// INGEST SCHEMA (Automated Gmail Investment Report Ingestion)
+// ============================================================================
+
+enum GmailAuthMethod {
+  IMAP_APP_PASSWORD
+  GMAIL_OAUTH
+
+  @@schema("ingest")
+}
+
+enum GmailConnectionStatus {
+  UNKNOWN
+  CONNECTED
+  AUTH_FAILED
+  ERROR
+
+  @@schema("ingest")
+}
+
+enum ImportTriggerType {
+  SCHEDULED
+  MANUAL
+  RETRY
+
+  @@schema("ingest")
+}
+
+enum ImportJobStatus {
+  QUEUED
+  PROCESSING
+  COMPLETED
+  PARTIAL
+  FAILED
+
+  @@schema("ingest")
+}
+
+enum AttachmentStatus {
+  DOWNLOADED
+  DECRYPTED
+  DECRYPT_FAILED
+  PARSE_FAILED
+  PROCESSED
+  DUPLICATE
+
+  @@schema("ingest")
+}
+
+enum QuarantineFailureStage {
+  SCHEMA
+  MAPPING
+  VALIDATION
+  CLASSIFICATION
+  OWNERSHIP
+
+  @@schema("ingest")
+}
+
+enum QuarantineResolutionStatus {
+  OPEN
+  RETRIED
+  DISMISSED
+
+  @@schema("ingest")
+}
+
+model GmailAccount {
+  id                   String                @id @default(uuid()) @map("id") @db.Uuid
+  applicationId        String                @map("application_id") @db.Uuid
+  accountName          String                @map("account_name") @db.VarChar(120)
+  gmailAddress         String                @map("gmail_address") @db.VarChar(255)
+  authMethod           GmailAuthMethod       @default(IMAP_APP_PASSWORD) @map("auth_method")
+  credentialEncrypted  Bytes                 @map("credential_encrypted")
+  connectionStatus     GmailConnectionStatus @default(UNKNOWN) @map("connection_status")
+  isActive             Boolean               @default(false) @map("is_active")
+  lastConnectionTestAt DateTime?             @map("last_connection_test_at") @db.Timestamptz()
+  lastSyncedAt         DateTime?             @map("last_synced_at") @db.Timestamptz()
+  lastErrorSummary     String?               @map("last_error_summary") @db.VarChar(500)
+  createdAt            DateTime              @default(now()) @map("created_at") @db.Timestamptz()
+  updatedAt            DateTime              @default(now()) @updatedAt @map("updated_at") @db.Timestamptz()
+
+  application   Application    @relation(fields: [applicationId], references: [id])
+  reportSources ReportSource[]
+
+  @@unique([applicationId, gmailAddress], map: "gmail_accounts_app_addr_uq")
+  @@map("gmail_accounts")
+  @@schema("ingest")
+}
+
+model MappingProfile {
+  id                 String   @id @default(uuid()) @map("id") @db.Uuid
+  applicationId      String   @map("application_id") @db.Uuid
+  providerCode       String   @map("provider_code") @db.VarChar(60)
+  reportType         String   @map("report_type") @db.VarChar(80)
+  profileName        String   @map("profile_name") @db.VarChar(150)
+  version            Int      @default(1) @map("version")
+  dbfColumnSignature Json?    @map("dbf_column_signature") @db.JsonB
+  fieldMappings      Json     @map("field_mappings") @db.JsonB
+  requiredFields     Json     @default("[]") @map("required_fields") @db.JsonB
+  normalizationRules Json     @default("{}") @map("normalization_rules") @db.JsonB
+  allowedTxnTypes    Json     @default("[]") @map("allowed_txn_types") @db.JsonB
+  isActive           Boolean  @default(true) @map("is_active")
+  createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz()
+  updatedAt          DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz()
+
+  application   Application    @relation(fields: [applicationId], references: [id])
+  reportSources ReportSource[]
+
+  @@unique([applicationId, providerCode, reportType, version], map: "mapping_profiles_ver_uq")
+  @@map("mapping_profiles")
+  @@schema("ingest")
+}
+
+model ReportSource {
+  id                       String    @id @default(uuid()) @map("id") @db.Uuid
+  applicationId            String    @map("application_id") @db.Uuid
+  gmailAccountId           String    @map("gmail_account_id") @db.Uuid
+  sourceName               String    @map("source_name") @db.VarChar(150)
+  providerName             String    @map("provider_name") @db.VarChar(80)
+  authorizedSenders        String[]  @map("authorized_senders")
+  subjectPattern           String    @default("") @map("subject_pattern") @db.VarChar(255)
+  attachmentPattern        String    @default("*.zip") @map("attachment_pattern") @db.VarChar(255)
+  expectedAttachmentFormat String    @default("ZIP") @map("expected_attachment_format") @db.VarChar(20)
+  expectedInternalFormat   String    @default("DBF") @map("expected_internal_format") @db.VarChar(20)
+  reportType               String    @map("report_type") @db.VarChar(80)
+  zipPasswordEncrypted     Bytes?    @map("zip_password_encrypted")
+  passwordRule             Json?     @map("password_rule") @db.JsonB
+  passwordVersion          Int       @default(1) @map("password_version")
+  mappingProfileId         String?   @map("mapping_profile_id") @db.Uuid
+  syncIntervalMinutes      Int       @default(5) @map("sync_interval_minutes")
+  historicalStartDate      DateTime? @map("historical_start_date") @db.Date
+  isActive                 Boolean   @default(false) @map("is_active")
+  lastSyncedAt             DateTime? @map("last_synced_at") @db.Timestamptz()
+  lastUidValidity          String?   @map("last_uid_validity") @db.VarChar(60)
+  lastProcessedUid         String?   @map("last_processed_uid") @db.VarChar(60)
+  createdAt                DateTime  @default(now()) @map("created_at") @db.Timestamptz()
+  updatedAt                DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz()
+
+  application          Application           @relation(fields: [applicationId], references: [id])
+  gmailAccount         GmailAccount          @relation(fields: [gmailAccountId], references: [id], onDelete: Cascade)
+  mappingProfile       MappingProfile?       @relation(fields: [mappingProfileId], references: [id], onDelete: SetNull)
+  importJobs           ImportJob[]
+  processedEmails      ProcessedEmail[]
+  processedAttachments ProcessedAttachment[]
+
+  @@unique([applicationId, sourceName], map: "report_sources_app_name_uq")
+  @@index([isActive, lastSyncedAt], map: "report_sources_active_idx")
+  @@map("report_sources")
+  @@schema("ingest")
+}
+
+model ImportJob {
+  id                    String            @id @default(uuid()) @map("id") @db.Uuid
+  applicationId         String            @map("application_id") @db.Uuid
+  sourceId              String            @map("source_id") @db.Uuid
+  triggerType           ImportTriggerType @default(SCHEDULED) @map("trigger_type")
+  status                ImportJobStatus   @default(QUEUED) @map("status")
+  emailsScanned         Int               @default(0) @map("emails_scanned")
+  attachmentsDownloaded Int               @default(0) @map("attachments_downloaded")
+  filesDecrypted        Int               @default(0) @map("files_decrypted")
+  recordsExtracted      Int               @default(0) @map("records_extracted")
+  validSifRecords       Int               @default(0) @map("valid_sif_records")
+  recordsImported       Int               @default(0) @map("records_imported")
+  recordsDuplicate      Int               @default(0) @map("records_duplicate")
+  recordsExcludedMf     Int               @default(0) @map("records_excluded_mf")
+  recordsQuarantined    Int               @default(0) @map("records_quarantined")
+  recordsUnmatched      Int               @default(0) @map("records_unmatched")
+  failureCategory       String?           @map("failure_category") @db.VarChar(80)
+  errorSummary          String?           @map("error_summary") @db.VarChar(500)
+  startedAt             DateTime?         @map("started_at") @db.Timestamptz()
+  completedAt           DateTime?         @map("completed_at") @db.Timestamptz()
+  createdAt             DateTime          @default(now()) @map("created_at") @db.Timestamptz()
+
+  application          Application           @relation(fields: [applicationId], references: [id])
+  source               ReportSource          @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  processedEmails      ProcessedEmail[]
+  processedAttachments ProcessedAttachment[]
+  quarantinedRecords   QuarantinedRecord[]
+
+  @@index([sourceId, createdAt(sort: Desc)], map: "import_jobs_source_idx")
+  @@map("import_jobs")
+  @@schema("ingest")
+}
+
+model ProcessedEmail {
+  id           String   @id @default(uuid()) @map("id") @db.Uuid
+  sourceId     String   @map("source_id") @db.Uuid
+  jobId        String?  @map("job_id") @db.Uuid
+  mailbox      String   @default("INBOX") @map("mailbox") @db.VarChar(100)
+  uidValidity  String   @map("uid_validity") @db.VarChar(60)
+  emailUid     String   @map("email_uid") @db.VarChar(60)
+  messageId    String?  @map("message_id") @db.VarChar(255)
+  senderEmail  String   @map("sender_email") @db.VarChar(255)
+  emailSubject String?  @map("email_subject") @db.VarChar(500)
+  receivedAt   DateTime @map("received_at") @db.Timestamptz()
+  status       String   @default("PROCESSED") @map("status") @db.VarChar(30)
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz()
+
+  source      ReportSource          @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  job         ImportJob?            @relation(fields: [jobId], references: [id], onDelete: SetNull)
+  attachments ProcessedAttachment[]
+
+  @@unique([sourceId, mailbox, uidValidity, emailUid], map: "processed_emails_uid_uq")
+  @@map("processed_emails")
+  @@schema("ingest")
+}
+
+model ProcessedAttachment {
+  id                 String           @id @default(uuid()) @map("id") @db.Uuid
+  sourceId           String           @map("source_id") @db.Uuid
+  processedEmailId   String?          @map("processed_email_id") @db.Uuid
+  jobId              String?          @map("job_id") @db.Uuid
+  mimePartId         String?          @map("mime_part_id") @db.VarChar(60)
+  attachmentFilename String           @map("attachment_filename") @db.VarChar(255)
+  sha256Hash         String           @map("sha256_hash") @db.Char(64)
+  byteSize           Int              @map("byte_size")
+  status             AttachmentStatus @default(DOWNLOADED) @map("status")
+  failureCategory    String?          @map("failure_category") @db.VarChar(80)
+  errorSummary       String?          @map("error_summary") @db.VarChar(500)
+  retryCount         Int              @default(0) @map("retry_count")
+  nextRetryAt        DateTime?        @map("next_retry_at") @db.Timestamptz()
+  createdAt          DateTime         @default(now()) @map("created_at") @db.Timestamptz()
+  updatedAt          DateTime         @default(now()) @updatedAt @map("updated_at") @db.Timestamptz()
+
+  source             ReportSource            @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  processedEmail     ProcessedEmail?         @relation(fields: [processedEmailId], references: [id], onDelete: SetNull)
+  job                ImportJob?              @relation(fields: [jobId], references: [id], onDelete: SetNull)
+  quarantinedRecords QuarantinedRecord[]
+  transactions       InvestmentTransaction[]
+
+  @@unique([sourceId, sha256Hash], map: "processed_attachments_hash_uq")
+  @@index([status, nextRetryAt], map: "processed_attachments_retry_idx")
+  @@map("processed_attachments")
+  @@schema("ingest")
+}
+
+model QuarantinedRecord {
+  id                  String                     @id @default(uuid()) @map("id") @db.Uuid
+  applicationId       String                     @map("application_id") @db.Uuid
+  attachmentId        String                     @map("attachment_id") @db.Uuid
+  jobId               String?                    @map("job_id") @db.Uuid
+  rowNumber           Int                        @map("row_number")
+  internalFilename    String                     @map("internal_filename") @db.VarChar(255)
+  failureStage        QuarantineFailureStage     @map("failure_stage")
+  rawPayloadEncrypted Bytes                      @map("raw_payload_encrypted")
+  validationErrors    Json                       @map("validation_errors") @db.JsonB
+  resolutionStatus    QuarantineResolutionStatus @default(OPEN) @map("resolution_status")
+  createdAt           DateTime                   @default(now()) @map("created_at") @db.Timestamptz()
+  updatedAt           DateTime                   @default(now()) @updatedAt @map("updated_at") @db.Timestamptz()
+
+  application Application         @relation(fields: [applicationId], references: [id])
+  attachment  ProcessedAttachment @relation(fields: [attachmentId], references: [id], onDelete: Cascade)
+  job         ImportJob?          @relation(fields: [jobId], references: [id], onDelete: SetNull)
+
+  @@index([applicationId, resolutionStatus, createdAt(sort: Desc)], map: "quarantine_status_idx")
+  @@map("quarantined_records")
+  @@schema("ingest")
+}
+
+// ============================================================================
+// INVESTMENT SCHEMA (Validated Investor Folios & Transactions)
+// ============================================================================
+
+enum InvestmentCategory {
+  SIF
+  MUTUAL_FUND
+
+  @@schema("investment")
+}
+
+model InvestmentFolio {
+  id                  String    @id @default(uuid()) @map("id") @db.Uuid
+  applicationId       String    @map("application_id") @db.Uuid
+  userId              String?   @map("user_id") @db.Uuid
+  ownershipVerified   Boolean   @default(false) @map("ownership_verified")
+  ownershipVerifiedAt DateTime? @map("ownership_verified_at") @db.Timestamptz()
+  panLookupHash       Bytes     @map("pan_lookup_hash")
+  panEncrypted        Bytes     @map("pan_encrypted")
+  panLastFour         String    @map("pan_last_four") @db.Char(4)
+  investorName        String?   @map("investor_name") @db.VarChar(200)
+  folioNumber         String    @map("folio_number") @db.VarChar(60)
+  amcCode             String    @map("amc_code") @db.VarChar(40)
+  amcName             String    @map("amc_name") @db.VarChar(150)
+  isSif               Boolean   @default(true) @map("is_sif")
+  lastSyncedAt        DateTime? @map("last_synced_at") @db.Timestamptz()
+  createdAt           DateTime  @default(now()) @map("created_at") @db.Timestamptz()
+  updatedAt           DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz()
+
+  application  Application             @relation(fields: [applicationId], references: [id])
+  user         User?                   @relation(fields: [userId], references: [id], onDelete: SetNull)
+  transactions InvestmentTransaction[]
+
+  @@unique([applicationId, amcCode, folioNumber, panLookupHash], map: "folios_app_amc_folio_pan_uq")
+  @@index([userId, ownershipVerified], map: "folios_user_verified_idx")
+  @@index([panLookupHash], map: "folios_pan_hash_idx")
+  @@map("folios")
+  @@schema("investment")
+}
+
+model InvestmentTransaction {
+  id                 String             @id @default(uuid()) @map("id") @db.Uuid
+  applicationId      String             @map("application_id") @db.Uuid
+  folioId            String             @map("folio_id") @db.Uuid
+  attachmentId       String?            @map("attachment_id") @db.Uuid
+  sourceProvider     String             @map("source_provider") @db.VarChar(60)
+  sourceReportType   String             @map("source_report_type") @db.VarChar(80)
+  sourceTxnRef       String             @map("source_txn_ref") @db.VarChar(120)
+  sourceRecordNumber Int?               @map("source_record_number")
+  mappingVersion     Int                @default(1) @map("mapping_version")
+  schemeCode         String             @map("scheme_code") @db.VarChar(60)
+  schemeName         String             @map("scheme_name") @db.VarChar(255)
+  strategyCode       String?            @map("strategy_code") @db.VarChar(60)
+  isin               String?            @map("isin") @db.VarChar(20)
+  investmentCategory InvestmentCategory @default(SIF) @map("investment_category")
+  txnType            String             @map("txn_type") @db.VarChar(60)
+  txnDate            DateTime           @map("txn_date") @db.Date
+  postingDate        DateTime?          @map("posting_date") @db.Date
+  amount             Decimal            @map("amount") @db.Decimal(18, 4)
+  units              Decimal            @map("units") @db.Decimal(18, 6)
+  nav                Decimal?           @map("nav") @db.Decimal(18, 6)
+  txnStatus          String             @default("CONFIRMED") @map("txn_status") @db.VarChar(40)
+  isReversal         Boolean            @default(false) @map("is_reversal")
+  reversalReference  String?            @map("reversal_reference") @db.VarChar(120)
+  reversesTxnId      String?            @map("reverses_txn_id") @db.Uuid
+  importedAt         DateTime           @default(now()) @map("imported_at") @db.Timestamptz()
+  createdAt          DateTime           @default(now()) @map("created_at") @db.Timestamptz()
+  updatedAt          DateTime           @default(now()) @updatedAt @map("updated_at") @db.Timestamptz()
+
+  application Application          @relation(fields: [applicationId], references: [id])
+  folio       InvestmentFolio      @relation(fields: [folioId], references: [id], onDelete: Cascade)
+  attachment  ProcessedAttachment? @relation(fields: [attachmentId], references: [id], onDelete: SetNull)
+
+  @@unique([folioId, sourceProvider, sourceTxnRef, txnStatus], map: "txns_folio_provider_ref_status_uq")
+  @@index([folioId, txnDate(sort: Desc)], map: "txns_folio_date_idx")
+  @@index([applicationId, schemeCode], map: "txns_app_scheme_idx")
+  @@map("transactions")
+  @@schema("investment")
 }

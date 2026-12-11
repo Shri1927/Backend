@@ -1,5 +1,18 @@
 export const PAN_REGEX = /^[A-Z]{5}[0-9]{4}[A-Z]$/;
 export const E164_INDIA_REGEX = /^\+91[6-9][0-9]{9}$/;
+export const VALID_NAME_REGEX = /^[\p{L}][\p{L}\s.'-]{1,199}$/u;
+export const NAME_VALIDATION_MESSAGE =
+  'Name must be 2–200 characters and may only contain letters, spaces, periods, apostrophes, and hyphens.';
+
+/**
+ * Validate normalized full name characters and length.
+ * @param {string} name
+ * @returns {boolean}
+ */
+export function isValidName(name) {
+  const normalized = normalizeName(name);
+  return VALID_NAME_REGEX.test(normalized);
+}
 
 /**
  * Trim and collapse internal whitespace for Unicode names.

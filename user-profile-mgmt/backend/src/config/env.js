@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { publicUrls } from './publicUrls.js';
 
 const boolFromEnv = (defaultVal) =>
   z
@@ -66,19 +67,37 @@ const envSchema = z.object({
   SMTP_TEST_RECIPIENT: z.string().optional(),
 
   // Origins & URLs
+  PUBLIC_BASE_URL: z.string().optional(),
   ADMIN_ORIGIN: z.string().min(1, "ADMIN_ORIGIN is required"),
   CLIENT_ORIGINS: z.string().default(""),
   PUBLIC_API_URL: z.string().min(1, "PUBLIC_API_URL is required"),
   // Server-to-server operations bridge; never placed in VITE_ variables.
   SIF_API_BASE_URL: z.string().optional(),
+  SIF_ALLOW_INTERNAL_HTTP: boolFromEnv(false),
   SIF_MONITOR_API_KEY: z.string().optional(),
 
   // Logging
   LOG_LEVEL: z.string().default("info"),
+
+  // Automated Gmail Investment Ingestion (disabled by default)
+  INGESTION_ENABLED: boolFromEnv(false),
+  INGESTION_SCHEDULER_ENABLED: boolFromEnv(false),
+  INGESTION_DEFAULT_INTERVAL_MINUTES: z.coerce.number().int().min(1).max(1440).default(5),
+  INGESTION_MAX_ATTACHMENT_BYTES: z.coerce.number().int().positive().default(25 * 1024 * 1024),
+  INGESTION_MAX_EXTRACTED_BYTES: z.coerce.number().int().positive().default(100 * 1024 * 1024),
+  INGESTION_MAX_ARCHIVE_ENTRIES: z.coerce.number().int().positive().default(50),
+  INGESTION_MAX_CONCURRENT_JOBS: z.coerce.number().int().min(1).max(5).default(1),
+  INGESTION_EXTRACTION_TIMEOUT_SECONDS: z.coerce.number().int().min(5).max(300).default(60),
+  INGESTION_TEMP_DIRECTORY: z.string().optional(),
+  INGESTION_BATCH_SIZE: z.coerce.number().int().min(50).max(5000).default(500),
+  INGESTION_RETENTION_DAYS: z.coerce.number().int().min(1).max(3650).default(90),
+  INGESTION_PYTHON_EXECUTABLE: z.string().default("python"),
 });
 
 function validateEnv() {
-  const result = envSchema.safeParse(process.env);
+  const input = { ...process.env };
+  if (input.PUBLIC_BASE_URL?.trim()) Object.assign(input, publicUrls(input.PUBLIC_BASE_URL));
+  const result = envSchema.safeParse(input);
 
   if (!result.success) {
     const formatted = result.error.flatten().fieldErrors;

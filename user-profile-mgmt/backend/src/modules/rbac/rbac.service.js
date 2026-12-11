@@ -13,6 +13,8 @@ export const SUPER_ADMIN_ONLY_PERMISSIONS = new Set([
   'sessions.revoke',
   'users.diagnostics',
   'support.technical',
+  'ingest.configure',
+  'ingest.run',
 ]);
 
 function cacheKey(userId, applicationId) {

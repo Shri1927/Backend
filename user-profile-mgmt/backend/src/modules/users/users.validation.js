@@ -1,6 +1,8 @@
 import { z } from 'zod';
 import {
   E164_INDIA_REGEX,
+  isValidName,
+  NAME_VALIDATION_MESSAGE,
   normalizeName,
   normalizeMobile,
   normalizeEmail,
@@ -21,7 +23,7 @@ export const updateProfileSchema = z
     fullName: z
       .string()
       .transform(normalizeName)
-      .refine((v) => v.length >= 2 && v.length <= 200, 'Full name must be between 2 and 200 characters.'),
+      .refine((v) => isValidName(v), NAME_VALIDATION_MESSAGE),
   })
   .strict();
 
